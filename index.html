@@ -1220,6 +1220,42 @@ const USE3={
 '尊重':['“Tôn trọng”: 尊重 + người / ý kiến / văn hóa.','我们应该尊重别人的选择。','Wǒmen yīnggāi zūnzhòng biérén de xuǎnzé.','Chúng ta nên tôn trọng lựa chọn của người khác.']
 };
 Object.keys(USE3).forEach(k=>{if(!USE[k])USE[k]=USE3[k]});
+const USE4={
+'爱护':['“Yêu quý, giữ gìn”: 爱护 + của công / môi trường / trẻ em. Mang sắc thái che chở, giữ cho khỏi hư hại.','请大家爱护公共财物。','Qǐng dàjiā àihù gōnggòng cáiwù.','Mọi người hãy giữ gìn tài sản công.'],
+'把握':['Động từ “nắm bắt” (把握 + 机会 / 时间) hoặc danh từ “sự chắc chắn” (有把握 = nắm chắc).','这次考试我很有把握。','Zhè cì kǎoshì wǒ hěn yǒu bǎwò.','Kỳ thi lần này tôi rất nắm chắc.'],
+'保持':['“Duy trì, giữ”: 保持 + trạng thái tốt (健康 / 联系 / 安静 / 距离).','毕业以后我们一直保持联系。','Bìyè yǐhòu wǒmen yìzhí bǎochí liánxì.','Sau khi tốt nghiệp chúng tôi vẫn luôn giữ liên lạc.'],
+'彼此':['Đại từ “lẫn nhau, đôi bên”, đứng trước động từ hoặc làm tân ngữ.','朋友之间应该彼此信任。','Péngyou zhī jiān yīnggāi bǐcǐ xìnrèn.','Giữa bạn bè nên tin tưởng lẫn nhau.'],
+'避免':['“Tránh (điều không tốt)”: 避免 + danh từ / động từ (避免犯错, 避免误会).','为了避免迟到，我早上六点就出门了。','Wèile bìmiǎn chídào, wǒ zǎoshang liù diǎn jiù chūmén le.','Để tránh đến muộn, sáu giờ sáng tôi đã ra khỏi nhà.'],
+'承担':['“Đảm nhận, gánh vác”: 承担 + 责任 / 任务 / 费用.','这件事的责任由我来承担。','Zhè jiàn shì de zérèn yóu wǒ lái chéngdān.','Trách nhiệm việc này để tôi gánh.'],
+'充分':['Tính từ “đầy đủ, triệt để”; 充分 + 利用 / 准备 / 理解.','我们要充分利用时间。','Wǒmen yào chōngfèn lìyòng shíjiān.','Chúng ta phải tận dụng triệt để thời gian.'],
+'创造':['“Sáng tạo, tạo ra” (cái mới): 创造 + 条件 / 机会 / 奇迹 / 财富.','公司为员工创造了很好的学习机会。','Gōngsī wèi yuángōng chuàngzàole hěn hǎo de xuéxí jīhuì.','Công ty đã tạo cơ hội học tập rất tốt cho nhân viên.'],
+'措施':['Danh từ “biện pháp”, hay đi với 采取 (áp dụng); lượng từ 项 / 个.','政府采取了很多措施保护环境。','Zhèngfǔ cǎiqǔle hěn duō cuòshī bǎohù huánjìng.','Chính phủ đã áp dụng nhiều biện pháp bảo vệ môi trường.'],
+'单纯':['Tính từ “đơn thuần, ngây thơ” (tính cách), hoặc “chỉ đơn thuần là”.','她是一个很单纯的女孩。','Tā shì yí ge hěn dānchún de nǚhái.','Cô ấy là một cô gái rất ngây thơ.'],
+'独立':['Tính từ / động từ “độc lập, tự lập”; 独立 + động từ là “tự mình làm”.','孩子长大了要学会独立生活。','Háizi zhǎngdàle yào xuéhuì dúlì shēnghuó.','Con cái lớn lên phải học cách sống tự lập.'],
+'发挥':['“Phát huy”: 发挥 + 作用 / 能力 / 水平 / 优势.','他在比赛中发挥得很好。','Tā zài bǐsài zhōng fāhuī de hěn hǎo.','Anh ấy thi đấu phát huy rất tốt.'],
+'反映':['“Phản ánh”: 反映 + 现实 / 问题; còn có nghĩa “báo cáo, phản ánh lên cấp trên”.','这部电影反映了农村的生活。','Zhè bù diànyǐng fǎnyìngle nóngcūn de shēnghuó.','Bộ phim này phản ánh cuộc sống nông thôn.'],
+'个性':['Danh từ “cá tính”; 有个性 là “có cá tính”.','她穿衣服很有个性。','Tā chuān yīfu hěn yǒu gèxìng.','Cô ấy ăn mặc rất cá tính.'],
+'贡献':['Động từ hoặc danh từ “cống hiến, đóng góp”; 为…做出贡献.','他为国家做出了很大的贡献。','Tā wèi guójiā zuòchūle hěn dà de gòngxiàn.','Ông ấy đã có cống hiến to lớn cho đất nước.'],
+'观念':['Danh từ “quan niệm, tư tưởng”; 改变观念, 传统观念.','年轻人的消费观念和父母很不一样。','Niánqīngrén de xiāofèi guānniàn hé fùmǔ hěn bù yíyàng.','Quan niệm tiêu dùng của người trẻ rất khác bố mẹ.'],
+'后果':['Danh từ “hậu quả” (thường là xấu); 后果很严重.','酒后开车的后果很严重。','Jiǔ hòu kāichē de hòuguǒ hěn yánzhòng.','Hậu quả của việc lái xe sau khi uống rượu rất nghiêm trọng.'],
+'集中':['Động từ / tính từ “tập trung”: 集中注意力, 集中精神.','上课的时候要集中注意力。','Shàngkè de shíhou yào jízhōng zhùyìlì.','Trong giờ học phải tập trung chú ý.'],
+'价值':['Danh từ “giá trị”; 有价值 là “có giá trị”.','这本书很有参考价值。','Zhè běn shū hěn yǒu cānkǎo jiàzhí.','Cuốn sách này rất có giá trị tham khảo.'],
+'矛盾':['Danh từ “mâu thuẫn” (giữa người với người, hoặc ý kiến), hoặc tính từ “mâu thuẫn, phân vân” (心里很矛盾).','我心里很矛盾，不知道该怎么选。','Wǒ xīnli hěn máodùn, bù zhīdào gāi zěnme xuǎn.','Trong lòng tôi rất phân vân, không biết nên chọn thế nào.'],
+'秘密':['Danh từ “bí mật” hoặc tính từ “bí mật”; 保守秘密 là “giữ bí mật”.','这是我们之间的秘密。','Zhè shì wǒmen zhī jiān de mìmì.','Đây là bí mật giữa chúng ta.'],
+'始终':['Phó từ “trước sau, từ đầu đến cuối, luôn luôn”, đứng trước động từ.','他始终没有放弃自己的理想。','Tā shǐzhōng méiyǒu fàngqì zìjǐ de lǐxiǎng.','Anh ấy trước sau không từ bỏ lý tưởng của mình.'],
+'思考':['“Suy ngẫm, suy nghĩ sâu”; trang trọng hơn 想.','遇到问题要先冷静思考。','Yùdào wèntí yào xiān lěngjìng sīkǎo.','Gặp vấn đề phải bình tĩnh suy nghĩ trước.'],
+'委屈':['Tính từ “tủi thân, oan ức” hoặc động từ “làm ai chịu thiệt” (委屈你了).','被老师误会了，他觉得很委屈。','Bèi lǎoshī wùhuì le, tā juéde hěn wěiqu.','Bị thầy hiểu lầm, cậu ấy thấy rất tủi thân.'],
+'效率':['Danh từ “hiệu suất, năng suất”; 提高效率, 效率很高.','用这个方法工作效率提高了很多。','Yòng zhège fāngfǎ gōngzuò xiàolǜ tígāole hěn duō.','Dùng cách này hiệu suất công việc tăng lên nhiều.'],
+'象征':['Động từ “tượng trưng cho” hoặc danh từ “biểu tượng”.','在中国，红色象征着幸福和好运。','Zài Zhōngguó, hóngsè xiàngzhēngzhe xìngfú hé hǎoyùn.','Ở Trung Quốc, màu đỏ tượng trưng cho hạnh phúc và may mắn.'],
+'勇气':['Danh từ “dũng khí, can đảm”; 有勇气 + động từ.','他终于鼓起勇气向她道歉了。','Tā zhōngyú gǔqǐ yǒngqì xiàng tā dàoqiàn le.','Cuối cùng anh ấy cũng lấy hết can đảm xin lỗi cô ấy.'],
+'珍惜':['“Trân trọng, quý trọng”: 珍惜 + 时间 / 机会 / 感情.','我们要珍惜和家人在一起的时间。','Wǒmen yào zhēnxī hé jiārén zài yìqǐ de shíjiān.','Chúng ta phải trân trọng thời gian bên gia đình.'],
+'争取':['“Cố gắng giành lấy, phấn đấu”: 争取 + mục tiêu / 机会, hoặc 争取 + động từ.','我争取明年通过HSK五级考试。','Wǒ zhēngqǔ míngnián tōngguò HSK wǔ jí kǎoshì.','Tôi phấn đấu năm sau thi đỗ HSK 5.'],
+'自觉':['Tính từ “tự giác”, hoặc động từ “tự nhận thấy”; 自觉 + động từ.','大家都自觉排队上车。','Dàjiā dōu zìjué páiduì shàng chē.','Mọi người đều tự giác xếp hàng lên xe.'],
+'依赖':['“Phụ thuộc, dựa dẫm”: 依赖 + người / vật; mang sắc thái tiêu cực.','你不能什么事都依赖父母。','Nǐ bù néng shénme shì dōu yīlài fùmǔ.','Bạn không thể việc gì cũng dựa dẫm vào bố mẹ.'],
+'控制':['“Kiểm soát, khống chế”: 控制 + 情绪 / 时间 / 体重.','生气的时候要控制自己的情绪。','Shēngqì de shíhou yào kòngzhì zìjǐ de qíngxù.','Lúc tức giận phải kiểm soát cảm xúc của mình.'],
+'提供':['“Cung cấp”: 提供 + 服务 / 帮助 / 信息; 为 + người + 提供.','酒店为客人提供免费早餐。','Jiǔdiàn wèi kèrén tígōng miǎnfèi zǎocān.','Khách sạn cung cấp bữa sáng miễn phí cho khách.']
+};
+Object.keys(USE4).forEach(k=>{if(!USE[k])USE[k]=USE4[k]});
 const HZR=/[\u3400-\u9fff]/;
 let HVC=null;
 function hvMap(){if(HVC)return HVC;HVC={};
