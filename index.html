@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học tiếng Trung HSK</title>
-<meta name="claude:search" content="Trang học tiếng Trung theo lộ trình HSK 3.0 đầy đủ từ HSK 1 đến HSK 7–9, tông hồng phấn với cành hoa mai. Chọn cấp để xem số âm tiết, chữ Hán, từ vựng, ngữ pháp cần đạt và kế hoạch học có đánh dấu tiến độ; kèm bảng pinyin, bảng bộ thủ, nguyên tắc viết chữ, đặt câu, cấu tạo từ, từ vựng có Hán Việt, flashcard, bài đọc từng cấp có pinyin và bản dịch, bài hát luyện tập và bài kiểm tra trắc nghiệm.">
+<meta name="claude:search" content="Trang học tiếng Trung theo lộ trình HSK 3.0 đầy đủ từ HSK 1 đến HSK 7–9, tông hồng phấn với cành hoa mai. Chọn cấp để xem số âm tiết, chữ Hán, từ vựng, ngữ pháp cần đạt và kế hoạch học có đánh dấu tiến độ; kèm bảng pinyin có loa ghép âm và bài tập nghe, thanh điệu; bảng bộ thủ có hình minh họa, mẹo nhớ và bài tập; nguyên tắc viết chữ, đặt câu, cấu tạo từ, từ vựng có Hán Việt, flashcard, bài đọc từng cấp có pinyin và bản dịch, bài hát luyện tập và bài kiểm tra trắc nghiệm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Noto+Serif+SC:wght@500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
@@ -158,7 +158,20 @@ td.big{font-size:30px;white-space:nowrap}
 ul.g{list-style:none;padding:0;margin:0}
 ul.g li{padding:8px 0;border-bottom:1px solid var(--line)}
 footer{background:var(--pink);font-size:14px}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder button small{display:none}}
+.ri{width:56px;height:56px;fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;background:var(--pink);border-radius:14px;padding:5px;flex:none;display:block}
+.ri.rbig{width:120px;height:120px;padding:10px}
+.meo{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.exbox{background:var(--soft);border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:10px;max-width:860px}
+.eask{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:6px 0 14px}
+.eask .py{font-size:26px}
+.ehint{flex-basis:100%;color:var(--mute);font-size:15px;order:-1}
+.big1{font-size:clamp(56px,9vw,84px);line-height:1.1}
+.ewhy{margin-top:14px}
+.opts button.pyo{font-size:22px;font-weight:700;color:var(--rose)}
+.btn svg{width:20px;height:20px}
+.mrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mrow .ico{width:56px;height:56px}
+.mrow .ico:disabled{opacity:.4;cursor:not-allowed}@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder button small{display:none}}
 @media(max-width:860px){.hero .wrap,.two,.fc{grid-template-columns:minmax(0,1fr)}.pic{max-width:460px;width:100%;margin:0 auto}}
 @media(max-width:600px){.tones{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
@@ -255,13 +268,16 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <label for="mF">Vận mẫu<select id="mF"></select></label>
 <label for="mT">Thanh điệu<select id="mT"><option value="1">1 ˉ</option><option value="2">2 ˊ</option><option value="3">3 ˇ</option><option value="4">4 ˋ</option><option value="0">nhẹ</option></select></label>
 </div>
-<div class="out" id="mOut"></div>
+<div class="mrow"><div class="out" id="mOut"></div><button class="ico" id="mSay" aria-label="Nghe âm ghép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><div class="count" id="mHint" role="status"></div>
 <div class="count" id="mNote"></div>
 <h3>Câu luyện miệng (dân gian)</h3>
 <div class="ex"><span class="hz">妈妈骑马，马慢，妈妈骂马。</span><small>Māma qí mǎ, mǎ màn, māma mà mǎ. · Mẹ cưỡi ngựa, ngựa chậm, mẹ mắng ngựa. Luyện 4 thanh của “ma”.</small><button class="btn" data-say="妈妈骑马，马慢，妈妈骂马。" style="margin-top:8px">Nghe</button></div>
 <div class="ex"><span class="hz">四是四，十是十，十四是十四，四十是四十。</span><small>Sì shì sì, shí shì shí, shísì shì shísì, sìshí shì sìshí. · Phân biệt s và sh.</small><button class="btn" data-say="四是四，十是十，十四是十四，四十是四十。" style="margin-top:8px">Nghe</button></div>
 </div>
 </div>
+<h3 style="margin-top:36px">Bài tập pinyin</h3>
+<p>Mỗi lượt 10 câu. Dạng nghe cần bật loa; bấm “Nghe” để nghe lại bao nhiêu lần cũng được.</p>
+<div class="exbox" id="exP"></div>
 </div></section>
 
 <!-- ============ BỘ THỦ ============ -->
@@ -269,8 +285,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h2>Bảng bộ thủ thường gặp</h2>
 <p>Bộ thủ là thành phần gợi nghĩa của chữ Hán. Nhận ra bộ thủ giúp đoán nghĩa và nhớ chữ nhanh: chữ có bộ <span class="hz">氵</span> thường liên quan đến nước, bộ <span class="hz">口</span> liên quan đến miệng. Bấm vào chữ ví dụ để nghe.</p>
 <div class="tools"><input id="rq" type="search" placeholder="Tìm bộ thủ, tên Hán Việt hoặc nghĩa…" aria-label="Tìm bộ thủ"></div>
-<div class="scroll"><table class="stack" id="rtab"><thead><tr><th>Bộ</th><th>Tên gọi</th><th>Nghĩa</th><th>Chữ ví dụ</th></tr></thead><tbody id="rb"></tbody></table></div>
+<div class="scroll"><table class="stack" id="rtab"><thead><tr><th>Hình</th><th>Bộ</th><th>Tên gọi</th><th>Nghĩa · mẹo nhớ</th><th>Chữ ví dụ</th></tr></thead><tbody id="rb"></tbody></table></div>
 <p class="count" id="rcnt"></p>
+<h3 style="margin-top:36px">Bài tập bộ thủ</h3>
+<p>Nhìn hình đoán bộ, tìm bộ của một chữ và nhớ nghĩa của bộ. Mỗi lượt 10 câu.</p>
+<div class="exbox" id="exR"></div>
 </div></section>
 
 <!-- ============ NGUYÊN TẮC ============ -->
@@ -523,20 +542,95 @@ function tone(s,t){
   if(i<0)for(let j=s.length-1;j>=0;j--)if('iouü'.includes(s[j])){i=j;break}
   return i<0?s:s.slice(0,i)+TM[s[i]][t-1]+s.slice(i+1);
 }
+const SYL={a:'啊___',ai:'哀_矮爱',an:'安__按',ang:'肮昂__',ao:'凹熬袄奥',o:'喔哦__',e:'_鹅_饿',en:'恩___',er:'_儿耳二',ou:'欧_偶_',
+ba:'八拔把爸',bai:'掰白百拜',ban:'班_板半',bang:'帮_绑棒',bao:'包雹饱报',bei:'杯_北被',ben:'奔_本笨',beng:'崩甭_蹦',bi:'逼鼻比必',bian:'边_扁变',biao:'标_表_',bie:'憋别瘪_',bin:'宾__鬓',bing:'冰_饼病',bo:'波博跛_',bu:'__补布',
+pa:'趴爬_怕',pai:'拍排_派',pan:'攀盘_盼',pang:'乓旁_胖',pao:'抛袍跑炮',pei:'呸陪_配',pen:'喷盆__',peng:'烹朋捧碰',pi:'批皮匹屁',pian:'篇__骗',piao:'飘瓢_票',pie:'撇___',pin:'拼贫品聘',ping:'乒平__',po:'坡婆_破',pou:'剖___',pu:'扑葡普瀑',
+ma:'妈麻马骂',mai:'_埋买卖',man:'_蛮满慢',mang:'_忙莽_',mao:'猫毛卯帽',mei:'_没美妹',men:'_门_焖',meng:'_盟猛梦',mi:'眯迷米密',mian:'_棉免面',miao:'喵苗秒庙',mie:'___灭',min:'_民敏_',ming:'_名_命',miu:'___谬',mo:'摸魔抹墨',mou:'_谋某_',mu:'_模母木',
+fa:'发罚法_',fan:'翻烦反饭',fang:'方房访放',fei:'飞肥匪费',fen:'分坟粉份',feng:'风逢讽凤',fo:'_佛__',fou:'__否_',fu:'夫福府父',
+da:'搭答打大',dai:'呆_歹带',dan:'单_胆蛋',dang:'当_党荡',dao:'刀_岛到',de:'_德__',deng:'灯_等瞪',di:'低笛底地',dian:'颠_点电',diao:'雕__掉',die:'爹叠__',ding:'丁_顶定',diu:'丢___',dong:'东_懂动',dou:'兜_抖豆',du:'嘟读赌度',duan:'端_短断',dui:'堆__对',dun:'吨_盹顿',duo:'多夺朵剁',
+ta:'他_塔踏',tai:'胎台_太',tan:'摊谈坦叹',tang:'汤糖躺烫',tao:'掏桃讨套',te:'___特',teng:'_疼__',ti:'踢提体替',tian:'天甜舔_',tiao:'_条_跳',tie:'贴_铁_',ting:'听停挺_',tong:'通同桶痛',tou:'偷头_透',tu:'突图土兔',tuan:'_团__',tui:'推_腿退',tun:'吞屯__',tuo:'拖驼妥拓',
+na:'_拿哪那',nai:'__奶耐',nan:'_男__',nang:'_囊__',nao:'_挠脑闹',nei:'___内',nen:'___嫩',neng:'_能__',ni:'妮泥你逆',nian:'_年碾念',niang:'_娘_酿',niao:'__鸟尿',nie:'捏__聂',nin:'_您__',ning:'_宁__',niu:'妞牛扭_',nong:'_农_弄',nu:'_奴努怒','nü':'__女_',nuan:'__暖_','nüe':'___虐',nuo:'_挪_诺',
+la:'拉_喇辣',lai:'_来_赖',lan:'_蓝懒烂',lang:'_狼朗浪',lao:'捞劳老涝',le:'___勒',lei:'_雷垒类',leng:'_棱冷愣',li:'_离里力',lia:'__俩_',lian:'_连脸练',liang:'_凉两亮',liao:'_聊_料',lie:'__咧烈',lin:'_林__',ling:'_零领另',liu:'溜流柳六',long:'_龙拢_',lou:'_楼搂漏',lu:'_炉鲁路','lü':'_驴旅绿',luan:'__卵乱','lüe':'___略',lun:'_轮_论',luo:'_罗裸落',
+ga:'嘎___',gai:'该_改盖',gan:'甘_敢赣',gang:'刚_港杠',gao:'高_搞告',ge:'哥革葛个',gei:'__给_',gen:'根___',geng:'耕_耿更',gong:'工_巩共',gou:'沟_狗够',gu:'姑_古故',gua:'瓜_寡挂',guai:'乖_拐怪',guan:'关_管惯',guang:'光_广逛',gui:'归_鬼贵',gun:'__滚棍',guo:'锅国果过',
+ka:'咖_卡_',kai:'开_凯_',kan:'刊_砍看',kang:'康扛_抗',kao:'__考靠',ke:'科咳可课',ken:'__肯_',keng:'坑___',kong:'空_孔控',kou:'抠_口扣',ku:'哭_苦裤',kua:'夸_垮跨',kuai:'___快',kuan:'宽_款_',kuang:'筐狂_况',kui:'亏葵_愧',kun:'昆_捆困',kuo:'___阔',
+ha:'哈___',hai:'嗨孩海害',han:'憨寒喊汉',hang:'_航__',hao:'蒿毫好号',he:'喝河_贺',hei:'黑___',hen:'_痕很恨',heng:'哼横__',hong:'轰红哄_',hou:'_猴吼后',hu:'呼湖虎户',hua:'花滑_话',huai:'_怀_坏',huan:'欢环缓换',huang:'慌黄谎晃',hui:'灰回毁会',hun:'昏魂_混',huo:'_活火或',
+ji:'鸡急几记',jia:'家_甲架',jian:'尖_简见',jiang:'江_讲酱',jiao:'交嚼脚叫',jie:'接节姐借',jin:'今_紧进',jing:'京_井静',jiong:'__窘_',jiu:'揪_九就',ju:'居局举句',juan:'捐_卷倦',jue:'撅掘_倔',jun:'军__俊',
+qi:'七骑起气',qia:'掐__恰',qian:'千钱浅欠',qiang:'枪墙抢_',qiao:'敲桥巧俏',qie:'切茄且窃',qin:'亲琴__',qing:'青晴请庆',qiong:'_穷__',qiu:'秋球__',qu:'区渠取去',quan:'圈全犬劝',que:'缺瘸_却',qun:'_群__',
+xi:'西习洗细',xia:'虾霞_下',xian:'先咸险线',xiang:'香详想向',xiao:'消_小笑',xie:'些鞋写谢',xin:'新__信',xing:'星形醒姓',xiong:'凶熊__',xiu:'休_朽秀',xu:'需徐许续',xuan:'宣旋选_',xue:'靴学雪_',xun:'熏寻_训',
+zhi:'知直纸至',zha:'渣闸眨榨',zhai:'摘宅窄债',zhan:'沾_展站',zhang:'张_掌丈',zhao:'招_找照',zhe:'遮哲者这',zhen:'真_枕阵',zheng:'争_整正',zhong:'中_肿众',zhou:'周轴肘皱',zhu:'猪竹主住',zhua:'抓_爪_',zhuan:'专_转赚',zhuang:'装__撞',zhui:'追__坠',zhun:'__准_',zhuo:'桌浊__',
+chi:'吃迟尺翅',cha:'插茶_岔',chai:'拆柴__',chan:'掺缠产颤',chang:'昌常场唱',chao:'超潮吵_',che:'车_扯彻',chen:'抻陈_趁',cheng:'称成逞秤',chong:'冲虫宠_',chou:'抽愁丑臭',chu:'出除楚触',chuan:'穿船喘串',chuang:'窗床闯创',chui:'吹锤__',chun:'春纯蠢_',chuo:'戳__辍',
+shi:'师十使是',sha:'沙啥傻_',shai:'筛__晒',shan:'山_闪善',shang:'伤_赏上',shao:'烧勺少哨',she:'奢蛇舍社',shei:'_谁__',shen:'身神婶肾',sheng:'生绳省胜',shou:'收_手受',shu:'书赎鼠树',shua:'刷_耍_',shuai:'摔_甩帅',shuan:'拴__涮',shuang:'双_爽_',shui:'__水睡',shun:'___顺',shuo:'说__硕',
+ri:'___日',ran:'_然染_',rang:'_瓤嚷让',rao:'_饶扰绕',re:'__惹热',ren:'_人忍认',reng:'扔仍__',rong:'_容冗_',rou:'_柔_肉',ru:'_如乳入',ruan:'__软_',rui:'___瑞',run:'___润',ruo:'___弱',
+zi:'资_子字',za:'匝砸__',zai:'灾_宰在',zan:'_咱攒赞',zang:'脏__葬',zao:'糟凿早造',ze:'_则__',zei:'_贼__',zen:'__怎_',zeng:'增__赠',zong:'宗_总纵',zou:'__走奏',zu:'租足组_',zuan:'钻___',zui:'__嘴最',zun:'尊___',zuo:'_昨左做',
+ci:'_词此次',ca:'擦___',cai:'猜才彩菜',can:'参残惨灿',cang:'仓藏__',cao:'操曹草_',ce:'___册',ceng:'噌层_蹭',cong:'聪从__',cou:'___凑',cu:'粗__醋',cuan:'蹿__窜',cui:'催__翠',cun:'村存忖寸',cuo:'搓__错',
+si:'丝_死四',sa:'仨_洒萨',sai:'腮__赛',san:'三_伞散',sang:'桑_嗓丧',sao:'骚_扫_',se:'___色',sen:'森___',seng:'僧___',song:'松_耸送',sou:'搜_叟嗽',su:'苏俗_素',suan:'酸__算',sui:'虽随髓岁',sun:'孙_损_',suo:'缩_所_',
+yi:'一移以意',ya:'压牙哑亚',yan:'烟言眼燕',yang:'央羊养样',yao:'腰摇咬要',ye:'椰爷也夜',yin:'音银饮印',ying:'英迎影硬',yo:'哟___',yong:'拥_永用',you:'优油有又',yu:'迂鱼雨玉',yuan:'冤元远院',yue:'约__月',yun:'晕云允运',
+wu:'乌无五物',wa:'挖娃瓦袜',wai:'歪__外',wan:'弯完晚万',wang:'汪王网忘',wei:'威围伟位',wen:'温文稳问',weng:'翁__瓮',wo:'窝_我握'};
+const NEU={ma:'吗',de:'的',ne:'呢',le:'了',zi:'子',men:'们',ba:'吧',la:'啦'};
+function sylChar(s,t){if(!t)return NEU[s]||(SYL[s]?'':null);const v=SYL[s];if(!v)return null;const c=v[t-1];return c==='_'?'':c}
 function mk(){
   const[s,n]=spell($('mI').value,$('mF').value),t=+$('mT').value;
   $('mOut').textContent=tone(s,t);
+  const ch=sylChar(s,t),b=$('mSay');b.disabled=!ch;if(ch)b.dataset.say=ch;else delete b.dataset.say;
+  $('mHint').textContent=ch===null?'Âm tiết này không có hoặc rất hiếm trong tiếng Phổ thông.':ch===''?'Âm này chưa có chữ thông dụng để đọc mẫu; thử thanh điệu khác.':'Bấm loa để nghe (đọc bằng chữ '+ch+').';
   $('mNote').textContent=(n.join(' ')||'Viết nguyên dạng.')+' Dấu thanh: '+(t?'đặt theo thứ tự a → o, e → i, u, ü.':'thanh nhẹ không có dấu.');
 }
 ['mI','mF','mT'].forEach(id=>$(id).addEventListener('input',mk));
 
 /* ---------- BỘ THỦ ---------- */
 const RAD=`亻|nhân đứng|người|你nǐ,他tā,们men;口|khẩu|miệng|吃chī,喝hē,叫jiào;女|nữ|phụ nữ|妈mā,好hǎo,姐jiě;氵|thủy (ba chấm thủy)|nước|汉hàn,没méi,洗xǐ;木|mộc|cây, gỗ|本běn,林lín,树shù;扌|thủ (tài gảy)|tay|打dǎ,找zhǎo,把bǎ;讠|ngôn|lời nói|说shuō,话huà,请qǐng;日|nhật|mặt trời, ngày|明míng,早zǎo,时shí;月|nguyệt / nhục|mặt trăng, thịt, cơ thể|朋péng,脑nǎo,服fú;忄|tâm đứng|tim, tình cảm|忙máng,快kuài,慢màn;心|tâm|tim, suy nghĩ|想xiǎng,您nín,意yì;灬|hỏa (bốn chấm)|lửa|热rè,点diǎn,照zhào;土|thổ|đất|地dì,坐zuò,在zài;艹|thảo|cỏ, cây|茶chá,菜cài,苹píng;宀|miên|mái nhà|家jiā,安ān,室shì;门|môn|cửa|问wèn,间jiān,闭bì;辶|sước|bước đi|这zhè,还hái,远yuǎn;饣|thực|ăn|饭fàn,饿è,饺jiǎo;钅|kim|kim loại|钱qián,银yín,钟zhōng;纟|mịch|sợi tơ|红hóng,给gěi,经jīng;目|mục|mắt|看kàn,睡shuì,眼yǎn;⻊|túc|chân|跑pǎo,跳tiào,路lù;王|ngọc (vương)|ngọc, đá quý|玩wán,现xiàn,球qiú;衤|y|áo, vải|被bèi,裤kù,衬chèn;刂|đao đứng|dao|别bié,到dào,刻kè;力|lực|sức|动dòng,加jiā,助zhù;雨|vũ|mưa, thời tiết|雪xuě,零líng,雷léi;犭|khuyển|chó, thú|狗gǒu,猫māo,猪zhū;贝|bối|vỏ sò, tiền của|贵guì,货huò,费fèi;疒|nạch|bệnh tật|病bìng,疼téng,瘦shòu;冫|băng|băng, lạnh|冷lěng,冰bīng,准zhǔn;子|tử|con|孩hái,学xué,孙sūn;大|đại|to lớn|太tài,天tiān,夫fū;⺮|trúc|tre|笑xiào,第dì,等děng;米|mễ|gạo|粉fěn,糖táng,精jīng;广|nghiễm|mái hiên, nhà|店diàn,床chuáng,座zuò;囗|vi|vây quanh|国guó,回huí,四sì;彳|xích (nhân kép)|bước chân|很hěn,得de,往wǎng;欠|khiếm|há miệng|欢huān,歌gē,欧ōu;走|tẩu|đi, chạy|起qǐ,超chāo,赶gǎn;页|hiệt|đầu|题tí,颜yán,顾gù;见|kiến|nhìn thấy|觉jué,视shì,览lǎn;车|xa|xe|辆liàng,轮lún,转zhuǎn;马|mã|ngựa|骑qí,驾jià,验yàn`.split(';').map(s=>{const[r,n,v,e]=s.split('|');return{r,n,v,e:e.split(',').map(x=>[x[0],x.slice(1)])}});
+const ICO={
+'亻':'<circle cx="24" cy="10" r="5"/><path d="M24 16v14M14 23l10-4 10 4M24 30l-7 12M24 30l7 12"/>',
+'口':'<path d="M7 24Q24 8 41 24Q24 40 7 24ZM9 24h30"/>',
+'女':'<circle cx="24" cy="10" r="5"/><path d="M24 16L12 40h24ZM13 24h22"/>',
+'氵':'<path d="M12 7q-6 9 0 13q6-4 0-13zM24 18q-6 9 0 13q6-4 0-13zM36 29q-6 9 0 13q6-4 0-13z"/>',
+'木':'<circle cx="24" cy="17" r="11"/><path d="M24 28v14M16 42h16M24 34l-6-5M24 32l6-5"/>',
+'扌':'<path d="M13 27v-9M19 23V9M26 22V7M33 23V10M13 27Q13 42 26 42Q38 42 38 31V24l4-7"/>',
+'讠':'<path d="M7 9h34v21H22l-8 8v-8H7zM14 17h20M14 23h12"/>',
+'日':'<circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M10 38l4-4"/>',
+'月':'<path d="M30 6A18 18 0 1 0 30 42A14 14 0 1 1 30 6Z"/>',
+'忄':'<path d="M24 41C6 29 8 10 17 10C21 10 24 13 24 17C24 13 27 10 31 10C40 10 42 29 24 41Z"/><path d="M14 7l-4-4M34 7l4-4"/>',
+'心':'<path d="M24 41C6 29 8 10 17 10C21 10 24 13 24 17C24 13 27 10 31 10C40 10 42 29 24 41Z"/>',
+'灬':'<path d="M24 5C30 14 35 18 35 27A11 11 0 0 1 13 27C13 21 17 18 18 13C21 17 22 20 24 22C26 17 26 11 24 5Z"/><path d="M10 44l2-4M19 44l1-4M28 44l-1-4M38 44l-2-4"/>',
+'土':'<path d="M5 41h38M9 41Q24 21 39 41M24 28V15M24 21q-6-1-9-7M24 18q6-1 9-7"/>',
+'艹':'<path d="M6 41h36M10 41Q12 27 8 15M18 41Q20 25 17 8M28 41Q28 23 32 10M38 41Q36 29 41 17"/>',
+'宀':'<path d="M5 22L24 7l19 15M11 20v21h26V20M21 41V30h6v11"/>',
+'门':'<rect x="10" y="6" width="28" height="36" rx="2"/><path d="M24 6v36M20 25h.01M28 25h.01"/>',
+'辶':'<path d="M5 44Q24 35 43 44"/><ellipse cx="13" cy="33" rx="3" ry="5"/><ellipse cx="21" cy="22" rx="3" ry="5"/><ellipse cx="29" cy="28" rx="3" ry="5"/><ellipse cx="36" cy="14" rx="3" ry="5"/>',
+'饣':'<path d="M7 25h34Q39 41 24 41Q9 41 7 25ZM30 5l-8 17M37 7l-10 15M16 19q-3-4 0-8"/>',
+'钅':'<circle cx="24" cy="24" r="16"/><rect x="19" y="19" width="10" height="10"/>',
+'纟':'<path d="M12 8h24M12 40h24M16 8v32M32 8v32M16 15l16 5M16 23l16 5M16 31l16 5"/>',
+'目':'<path d="M4 24Q24 6 44 24Q24 42 4 24Z"/><circle cx="24" cy="24" r="6"/>',
+'⻊':'<ellipse cx="23" cy="30" rx="9" ry="12"/><circle cx="16" cy="11" r="2.5"/><circle cx="22" cy="8" r="2.5"/><circle cx="28" cy="9" r="2.5"/><circle cx="33" cy="13" r="2.5"/>',
+'王':'<path d="M16 6h16l8 12-16 24L8 18ZM8 18h32M18 6l6 12 6-12"/>',
+'衤':'<path d="M16 8L7 14l4 8 5-2v22h16V20l5 2 4-8-9-6Q24 14 16 8Z"/>',
+'刂':'<path d="M12 36L34 9Q41 7 38 16L17 41ZM12 36l-5 6"/>',
+'力':'<path d="M8 17v14M14 12v24M34 12v24M40 17v14M14 24h20"/>',
+'雨':'<path d="M12 26A8 8 0 0 1 14 11A10 10 0 0 1 32 10A8 8 0 0 1 36 26Z"/><path d="M16 32l-2 7M24 32l-2 7M32 32l-2 7"/>',
+'犭':'<path d="M12 7l3 15M36 7l-3 15"/><circle cx="24" cy="28" r="13"/><circle cx="24" cy="32" r="2"/><path d="M18 25h.01M30 25h.01"/>',
+'贝':'<path d="M24 41L7 18Q24 1 41 18ZM24 41L15 13M24 41V9M24 41l9-28"/>',
+'疒':'<path d="M5 35h38M5 26v15M43 30v11"/><circle cx="12" cy="22" r="4"/><path d="M18 27h22v8"/>',
+'冫':'<path d="M24 6v36M8 15l32 18M8 33l32-18"/>',
+'子':'<circle cx="24" cy="11" r="7"/><path d="M24 18v13M12 23h24M18 41l6-10 6 10"/>',
+'大':'<circle cx="24" cy="9" r="5"/><path d="M24 14v14M6 19h36M24 28L12 44M24 28l12 16"/>',
+'⺮':'<path d="M16 44V6M32 44V6M12 17h8M12 31h8M28 23h8M28 37h8M16 11L7 6M32 15l9-5"/>',
+'米':'<path d="M24 6v36M8 24h32"/><ellipse cx="14" cy="14" rx="3" ry="5"/><ellipse cx="34" cy="14" rx="3" ry="5"/><ellipse cx="14" cy="34" rx="3" ry="5"/><ellipse cx="34" cy="34" rx="3" ry="5"/>',
+'广':'<path d="M24 4v7M9 12h33M13 12Q13 32 6 43"/>',
+'囗':'<rect x="8" y="8" width="32" height="32" rx="2"/><circle cx="24" cy="24" r="4"/>',
+'彳':'<path d="M6 41h9V31h9V21h9V11h9"/>',
+'欠':'<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="31" rx="5" ry="6"/><path d="M14 19q3 3 6 0M28 19q3 3 6 0"/>',
+'走':'<circle cx="31" cy="8" r="5"/><path d="M29 14l-7 14 8 6-2 10M22 28l-10 9M27 18l10 6M27 18l-11 2"/>',
+'页':'<circle cx="24" cy="23" r="14"/><path d="M10 19Q24 2 38 19M19 23h.01M29 23h.01M20 30q4 3 8 0"/>',
+'见':'<path d="M6 28Q24 12 42 28Q24 44 6 28Z"/><circle cx="24" cy="28" r="5"/><path d="M24 5v6M11 9l4 5M37 9l-4 5"/>',
+'车':'<path d="M5 31v-9l7-8h22l9 8v9Z"/><circle cx="14" cy="33" r="5"/><circle cx="34" cy="33" r="5"/>',
+'马':'<path d="M15 43l4-20Q19 8 31 8l10 6-4 6-6-2 2 25M19 14l-6 4M21 10l-6 2M32 13h.01"/>'};
+const MEO={'亻':'Người đứng nghiêng: chữ liên quan đến con người (你 bạn, 他 anh ấy).','口':'Cái miệng: ăn 吃, uống 喝, gọi 叫 đều dùng miệng.','女':'Người phụ nữ: mẹ 妈, chị 姐.','氵':'Ba giọt nước: rửa 洗, sông, hồ.','木':'Cái cây có rễ và cành: rừng 林, cây 树.','扌':'Bàn tay: đánh 打, tìm 找 đều dùng tay.','讠':'Lời nói phát ra: nói 说, lời 话, mời 请.','日':'Mặt trời: sáng 明, sớm 早, giờ 时.','月':'Mặt trăng; đứng bên trái thường chỉ bộ phận cơ thể: não 脑.','忄':'Trái tim đứng dựng: tâm trạng bận 忙, vui 快.','心':'Trái tim nằm dưới: nghĩ 想, ý 意.','灬':'Bốn ngọn lửa dưới đáy nồi: nóng 热, nấu.','土':'Mô đất có mầm cây: đất 地, ngồi 坐 trên đất.','艹':'Cỏ mọc trên đầu chữ: trà 茶, rau 菜, táo 苹.','宀':'Mái nhà: có mái che mới thấy yên 安, nhà 家.','门':'Cánh cổng hai cánh: hỏi 问 ở cửa.','辶':'Dấu chân trên đường: xa 远, về 还.','饣':'Bát cơm và đôi đũa: cơm 饭, đói 饿.','钅':'Đồng tiền kim loại: tiền 钱, bạc 银.','纟':'Cuộn chỉ tơ: đỏ 红 (nhuộm tơ), cho 给.','目':'Con mắt: nhìn 看, ngủ 睡 là nhắm mắt.','⻊':'Bàn chân: chạy 跑, nhảy 跳, đường 路.','王':'Viên ngọc: chơi 玩, quả bóng 球.','衤':'Chiếc áo: quần 裤, chăn 被.','刂':'Con dao dựng đứng: khắc 刻, chia ly 别.','力':'Tạ nâng sức: động 动, giúp 助 cần sức.','雨':'Đám mây đang mưa: tuyết 雪, sấm 雷.','犭':'Con thú: chó 狗, mèo 猫, lợn 猪.','贝':'Vỏ sò, xưa dùng làm tiền: đắt 贵, phí 费.','疒':'Người nằm giường bệnh: bệnh 病, đau 疼.','冫':'Bông băng tuyết: lạnh 冷, băng 冰.','子':'Em bé quấn tã: trẻ 孩, học 学.','大':'Người dang rộng tay: to lớn; trời 天 ở trên đầu người.','⺮':'Lá tre trên đầu chữ: cười 笑, chờ 等.','米':'Hạt gạo tỏa bốn phía: bột 粉, đường 糖.','广':'Mái hiên che một bên: cửa hàng 店, giường 床.','囗':'Bức tường vây quanh: nước 国 có biên giới, về 回.','彳':'Bậc chân bước: hướng tới 往.','欠':'Người há miệng: vui 欢, hát 歌.','走':'Người đang chạy: dậy 起, vượt 超.','页':'Cái đầu, khuôn mặt: đề bài 题, nhan sắc 颜.','见':'Con mắt nhìn ra xa: cảm thấy 觉, xem 视.','车':'Chiếc xe: chiếc 辆, bánh xe 轮.','马':'Con ngựa có bờm: cưỡi 骑, lái 驾.'};
+const icon=(r,c)=>`<svg viewBox="0 0 48 48" class="ri ${c||''}" aria-hidden="true">${ICO[r]||''}</svg>`;
 const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
 function rads(){
   const q=strip($('rq').value.trim());
-  const rs=RAD.filter(x=>!q||x.r.includes(q)||strip(x.n+' '+x.v).includes(q)||x.e.some(e=>e[0]===q));
-  $('rb').innerHTML=rs.map(x=>`<tr><td class="big hz">${x.r}</td><td>${x.n}</td><td>${x.v}</td><td><div class="exs">${x.e.map(([h,p])=>`<button data-say="${h}"><span class="hz">${h}</span><small>${p}</small></button>`).join('')}</div></td></tr>`).join('')||'<tr><td colspan="4">Không tìm thấy.</td></tr>';
+  const rs=RAD.filter(x=>!q||x.r.includes(q)||strip(x.n+' '+x.v+' '+(MEO[x.r]||'')).includes(q)||x.e.some(e=>e[0]===q));
+  $('rb').innerHTML=rs.map(x=>`<tr><td>${icon(x.r)}</td><td class="big hz">${x.r}</td><td>${x.n}</td><td>${x.v}<span class="meo">${MEO[x.r]||""}</span></td><td><div class="exs">${x.e.map(([h,p])=>`<button data-say="${h}"><span class="hz">${h}</span><small>${p}</small></button>`).join('')}</div></td></tr>`).join('')||'<tr><td colspan="5">Không tìm thấy.</td></tr>';
   $('rcnt').textContent=`${rs.length}/${RAD.length} bộ thủ`;
 }
 $('rq').addEventListener('input',rads);
@@ -681,6 +775,64 @@ $('quiz').addEventListener('click',e=>{
   if(e.target.id==='zNext'){Z.i++;quiz()}else if(e.target.id==='zAgain')quizStart();
 });
 
+/* ---------- BÀI TẬP ---------- */
+const EX=init.EX||{};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const TONED={};Object.entries(TM).forEach(([b,s])=>[...s].forEach((c,i)=>TONED[c]=[b,i+1]));
+const nTone=p=>[...p].filter(c=>TONED[c]).length;
+const deTone=p=>[...p].map(c=>TONED[c]?TONED[c][0]:c).join('');
+function retone(p){const a=[...p],ix=a.map((c,i)=>TONED[c]?i:-1).filter(i=>i>=0);if(!ix.length)return p;const i=pk(ix),[b,t]=TONED[a[i]];let n;do{n=1+Math.floor(Math.random()*4)}while(n===t);a[i]=TM[b][n-1];return a.join('')}
+const PAIRS=[[['zhī','知'],['zī','资']],[['zhǔ','主'],['zǔ','组']],[['zǎo','早'],['zhǎo','找']],[['chū','出'],['cū','粗']],[['chūn','春'],['cūn','村']],[['shì','是'],['sì','四']],[['shū','书'],['sū','苏']],[['shān','山'],['sān','三']],[['jī','鸡'],['qī','七'],['xī','西']],[['jiā','家'],['qiā','掐'],['xiā','虾']],[['bā','八'],['pā','趴']],[['bái','白'],['pái','排']],[['duō','多'],['tuō','拖']],[['gē','哥'],['kē','科'],['hē','喝']],[['nǐ','你'],['lǐ','里']],[['nán','男'],['lán','蓝']],[['ān','安'],['āng','肮']],[['shān','山'],['shāng','伤']],[['gēn','根'],['gēng','耕']],[['jīn','金'],['jīng','京']],[['nín','您'],['níng','宁']],[['mā','妈'],['má','麻'],['mǎ','马'],['mà','骂']]];
+function genP(k){
+  if(k==='thanh'){
+    const w=pk(W.filter(x=>x.l===0&&[...x.h].length===1&&nTone(x.p)===1)),[b,t]=TONED[[...w.p].find(c=>TONED[c])];
+    const base=deTone(w.p),opts=[1,2,3,4].map(n=>`${base.replace(b,TM[b][n-1])} · thanh ${n}`);
+    return{ask:`<span class="hz big1">${w.h}</span><span class="py">${base}</span><span class="ehint">Chữ này mang thanh mấy?</span>`,opts,ans:t-1,cls:'pyo',sayAfter:w.h,why:`<span class="hz">${w.h}</span> <span class="py">${w.p}</span> · ${w.v}`};
+  }
+  if(k==='am'){
+    const g=pk(PAIRS),m=pk(g),o=shuf(g.slice());
+    return{ask:'<span class="ehint">Nghe và chọn âm đúng</span>',say:m[1],opts:o.map(x=>x[0]),ans:o.indexOf(m),cls:'pyo',why:g.map(x=>`<span class="hz">${x[1]}</span> <span class="py">${x[0]}</span>`).join(' · ')};
+  }
+  const w=pk(W.filter(x=>x.l===0&&nTone(x.p)>0)),set=new Set([w.p]);let g=0;
+  while(set.size<4&&g++<60)set.add(retone(w.p));
+  const opts=shuf([...set]);
+  return{ask:'<span class="ehint">Nghe và chọn pinyin đúng</span>',say:w.h,opts,ans:opts.indexOf(w.p),cls:'pyo',why:`<span class="hz">${w.h}</span> <span class="py">${w.p}</span> · ${w.v}`};
+}
+const NOPAIR={'忄':'心','心':'忄'};
+const dis=(r,n)=>shuf(RAD.filter(x=>x!==r&&NOPAIR[r.r]!==x.r)).slice(0,n);
+const rOpt=x=>`<span class="hz" style="font-size:26px">${x.r}</span> <small>${x.n}</small>`;
+function genR(k){
+  const r=pk(RAD),o=shuf([r,...dis(r,3)]),ans=o.indexOf(r),why=`<span class="hz">${r.r}</span> ${r.n} (${r.v}): ${MEO[r.r]}`;
+  if(k==='chu'){const e=pk(r.e);return{ask:`<span class="hz big1">${e[0]}</span><span class="py">${e[1]}</span><span class="ehint">Chữ này thuộc bộ thủ nào?</span>`,opts:o.map(rOpt),ans,sayAfter:e[0],why}}
+  if(k==='nghia')return{ask:`<span class="hz big1">${r.r}</span><span class="ehint">Bộ thủ này có nghĩa là gì?</span>`,opts:o.map(x=>x.v),ans,why};
+  return{ask:`${icon(r.r,'rbig')}<span class="ehint">Hình này gợi nhớ bộ thủ nào?</span>`,opts:o.map(rOpt),ans,why};
+}
+function exMount(id,kinds,gen){
+  const el=$(id);if(!EX[id]||!kinds.some(x=>x[0]===EX[id].k))EX[id]={k:kinds[0][0],qs:null,i:0};
+  el.innerHTML=`<div class="tabs">${kinds.map(([k,l])=>`<button data-ek="${k}">${l}</button>`).join('')}</div><div class="exq"></div>`;
+  function draw(){
+    const st=EX[id];
+    el.querySelectorAll('[data-ek]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ek===st.k));
+    if(!st.qs){st.qs=Array.from({length:10},()=>gen(st.k));st.i=0}
+    const box=el.querySelector('.exq');
+    if(st.i>=st.qs.length){const sc=st.qs.filter(q=>q.a===q.ans).length;box.innerHTML=`<p class="score">${sc}/10</p><p>${sc>=8?'Rất tốt! Bạn nắm chắc phần này rồi.':sc>=5?'Khá ổn, làm thêm một lượt nữa nhé.':'Xem lại bảng ở trên rồi thử lại nhé.'}</p><button class="btn pri" data-eagain>Làm lượt mới</button>`;return}
+    const q=st.qs[st.i],done=q.a!=null,sc=st.qs.slice(0,st.i).filter(x=>x.a===x.ans).length;
+    box.innerHTML=`<p class="count">Câu ${st.i+1}/10 · đúng ${sc}</p><div class="eask">${q.ask}${q.say?`<button class="btn" data-say="${q.say}">${SPK} Nghe</button>`:''}</div><div class="opts">${q.opts.map((o,j)=>`<button data-eo="${j}" class="${q.cls||''} ${done?(j===q.ans?'right':j===q.a?'wrong':''):''}" ${done?'disabled':''}>${o}</button>`).join('')}</div>${done?`<p class="ewhy"><strong>${q.a===q.ans?'Đúng rồi!':'Chưa đúng.'}</strong> ${q.why||''}</p><div class="row"><button class="btn pri" data-enext>${st.i<9?'Câu tiếp':'Xem kết quả'}</button></div>`:''}`;
+  }
+  el.addEventListener('click',e=>{
+    const st=EX[id],kb=e.target.closest('[data-ek]');
+    if(kb){st.k=kb.dataset.ek;st.qs=null;draw();return}
+    const o=e.target.closest('[data-eo]');
+    if(o){const q=st.qs[st.i];if(q.a==null){q.a=+o.dataset.eo;draw();if(q.sayAfter){stop();say(q.sayAfter)}}return}
+    if(e.target.closest('[data-enext]')){st.i++;draw();return}
+    if(e.target.closest('[data-eagain]')){st.qs=null;draw()}
+  });
+  draw();
+}
+function exInit(){
+  exMount('exP',[['nghe','Nghe chọn pinyin'],['thanh','Chọn thanh điệu'],['am','Phân biệt âm']],genP);
+  exMount('exR',[['hinh','Nhìn hình đoán bộ'],['chu','Chữ thuộc bộ nào'],['nghia','Nghĩa của bộ']],genR);
+}
 /* ---------- CHUNG ---------- */
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){stop();say(s.dataset.say)}});
 const VIEWS=['lo-trinh','pinyin','bo-thu','nguyen-tac','tu-vung','flashcard','bai-doc','bai-hat','kiem-tra'];
@@ -692,7 +844,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#list',W.map(w=>({'Chữ Hán':w.h,'Pinyin':w.p,'Hán Việt':w.hv,'Nghĩa':w.v,'Cấp · chủ đề':tagOf(w),'Đã thuộc':known.has(w.h)?'Có':'Chưa'}))));
-hot?.snapshot?.(()=>({known:[...known],plan:[...plan],ci,pi,Z,lv}));
+hot?.snapshot?.(()=>({known:[...known],plan:[...plan],ci,pi,Z,lv,EX}));
 
 $('lvG').innerHTML=LV.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');
 function applyLv(fresh){
@@ -704,7 +856,7 @@ function applyLv(fresh){
 function setLv(i){if(i===lv)return;lv=i;ci=0;pi=0;save();applyLv(true)}
 $('lvG').addEventListener('change',()=>setLv(+$('lvG').value));
 $('ladder').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)setLv(+b.dataset.lv)});
-mk();rads();vis();applyLv(false);
+mk();rads();vis();applyLv(false);exInit();
 if(Z&&Z.lv===lv)quiz();else quizStart();
 route();
 }
