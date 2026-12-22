@@ -998,7 +998,7 @@ function sAlign(T,R){
 function sGrade(it,alts){
   const T=sSyl(it.h);if(!T.length)return;
   let best=null;
-  for(const a of alts){const R=sSyl(a);if(!R.length)continue;const g=sAlign(T,R);g.heard=a;g.hp=R.map(x=>x.p).join(' ');if(!best||g.score>best.score)best=g}
+  for(const [k,a] of alts.entries()){const R=sSyl(a);if(!R.length)continue;const g=sAlign(T,R);g.score-=8*k;g.heard=a;g.hp=R.map(x=>x.p).join(' ');if(!best||g.score>best.score)best=g}
   if(!best){sMsg('Máy chưa nghe ra tiếng Trung. Thử nói rõ hơn nhé.');return}
   const sc=Math.min(100,best.score),cl=sc>=85?'g':sc>=60?'m':'b',lab=sc>=85?'Rất tốt!':sc>=60?'Khá, còn vài chỗ cần sửa.':'Cần luyện thêm.';
   const bad=best.res.filter(x=>x.s<1);
