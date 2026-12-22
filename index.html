@@ -969,7 +969,8 @@ function sDraw(keep){
 }
 function sSyl(t){
   if(!window.pinyinPro)return [...t].filter(c=>/[\u3400-\u9fff]/.test(c)).map(c=>({c,p:'',i:'',f:'',t:-1}));
-  return pinyinPro.pinyin(t,{type:'all'}).filter(x=>x.isZh).map(x=>({c:x.origin,p:x.pinyin,i:x.initial,f:x.final,t:x.num}));
+  const A=pinyinPro.pinyin(t,{type:'all'}),B=pinyinPro.pinyin(t,{type:'all',toneType:'none'});
+  return A.map((x,k)=>({x,y:B[k]})).filter(o=>o.x.isZh).map(({x,y})=>({c:x.origin,p:x.pinyin,i:y.initial,f:y.final,t:x.num}));
 }
 const tn=t=>t?'thanh '+t:'thanh nhẹ';
 function sSim(a,b){
@@ -1002,7 +1003,7 @@ function sGrade(it,alts){
   if(!best){sMsg('Máy chưa nghe ra tiếng Trung. Thử nói rõ hơn nhé.');return}
   const sc=Math.min(100,best.score),cl=sc>=85?'g':sc>=60?'m':'b',lab=sc>=85?'Rất tốt!':sc>=60?'Khá, còn vài chỗ cần sửa.':'Cần luyện thêm.';
   const bad=best.res.filter(x=>x.s<1);
-  const tips=new Set();bad.forEach(x=>x.n.forEach(s=>{if(s.startsWith('thanh'))tips.add('Ôn lại 4 thanh điệu ở mục <a href="#pinyin">Pinyin</a> và bài tập “Chọn thanh điệu”.');else if(s.startsWith('âm đầu'))tips.add('Luyện bài tập “Phân biệt âm” ở mục <a href="#pinyin">Pinyin</a> (zh/z, ch/c, sh/s, j/q/x, n/l).');else if(s.startsWith('vần'))tips.add('Chú ý vần mũi -n / -ng: an/ang, en/eng, in/ing.')}));
+  const tips=new Set();bad.forEach(x=>x.n.forEach(s=>{if(s.startsWith('thanh'))tips.add('Ôn lại 4 thanh điệu ở mục <a href="#pinyin">Pinyin</a> và bài tập “Chọn thanh điệu”.');else if(s.startsWith('âm đầu'))tips.add('Luyện bài tập “Phân biệt âm” ở mục <a href="#pinyin">Pinyin</a> (zh/z, ch/c, sh/s, j/q/x, n/l).');else if(s.startsWith('vần'))tips.add('Nghe kỹ phần vần ở câu mẫu, nhất là vần mũi an/ang, en/eng, in/ing và u/ü.')}));
   $('sRes').innerHTML=`<div class="sscore ${cl}">${sc}<small style="font-size:20px">/100</small></div><p><strong>${lab}</strong></p>
   <p class="count" style="margin:0">Máy nghe được: <span class="hz" style="font-size:18px;color:var(--ink)">${esc(best.heard)}</span> · ${esc(best.hp)}</p>
   <div class="sys">${best.res.map(x=>`<span class="sy ${x.s>=1?'ok':x.s>=.6?'mid':'bad'}"><span class="hz">${x.t.c}</span><small>${x.t.p}</small></span>`).join('')}</div>
