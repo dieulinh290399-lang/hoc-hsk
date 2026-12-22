@@ -196,6 +196,15 @@ footer{background:var(--pink);font-size:14px}
 .sy.ok{border-color:var(--ok)}.sy.mid{border-color:light-dark(#d99a00,#f0c04a)}.sy.bad{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 10%,var(--bg))}
 .lnb{display:grid;gap:6px;align-content:start}
 @media(max-width:860px){.spk2{grid-template-columns:minmax(0,1fr)}}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0 22px}
+.les{text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.les[aria-pressed=true]{border-color:var(--rose);background:var(--pink)}
+.les b{display:block}.les small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rose)}
+.tdots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tdot{min-width:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;font:inherit;font-size:14px;cursor:pointer}
+.tdot.cur{outline:2px solid var(--rose);outline-offset:2px}.tdot.ok{border-color:var(--ok)}.tdot.mid{border-color:light-dark(#d99a00,#f0c04a)}.tdot.bad{border-color:var(--rose)}
+#sTest{margin:14px 0 22px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder button small{display:none}}
 @media(max-width:860px){.hero .wrap,.two,.fc{grid-template-columns:minmax(0,1fr)}.pic{max-width:460px;width:100%;margin:0 auto}}
 @media(max-width:600px){.tones{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}
@@ -293,11 +302,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <label for="mF">Vận mẫu<select id="mF"></select></label>
 <label for="mT">Thanh điệu<select id="mT"><option value="1">1 ˉ</option><option value="2">2 ˊ</option><option value="3">3 ˇ</option><option value="4">4 ˋ</option><option value="0">nhẹ</option></select></label>
 </div>
-<div class="mrow"><div class="out" id="mOut"></div><button class="ico" id="mSay" aria-label="Nghe âm ghép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><div class="count" id="mHint" role="status"></div>
+<div class="mrow"><div class="out" id="mOut"></div><button class="ico" id="mSay" aria-label="Nghe âm ghép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button class="ico" id="mSpk" aria-label="Luyện nói âm này"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button></div><div class="count" id="mHint" role="status"></div>
 <div class="count" id="mNote"></div>
 <h3>Câu luyện miệng (dân gian)</h3>
-<div class="ex"><span class="hz">妈妈骑马，马慢，妈妈骂马。</span><small>Māma qí mǎ, mǎ màn, māma mà mǎ. · Mẹ cưỡi ngựa, ngựa chậm, mẹ mắng ngựa. Luyện 4 thanh của “ma”.</small><button class="btn" data-say="妈妈骑马，马慢，妈妈骂马。" style="margin-top:8px">Nghe</button></div>
-<div class="ex"><span class="hz">四是四，十是十，十四是十四，四十是四十。</span><small>Sì shì sì, shí shì shí, shísì shì shísì, sìshí shì sìshí. · Phân biệt s và sh.</small><button class="btn" data-say="四是四，十是十，十四是十四，四十是四十。" style="margin-top:8px">Nghe</button></div>
+<div class="ex"><span class="hz">妈妈骑马，马慢，妈妈骂马。</span><small>Māma qí mǎ, mǎ màn, māma mà mǎ. · Mẹ cưỡi ngựa, ngựa chậm, mẹ mắng ngựa. Luyện 4 thanh của “ma”.</small><button class="btn" data-say="妈妈骑马，马慢，妈妈骂马。" style="margin-top:8px">Nghe</button> <button class="btn" data-speak="妈妈骑马，马慢，妈妈骂马。" style="margin-top:8px">Luyện nói</button></div>
+<div class="ex"><span class="hz">四是四，十是十，十四是十四，四十是四十。</span><small>Sì shì sì, shí shì shí, shísì shì shísì, sìshí shì sìshí. · Phân biệt s và sh.</small><button class="btn" data-say="四是四，十是十，十四是十四，四十是四十。" style="margin-top:8px">Nghe</button> <button class="btn" data-speak="四是四，十是十，十四是十四，四十是四十。" style="margin-top:8px">Luyện nói</button></div>
 </div>
 </div>
 <h3 style="margin-top:36px">Bài tập pinyin</h3>
@@ -397,6 +406,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="row">
 <button class="btn" id="cPrev">← Trước</button>
 <button class="btn" id="cSay">Nghe</button>
+<button class="btn" id="cSpk">Luyện nói</button>
 <button class="btn" id="cNo">Chưa nhớ</button>
 <button class="btn ok" id="cYes">Đã nhớ</button>
 <button class="btn" id="cNext">Sau →</button>
@@ -428,7 +438,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="view band" id="luyen-noi"><div class="wrap">
 <h2>Luyện nói và chấm điểm phát âm</h2>
 <p>Nghe mẫu, bấm micro rồi đọc to. Trang nhận dạng giọng nói và so từng chữ theo âm đầu, vần và thanh điệu. Điểm chỉ là gần đúng vì máy hay tự sửa về từ hợp lý, nên hãy nghe lại giọng mình để tự so với mẫu.</p>
-<div class="tabs" id="sTabs"><button data-sm="tu">Từ vựng</button><button data-sm="doc">Câu trong bài đọc</button><button data-sm="nhap">Tự nhập câu</button></div>
+<div class="tabs" id="sTabs"><button data-sm="bai">Bài luyện theo chủ đề</button><button data-sm="tu">Từ vựng</button><button data-sm="doc">Câu trong bài đọc</button><button data-sm="nhap">Tự nhập câu</button><button data-sm="kt">Kiểm tra phát âm</button></div>
+<div id="sLess" class="lessons" hidden></div>
+<div id="sTest" hidden></div>
 <div class="tools" id="sCustomRow" hidden><input id="sIn" type="text" placeholder="Nhập câu tiếng Trung, ví dụ 我喜欢学习汉语" aria-label="Câu muốn luyện" lang="zh" style="flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)"><button class="btn pri" id="sUse">Dùng câu này</button></div>
 <div class="spk2">
 <div class="scard">
@@ -444,6 +456,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div>
 <div>
 <div id="sRes"><p class="count">Kết quả chấm sẽ hiện ở đây sau khi bạn nói.</p></div>
+<h3>Lỗi bạn hay mắc</h3>
+<div id="sErrB"><p class="count">Chưa có dữ liệu. Sau vài lượt nói, trang sẽ tổng hợp lỗi âm đầu, vần và thanh điệu bạn hay gặp.</p></div>
 <h3>Lượt luyện gần đây</h3>
 <div id="sHist"><p class="count">Chưa có lượt nào.</p></div>
 <h3>Mẹo để được chấm chính xác</h3>
@@ -642,7 +656,7 @@ function sylChar(s,t){if(!t)return NEU[s]||(SYL[s]?'':null);const v=SYL[s];if(!v
 function mk(){
   const[s,n]=spell($('mI').value,$('mF').value),t=+$('mT').value;
   $('mOut').textContent=tone(s,t);
-  const ch=sylChar(s,t),b=$('mSay');b.disabled=!ch;if(ch)b.dataset.say=ch;else delete b.dataset.say;
+  const ch=sylChar(s,t),b=$('mSay');b.disabled=!ch;if(ch)b.dataset.say=ch;else delete b.dataset.say;const b2=$('mSpk');b2.disabled=!ch;if(ch)b2.dataset.speak=ch;else delete b2.dataset.speak;
   $('mHint').textContent=ch===null?'Âm tiết này không có hoặc rất hiếm trong tiếng Phổ thông.':ch===''?'Âm này chưa có chữ thông dụng để đọc mẫu; thử thanh điệu khác.':'Bấm loa để nghe (đọc bằng chữ '+ch+').';
   $('mNote').textContent=(n.join(' ')||'Viết nguyên dạng.')+' Dấu thanh: '+(t?'đặt theo thứ tự a → o, e → i, u, ü.':'thanh nhẹ không có dấu.');
 }
@@ -739,7 +753,7 @@ $('tSel').innerHTML=topOpts(true);$('fT').innerHTML=topOpts(false);$('zT').inner
 function list(){
   const q=$('q').value.trim(),qs=strip(q),f=$('tSel').value,k=$('kSel').value;
   const rows=W.filter(w=>inLv(w,f)&&(k==='all'||(k==='known')===known.has(w.h))&&(!q||w.h.includes(q)||strip(w.p+' '+w.v+' '+w.hv).includes(qs)));
-  $('tb').innerHTML=rows.map(w=>{const on=known.has(w.h);return `<tr><td class="big hz">${w.h}</td><td><span class="py">${w.p}</span></td><td>${w.hv}</td><td>${w.v}</td><td>${tagOf(w)}</td><td><button class="ico" data-say="${w.h}" aria-label="Nghe ${w.h}">${SPK}</button> <button class="ico" data-w="${w.h}" aria-label="Hướng dẫn viết ${w.h}">${PEN}</button> <button class="ico${on?' on':''}" data-k="${w.h}" aria-pressed="${on}" aria-label="Đã thuộc ${w.h}">${TICK}</button></td></tr>`}).join('')||'<tr><td colspan="6">Không tìm thấy từ phù hợp.</td></tr>';
+  $('tb').innerHTML=rows.map(w=>{const on=known.has(w.h);return `<tr><td class="big hz">${w.h}</td><td><span class="py">${w.p}</span></td><td>${w.hv}</td><td>${w.v}</td><td>${tagOf(w)}</td><td><button class="ico" data-say="${w.h}" aria-label="Nghe ${w.h}">${SPK}</button> <button class="ico" data-speak="${w.h}" aria-label="Luyện nói ${w.h}">${MIC}</button> <button class="ico" data-w="${w.h}" aria-label="Hướng dẫn viết ${w.h}">${PEN}</button> <button class="ico${on?' on':''}" data-k="${w.h}" aria-pressed="${on}" aria-label="Đã thuộc ${w.h}">${TICK}</button></td></tr>`}).join('')||'<tr><td colspan="6">Không tìm thấy từ phù hợp.</td></tr>';
   const LW=W.filter(w=>w.l===lv);$('cnt').textContent=`${rows.length} từ · đã thuộc ${LW.filter(w=>known.has(w.h)).length}/${LW.length} từ của ${LV[lv].n}`;
 }
 ['q','tSel','kSel'].forEach(id=>$(id).addEventListener('input',list));
@@ -808,6 +822,7 @@ $('card').addEventListener('click',()=>$('card').classList.toggle('flip'));
 $('cPrev').addEventListener('click',()=>move(-1));$('cNext').addEventListener('click',()=>move(1));
 $('cYes').addEventListener('click',()=>mark(true));$('cNo').addEventListener('click',()=>mark(false));
 $('cSay').addEventListener('click',()=>{if(deck[ci])say(deck[ci].h)});
+$('cSpk').addEventListener('click',e=>{e.stopPropagation();if(deck[ci]){sStop();sMode='nhap';sCustom=deck[ci].h;$('sIn').value=sCustom;sI=0;sDraw();location.hash='luyen-noi'}});
 $('fT').addEventListener('change',()=>{ci=0;build()});$('fNew').addEventListener('change',()=>{ci=0;build()});
 document.addEventListener('keydown',e=>{
   if(location.hash!=='#flashcard'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
@@ -947,24 +962,84 @@ function exInit(){
 }
 /* ---------- LUYỆN NÓI ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let sMode='tu',sList=[],sI=0,sCustom='',sRec=null,sMR=null,sChunks=[],sAudio=null,sBusy=false;
-const sBest=store.get('say',{}),sHist=[];
+let sMode='bai',sList=[],sI=0,sCustom='',sRec=null,sMR=null,sChunks=[],sAudio=null,sBusy=false,sLes='thanh',sTest=null;
+const sBest=store.get('say',{}),sHist=[],sErr=store.get('sayErr',{});
 const sMsg=t=>{$('sMsg').textContent=t};
 const pyOf=h=>{try{return window.pinyinPro?pinyinPro.pinyin(h):''}catch(e){return ''}};
+const LES=[
+ {k:'thanh',t:'Bốn thanh điệu',d:'Một âm tiết, đổi thanh là đổi nghĩa',it:[['妈','mā','mẹ'],['麻','má','cây gai; tê'],['马','mǎ','ngựa'],['骂','mà','mắng'],['八','bā','số 8'],['拔','bá','nhổ'],['把','bǎ','cầm, nắm'],['爸','bà','bố'],['汤','tāng','canh'],['糖','táng','đường, kẹo'],['躺','tǎng','nằm'],['烫','tàng','bỏng, nóng']]},
+ {k:'cap',t:'Cặp thanh trong từ hai chữ',d:'Ghép thanh 1–4 với nhau, có biến điệu 3+3',it:[['天空','tiānkōng','bầu trời (1+1)'],['中国','Zhōngguó','Trung Quốc (1+2)'],['喝水','hē shuǐ','uống nước (1+3)'],['生日','shēngrì','sinh nhật (1+4)'],['学生','xuésheng','học sinh (2+nhẹ)'],['同学','tóngxué','bạn học (2+2)'],['没有','méiyǒu','không có (2+3)'],['学校','xuéxiào','trường học (2+4)'],['老师','lǎoshī','giáo viên (3+1)'],['你好','nǐ hǎo','xin chào (3+3 → đọc 2+3)'],['可是','kěshì','nhưng (3+4)'],['面包','miànbāo','bánh mì (4+1)'],['问题','wèntí','câu hỏi (4+2)'],['电脑','diànnǎo','máy tính (4+3)'],['再见','zàijiàn','tạm biệt (4+4)']]},
+ {k:'zcs',t:'zh ch sh r và z c s',d:'Uốn lưỡi và không uốn lưỡi',it:[['知道','zhīdào','biết'],['自己','zìjǐ','bản thân'],['吃饭','chīfàn','ăn cơm'],['词典','cídiǎn','từ điển'],['老师','lǎoshī','giáo viên'],['四十','sìshí','bốn mươi'],['中文','Zhōngwén','tiếng Trung'],['总是','zǒngshì','luôn luôn'],['出租车','chūzūchē','xe taxi'],['早上','zǎoshang','buổi sáng'],['日本','Rìběn','Nhật Bản'],['四是四，十是十。','sì shì sì, shí shì shí.','Bốn là bốn, mười là mười.']]},
+ {k:'jqx',t:'j q x',d:'Mặt lưỡi chạm ngạc, môi dẹt',it:[['鸡蛋','jīdàn','trứng gà'],['七','qī','số 7'],['西瓜','xīguā','dưa hấu'],['家','jiā','nhà'],['钱','qián','tiền'],['先生','xiānsheng','ông, ngài'],['觉得','juéde','cảm thấy'],['去','qù','đi'],['学习','xuéxí','học tập'],['请进','qǐng jìn','mời vào'],['休息','xiūxi','nghỉ ngơi'],['机场','jīchǎng','sân bay']]},
+ {k:'nl',t:'n, l và r',d:'Âm mũi n, âm bên l, âm r',it:[['你','nǐ','bạn'],['里','lǐ','trong'],['男','nán','nam'],['蓝','lán','màu xanh lam'],['牛奶','niúnǎi','sữa bò'],['流利','liúlì','lưu loát'],['女儿','nǚ’ér','con gái'],['绿','lǜ','màu xanh lá'],['热','rè','nóng'],['人','rén','người'],['认识','rènshi','quen biết'],['那里','nàli','chỗ đó']]},
+ {k:'mui',t:'Vần mũi -n và -ng',d:'an/ang, en/eng, in/ing',it:[['晚上','wǎnshang','buổi tối'],['忙','máng','bận'],['门','mén','cửa'],['朋友','péngyou','bạn bè'],['新','xīn','mới'],['星期','xīngqī','tuần'],['饭店','fàndiàn','khách sạn, nhà hàng'],['房间','fángjiān','phòng'],['很冷','hěn lěng','rất lạnh'],['音乐','yīnyuè','âm nhạc'],['电影','diànyǐng','phim'],['看病','kàn bìng','khám bệnh']]},
+ {k:'u',t:'Vần ü',d:'Tròn môi như u, lưỡi như i',it:[['女','nǚ','nữ'],['绿色','lǜsè','màu xanh lá'],['去','qù','đi'],['雨','yǔ','mưa'],['鱼','yú','cá'],['学','xué','học'],['月','yuè','tháng; trăng'],['句子','jùzi','câu'],['旅游','lǚyóu','du lịch'],['运动','yùndòng','vận động'],['下雨','xià yǔ','trời mưa'],['音乐','yīnyuè','âm nhạc']]},
+ {k:'giao',t:'Câu giao tiếp',d:'Câu ngắn dùng hằng ngày',it:[['你好！','Nǐ hǎo!','Xin chào!'],['谢谢你。','Xièxie nǐ.','Cảm ơn bạn.'],['对不起。','Duìbuqǐ.','Xin lỗi.'],['没关系。','Méi guānxi.','Không sao.'],['你叫什么名字？','Nǐ jiào shénme míngzi?','Bạn tên là gì?'],['我是越南人。','Wǒ shì Yuènán rén.','Tôi là người Việt Nam.'],['现在几点？','Xiànzài jǐ diǎn?','Bây giờ mấy giờ?'],['这个多少钱？','Zhège duōshao qián?','Cái này bao nhiêu tiền?'],['我听不懂。','Wǒ tīng bu dǒng.','Tôi nghe không hiểu.'],['请再说一遍。','Qǐng zài shuō yí biàn.','Xin nói lại một lần nữa.']]},
+ {k:'lai',t:'Câu luyện miệng',d:'Câu dân gian khó đọc nhanh',it:[['妈妈骑马，马慢，妈妈骂马。','Māma qí mǎ, mǎ màn, māma mà mǎ.','Mẹ cưỡi ngựa, ngựa chậm, mẹ mắng ngựa.'],['四是四，十是十，十四是十四，四十是四十。','Sì shì sì, shí shì shí, shísì shì shísì, sìshí shì sìshí.','Bốn là bốn, mười là mười, mười bốn là mười bốn, bốn mươi là bốn mươi.'],['吃葡萄不吐葡萄皮，不吃葡萄倒吐葡萄皮。','Chī pútao bù tǔ pútao pí, bù chī pútao dào tǔ pútao pí.','Ăn nho không nhả vỏ nho, không ăn nho lại nhả vỏ nho.'],['八百标兵奔北坡。','Bābǎi biāobīng bēn běi pō.','Tám trăm lính tiêu binh chạy về dốc bắc.']]}
+].map(L=>({...L,it:L.it.map(([h,p,v])=>({h,p,v}))}));
+const lesOf=k=>LES.find(L=>L.k===k)||LES[0];
 function sItems(){
+  if(sMode==='bai')return lesOf(sLes).it;
+  if(sMode==='kt')return sTest?sTest.items:[];
   if(sMode==='tu')return W.filter(w=>w.l===lv).map(w=>({h:w.h,p:w.p,v:w.v}));
   if(sMode==='doc')return PL().flatMap(x=>x.l.map(l=>({h:l[1],p:l[2],v:l[3]})));
   return sCustom?[{h:sCustom,p:'',v:''}]:[];
 }
+const clsOf=s=>s>=85?'ok':s>=60?'mid':'bad';
+function sLessDraw(){
+  $('sLess').innerHTML=LES.map(L=>{const d=L.it.filter(x=>sBest[x.h]!=null),a=d.length?Math.round(d.reduce((s,x)=>s+sBest[x.h],0)/d.length):null;
+    const st=d.length===L.it.length&&a>=85?' ★★★':d.length===L.it.length&&a>=70?' ★★':d.length?' ★':'';
+    return `<button class="les" data-les="${L.k}" aria-pressed="${L.k===sLes}"><b>${L.t}${st}</b><small>${L.d}</small><small>${d.length}/${L.it.length} đã nói${a!=null?` · trung bình ${a} điểm`:''}</small><span class="bar"><i style="width:${Math.round(100*d.length/L.it.length)}%"></i></span></button>`}).join('');
+}
+function sNewTest(){
+  const pool=[...W.filter(w=>w.l===lv).map(w=>({h:w.h,p:w.p,v:w.v})),...PL().flatMap(x=>x.l.map(l=>({h:l[1],p:l[2],v:l[3]}))).filter(x=>[...x.h].length<=14),...LES.flatMap(L=>L.it)];
+  const seen=new Set(),items=[];
+  for(const x of pool.sort(()=>Math.random()-.5)){if(seen.has(x.h))continue;seen.add(x.h);items.push(x);if(items.length===10)break}
+  sTest={items,sc:Array(items.length).fill(null),err:{i:0,f:0,t:0},bad:[]};sI=0;
+}
+function sTestDraw(){
+  if(!sTest)sNewTest();
+  const T=sTest,n=T.sc.filter(x=>x!=null).length;
+  let h=`<p>Bài kiểm tra 10 câu ngẫu nhiên theo ${LV[lv].n}: từ vựng, câu trong bài đọc và câu luyện. Nói lần lượt từng câu; bấm ô số để quay lại câu bất kỳ. Mỗi câu lấy điểm lần nói gần nhất.</p>
+  <div class="tdots">${T.sc.map((s,k)=>`<button class="tdot${s!=null?' '+clsOf(s):''}${k===sI?' cur':''}" data-ti="${k}" aria-label="Câu ${k+1}">${k+1}${s!=null?`<br><small>${s}</small>`:''}</button>`).join('')}</div>`;
+  if(n===T.sc.length){
+    const avg=Math.round(T.sc.reduce((a,b)=>a+b,0)/n),rank=avg>=90?'Xuất sắc':avg>=80?'Giỏi':avg>=65?'Khá':avg>=50?'Trung bình':'Cần luyện thêm';
+    const e=T.err,tot=e.i+e.f+e.t,top=tot?[['i','âm đầu','zcs'],['f','vần','mui'],['t','thanh điệu','thanh']].sort((a,b)=>e[b[0]]-e[a[0]])[0]:null;
+    h+=`<div class="scard" style="text-align:left"><p style="margin:0">Kết quả bài kiểm tra</p><div class="sscore ${avg>=85?'g':avg>=60?'m':'b'}">${avg}<small style="font-size:20px">/100</small></div><p><strong>${rank}</strong></p>
+    <p>Số lỗi: âm đầu ${e.i} · vần ${e.f} · thanh điệu ${e.t}</p>
+    ${top&&e[top[0]]?`<p>Bạn sai nhiều nhất ở <strong>${top[1]}</strong>. <button class="btn" data-golesson="${top[2]}">Luyện bài ${lesOf(top[2]).t}</button></p>`:'<p>Không có lỗi nào. Tuyệt vời!</p>'}
+    <button class="btn pri" id="sTestNew">Làm bài kiểm tra mới</button></div>`;
+  }else h+=`<p class="count">Đã nói ${n}/${T.sc.length} câu. <button class="btn" id="sTestNew">Đổi bộ câu khác</button></p>`;
+  $('sTest').innerHTML=h;
+}
+const ERRK=s=>s.startsWith('thanh')||s.startsWith('thanh nhẹ')?'t':s.startsWith('âm đầu')?'i':s.startsWith('vần')?'f':null;
+function lesFor(key){
+  const [k,v]=[key[0],key.slice(2)];
+  if(k==='t')return 'cap';
+  if(k==='f')return /ü|v/.test(v)?'u':'mui';
+  return /\b(j|q|x)\b/.test(v)?'jqx':/\b(n|l|r)\b/.test(v)&&!/\b(zh|ch|sh|z|c|s)\b/.test(v)?'nl':/\b(zh|ch|sh|z|c|s|r)\b/.test(v)?'zcs':'thanh';
+}
+function sErrDraw(){
+  const E=Object.entries(sErr).sort((a,b)=>b[1]-a[1]);
+  if(!E.length){$('sErrB').innerHTML='<p class="count">Chưa có dữ liệu. Sau vài lượt nói, trang sẽ tổng hợp lỗi âm đầu, vần và thanh điệu bạn hay gặp.</p>';return}
+  const sum={i:0,f:0,t:0};E.forEach(([k,n])=>sum[k[0]]+=n);
+  const lab={i:'Âm đầu',f:'Vần',t:'Thanh'};
+  $('sErrB').innerHTML=`<p>Tổng số lỗi đã ghi: âm đầu ${sum.i} · vần ${sum.f} · thanh điệu ${sum.t}</p>
+  <ul class="g">${E.slice(0,6).map(([k,n])=>{const L=lesOf(lesFor(k));return `<li>${lab[k[0]]}: <strong>${esc(k.slice(2))}</strong> · ${n} lần <button class="btn" data-golesson="${L.k}" style="min-height:32px;padding:2px 10px">Luyện: ${L.t}</button></li>`}).join('')}</ul>
+  <button class="btn" id="sErrReset">Xóa thống kê lỗi</button>`;
+}
 function sDraw(keep){
   $('sTabs').querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sMode));
   $('sCustomRow').hidden=sMode!=='nhap';
+  $('sLess').hidden=sMode!=='bai';if(sMode==='bai')sLessDraw();
+  $('sTest').hidden=sMode!=='kt';if(sMode==='kt'&&!sTest)sNewTest();
   sList=sItems();if(sI>=sList.length)sI=0;
+  if(sMode==='kt')sTestDraw();
   const it=sList[sI];
   if(!keep){$('sRes').innerHTML='<p class="count">Kết quả chấm sẽ hiện ở đây sau khi bạn nói.</p>';$('sPlay').disabled=true;sMsg('')}
   if(!it){$('sHz').textContent='';$('sPy').textContent='';$('sVn').textContent='Nhập câu tiếng Trung ở ô phía trên rồi bấm “Dùng câu này”.';$('sPos').textContent='';$('sBestT').textContent='';return}
   $('sHz').textContent=it.h;$('sPy').textContent=it.p||pyOf(it.h);$('sVn').textContent=it.v;
-  $('sPos').textContent=sMode==='nhap'?'Câu tự nhập':`${sMode==='tu'?'Từ':'Câu'} ${sI+1}/${sList.length} · ${LV[lv].n}`;
+  $('sPos').textContent=sMode==='nhap'?'Câu tự nhập':sMode==='bai'?`${lesOf(sLes).t} · ${sI+1}/${sList.length}`:sMode==='kt'?`Bài kiểm tra · câu ${sI+1}/${sList.length}`:`${sMode==='tu'?'Từ':'Câu'} ${sI+1}/${sList.length} · ${LV[lv].n}`;
   const b=sBest[it.h];$('sBestT').textContent=b!=null?`Điểm cao nhất của bạn cho câu này: ${b}`:'';
 }
 function sSyl(t){
@@ -1014,6 +1089,15 @@ function sGrade(it,alts){
   sHist.unshift({h:it.h,s:sc});if(sHist.length>10)sHist.pop();
   const avg=Math.round(sHist.reduce((a,b)=>a+b.s,0)/sHist.length);
   $('sHist').innerHTML=`<p>Điểm trung bình ${sHist.length} lượt gần nhất: <strong>${avg}</strong></p><ul class="g">${sHist.map(x=>`<li><span class="hz">${esc(x.h)}</span> · ${x.s} điểm</li>`).join('')}</ul>`;
+  const cnt={i:0,f:0,t:0};
+  bad.forEach(x=>x.n.forEach(s=>{const k=ERRK(s);if(!k)return;cnt[k]++;const key=k+':'+(k==='t'?s.replace(/^thanh /,'').replace(/ thanh /g,' '):s.replace(/^(âm đầu|vần) /,''));sErr[key]=(sErr[key]||0)+1}));
+  store.set('sayErr',sErr);sErrDraw();
+  if(sMode==='bai')sLessDraw();
+  if(sMode==='kt'&&sTest&&sList===sTest.items){
+    if(sTest.sc[sI]!=null&&sTest.last&&sTest.last[sI])Object.keys(cnt).forEach(k=>sTest.err[k]-=sTest.last[sI][k]);
+    sTest.last=sTest.last||[];sTest.last[sI]=cnt;Object.keys(cnt).forEach(k=>sTest.err[k]+=cnt[k]);
+    sTest.sc[sI]=sc;sTestDraw();
+  }
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function sBtn(){$('sMic').classList.toggle('rec',sBusy);$('sMicT').textContent=sBusy?'Đang nghe… bấm để dừng':'Bấm để nói'}
@@ -1039,6 +1123,11 @@ async function sStart(){
   try{sRec.start()}catch(e){sMsg('Không bắt đầu nhận dạng được, thử lại nhé.');sStop()}
 }
 $('sTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;sStop();sMode=b.dataset.sm;sI=0;sDraw()});
+$('sLess').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(!b)return;sStop();sLes=b.dataset.les;sI=0;sDraw()});
+$('sTest').addEventListener('click',e=>{const d=e.target.closest('[data-ti]');if(d){sStop();sI=+d.dataset.ti;sDraw();return}if(e.target.closest('#sTestNew')){sStop();sNewTest();sDraw()}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-golesson]');if(!g)return;sStop();sMode='bai';sLes=g.dataset.golesson;sI=0;sDraw();$('sTabs').scrollIntoView({behavior:'smooth',block:'start'})});
+$('sErrB').addEventListener('click',e=>{if(e.target.closest('#sErrReset')&&confirm('Xóa toàn bộ thống kê lỗi phát âm?')){Object.keys(sErr).forEach(k=>delete sErr[k]);store.set('sayErr',sErr);sErrDraw()}});
+sErrDraw();
 $('sUse').addEventListener('click',()=>{const v=$('sIn').value.trim();if(!/[\u3400-\u9fff]/.test(v)){sMsg('Hãy nhập câu có chữ Hán.');return}sCustom=v;sI=0;sDraw()});
 $('sIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('sUse').click()});
 $('sPrev').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=(sI-1+sList.length)%sList.length;sDraw()});
