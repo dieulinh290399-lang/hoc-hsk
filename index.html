@@ -201,6 +201,12 @@ footer{background:var(--pink);font-size:14px}
 .les[aria-pressed=true]{border-color:var(--rose);background:var(--pink)}
 .les b{display:block}.les small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 [hidden]{display:none!important}
+.dict{margin:6px 0 26px}.dict h3{margin-top:22px}
+.dhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:20px;padding:16px 20px;margin-top:12px}
+.dbig{font-size:clamp(56px,10vw,84px);line-height:1.1}
+.dch,.dchip{display:grid;justify-items:start;gap:2px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;text-align:left}
+.dch:hover,.dchip:hover{border-color:var(--rose)}.dch .hz{font-size:26px}.dch small{font-size:13px;color:var(--mute)}.dch small.py{color:var(--rose)}.dchip{display:inline-block}
+.dict .row .btn svg{width:18px;height:18px;vertical-align:-3px}
 .bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rose)}
 .tdots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tdot{min-width:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;font:inherit;font-size:14px;cursor:pointer}
@@ -439,10 +445,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="view band" id="luyen-noi"><div class="wrap">
 <h2>Luyện nói và chấm điểm phát âm</h2>
 <p>Nghe mẫu, bấm micro rồi đọc to. Trang nhận dạng giọng nói và so từng chữ theo âm đầu, vần và thanh điệu. Điểm chỉ là gần đúng vì máy hay tự sửa về từ hợp lý, nên hãy nghe lại giọng mình để tự so với mẫu.</p>
-<div class="tabs" id="sTabs"><button data-sm="bai">Bài luyện theo chủ đề</button><button data-sm="tu">Từ vựng</button><button data-sm="doc">Câu trong bài đọc</button><button data-sm="nhap">Tự nhập câu</button><button data-sm="kt">Kiểm tra phát âm</button></div>
+<div class="tabs" id="sTabs"><button data-sm="bai">Bài luyện theo chủ đề</button><button data-sm="tu">Từ vựng</button><button data-sm="doc">Câu trong bài đọc</button><button data-sm="tra">Tra từ</button><button data-sm="kt">Kiểm tra phát âm</button></div>
 <div id="sLess" class="lessons" hidden></div>
 <div id="sTest" hidden></div>
-<div class="tools" id="sCustomRow" hidden><input id="sIn" type="text" placeholder="Nhập câu tiếng Trung, ví dụ 我喜欢学习汉语" aria-label="Câu muốn luyện" lang="zh" style="flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)"><button class="btn pri" id="sUse">Dùng câu này</button></div>
+<div id="sCustomRow" hidden><div class="tools"><input id="sIn" type="search" placeholder="Tra từ: chữ Hán, pinyin, tiếng Việt hoặc Hán Việt (vd 学习, xuexi, học)" aria-label="Từ cần tra" lang="zh" style="flex:1 1 260px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)"><button class="btn pri" id="sUse">Tra</button></div><div class="dict" id="sDict"></div></div>
 <div class="spk2">
 <div class="scard">
 <span class="count" id="sPos"></span>
@@ -823,7 +829,7 @@ $('card').addEventListener('click',()=>$('card').classList.toggle('flip'));
 $('cPrev').addEventListener('click',()=>move(-1));$('cNext').addEventListener('click',()=>move(1));
 $('cYes').addEventListener('click',()=>mark(true));$('cNo').addEventListener('click',()=>mark(false));
 $('cSay').addEventListener('click',()=>{if(deck[ci])say(deck[ci].h)});
-$('cSpk').addEventListener('click',e=>{e.stopPropagation();if(deck[ci]){sStop();sMode='nhap';sCustom=deck[ci].h;$('sIn').value=sCustom;sI=0;sDraw();location.hash='luyen-noi'}});
+$('cSpk').addEventListener('click',e=>{e.stopPropagation();if(deck[ci]){sStop();sMode='tra';sLookup(deck[ci].h);location.hash='luyen-noi'}});
 $('fT').addEventListener('change',()=>{ci=0;build()});$('fNew').addEventListener('change',()=>{ci=0;build()});
 document.addEventListener('keydown',e=>{
   if(location.hash!=='#flashcard'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
@@ -961,6 +967,152 @@ function exInit(){
   exMount('exP',[['nghe','Nghe chọn pinyin'],['thanh','Chọn thanh điệu'],['am','Phân biệt âm']],genP);
   exMount('exR',[['hinh','Nhìn hình đoán bộ'],['chu','Chữ thuộc bộ nào'],['nghia','Nghĩa của bộ']],genR);
 }
+/* ---------- TRA TỪ ---------- */
+const USE={
+'是':['Động từ “là”, nối hai danh từ: A 是 B. Phủ định dùng 不是, không nói 没是.','他是老师。','Tā shì lǎoshī.','Anh ấy là giáo viên.'],
+'的':['Trợ từ nối định ngữ với danh từ: người / tính chất + 的 + danh từ. Với người thân, nơi thân thuộc có thể bỏ 的 (我妈妈, 我们学校).','这是我的书。','Zhè shì wǒ de shū.','Đây là sách của tôi.'],
+'了':['Đặt sau động từ hoặc cuối câu để báo việc đã xảy ra, hoặc tình huống đã thay đổi. Phủ định việc đã qua dùng 没 và bỏ 了.','我吃饭了。','Wǒ chī fàn le.','Tôi ăn cơm rồi.'],
+'吗':['Đặt cuối câu trần thuật để thành câu hỏi có/không. Câu đã có từ hỏi (什么, 谁, 哪儿…) thì không thêm 吗.','你是学生吗？','Nǐ shì xuésheng ma?','Bạn là học sinh phải không?'],
+'呢':['Cuối câu: hỏi lại “còn … thì sao?”, hoặc nhấn việc đang diễn ra (正在…呢).','我很好，你呢？','Wǒ hěn hǎo, nǐ ne?','Tôi khỏe, còn bạn?'],
+'吧':['Cuối câu: đề nghị, rủ rê, hoặc phỏng đoán nhẹ nhàng.','我们走吧。','Wǒmen zǒu ba.','Chúng ta đi thôi.'],
+'不':['Phủ định hiện tại, tương lai, thói quen, ý muốn. Trước thanh 4 đọc thành bú (不去 bú qù).','我不喝咖啡。','Wǒ bù hē kāfēi.','Tôi không uống cà phê.'],
+'没':['Phủ định việc đã qua (đã không / chưa làm), và là phủ định của 有 (没有). Không dùng cùng 了.','我昨天没去。','Wǒ zuótiān méi qù.','Hôm qua tôi không đi.'],
+'没有':['“Không có” (phủ định của 有), hoặc “chưa / đã không” trước động từ. Còn dùng trong so sánh: A 没有 B + tính từ (A không bằng B).','我没有钱。','Wǒ méiyǒu qián.','Tôi không có tiền.'],
+'很':['Phó từ “rất”, đứng trước tính từ làm vị ngữ. Nhiều khi chỉ để câu tự nhiên, không nhấn mạnh lắm.','她很漂亮。','Tā hěn piàoliang.','Cô ấy rất xinh.'],
+'在':['Động từ “ở” (在 + nơi chốn); giới từ “tại” (在 + nơi + động từ); phó từ “đang” (在 + động từ).','我在家看书。','Wǒ zài jiā kàn shū.','Tôi đọc sách ở nhà.'],
+'有':['“Có” (sở hữu), hoặc “có” chỉ tồn tại: nơi chốn + 有 + vật. Phủ định là 没有, không nói 不有.','我有一个哥哥。','Wǒ yǒu yí ge gēge.','Tôi có một anh trai.'],
+'都':['“Đều”, đứng sau chủ ngữ số nhiều và trước động từ.','我们都是学生。','Wǒmen dōu shì xuésheng.','Chúng tôi đều là học sinh.'],
+'也':['“Cũng”, đứng sau chủ ngữ, trước động từ; không đặt ở đầu câu.','我也喜欢喝茶。','Wǒ yě xǐhuan hē chá.','Tôi cũng thích uống trà.'],
+'和':['“Và, với”, nối danh từ với danh từ; không dùng để nối hai mệnh đề.','我和妈妈去商店。','Wǒ hé māma qù shāngdiàn.','Tôi và mẹ đi cửa hàng.'],
+'想':['“Muốn” (想 + động từ), hoặc “nhớ, nghĩ”.','我想喝水。','Wǒ xiǎng hē shuǐ.','Tôi muốn uống nước.'],
+'要':['“Muốn, cần” (ý chí mạnh hơn 想), hoặc “sắp” trong 要…了.','我要一杯咖啡。','Wǒ yào yì bēi kāfēi.','Tôi muốn một cốc cà phê.'],
+'会':['“Biết” (kỹ năng học được), hoặc “sẽ” (khả năng xảy ra).','我会说汉语。','Wǒ huì shuō Hànyǔ.','Tôi biết nói tiếng Trung.'],
+'能':['“Có thể”: đủ năng lực, hoặc hoàn cảnh cho phép.','你明天能来吗？','Nǐ míngtiān néng lái ma?','Ngày mai bạn đến được không?'],
+'可以':['“Có thể, được phép”. Xin phép: 可以…吗？','我可以进来吗？','Wǒ kěyǐ jìnlai ma?','Tôi vào được không?'],
+'个':['Lượng từ phổ biến nhất, cho người và nhiều đồ vật: số + 个 + danh từ. Thường đọc thanh nhẹ ge.','我有三个朋友。','Wǒ yǒu sān ge péngyou.','Tôi có ba người bạn.'],
+'什么':['“Gì, cái gì”. Đặt đúng vào chỗ thông tin cần hỏi, không đảo lên đầu câu.','你叫什么名字？','Nǐ jiào shénme míngzi?','Bạn tên là gì?'],
+'谁':['“Ai”, đặt vào chỗ người cần hỏi.','他是谁？','Tā shì shéi?','Anh ấy là ai?'],
+'哪':['“Nào”: 哪 + lượng từ + danh từ. 哪儿 / 哪里 là “ở đâu”.','你是哪国人？','Nǐ shì nǎ guó rén?','Bạn là người nước nào?'],
+'哪儿':['“Ở đâu”, thường đi sau 在 hoặc 去.','你去哪儿？','Nǐ qù nǎr?','Bạn đi đâu?'],
+'怎么':['“Thế nào, sao”: hỏi cách làm (怎么 + động từ), hoặc hỏi lý do kèm ngạc nhiên.','这个字怎么读？','Zhège zì zěnme dú?','Chữ này đọc thế nào?'],
+'几':['“Mấy”, hỏi số nhỏ (thường dưới 10), cần lượng từ theo sau.','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?','Nhà bạn có mấy người?'],
+'多少':['“Bao nhiêu”, hỏi số bất kỳ, có thể không cần lượng từ.','这个多少钱？','Zhège duōshao qián?','Cái này bao nhiêu tiền?'],
+'太':['“Quá”, thường đi với 了: 太 + tính từ + 了.','太好了！','Tài hǎo le!','Tuyệt quá!'],
+'因为':['“Vì”, thường đi cặp 因为…所以….','因为下雨，所以我没去。','Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.','Vì trời mưa nên tôi không đi.'],
+'所以':['“Cho nên”, nêu kết quả; hay đi với 因为.','我病了，所以没来上课。','Wǒ bìng le, suǒyǐ méi lái shàngkè.','Tôi ốm nên không đến lớp.'],
+'但是':['“Nhưng”, đứng đầu vế sau; hay đi với 虽然.','他很累，但是很高兴。','Tā hěn lèi, dànshì hěn gāoxìng.','Anh ấy rất mệt nhưng rất vui.'],
+'虽然':['“Tuy”, đi cặp 虽然…但是/可是….','虽然很难，但是很有意思。','Suīrán hěn nán, dànshì hěn yǒu yìsi.','Tuy khó nhưng rất thú vị.'],
+'如果':['“Nếu”, thường đi với 就: 如果…就….','如果明天下雨，我就不去了。','Rúguǒ míngtiān xià yǔ, wǒ jiù bú qù le.','Nếu mai trời mưa thì tôi không đi nữa.'],
+'就':['“Thì, liền, ngay”: nhấn việc xảy ra sớm, nhanh, hoặc nối vế kết quả.','我马上就来。','Wǒ mǎshàng jiù lái.','Tôi đến ngay đây.'],
+'才':['“Mới”: việc xảy ra muộn hơn dự kiến, hoặc vừa mới đạt mức.','他十点才起床。','Tā shí diǎn cái qǐchuáng.','Mười giờ anh ấy mới dậy.'],
+'还':['“Còn, vẫn, thêm nữa”.','他还没来。','Tā hái méi lái.','Anh ấy vẫn chưa đến.'],
+'再':['“Lại, nữa” cho việc sẽ lặp lại (khác 又 dùng cho việc đã lặp lại).','请再说一遍。','Qǐng zài shuō yí biàn.','Xin nói lại một lần nữa.'],
+'又':['“Lại” cho việc đã lặp lại.','他又迟到了。','Tā yòu chídào le.','Anh ấy lại đến muộn.'],
+'把':['Câu chữ 把: chủ ngữ + 把 + tân ngữ + động từ + thành phần khác; nhấn việc xử lý, tác động lên vật.','请把门关上。','Qǐng bǎ mén guānshang.','Hãy đóng cửa lại.'],
+'被':['Câu bị động: đối tượng + 被 (+ người làm) + động từ + thành phần khác.','我的自行车被偷了。','Wǒ de zìxíngchē bèi tōu le.','Xe đạp của tôi bị trộm rồi.'],
+'比':['So sánh hơn: A 比 B + tính từ. Không thêm 很 trước tính từ.','他比我高。','Tā bǐ wǒ gāo.','Anh ấy cao hơn tôi.'],
+'跟':['“Với, cùng”, hay đi với 一起.','我跟朋友一起去。','Wǒ gēn péngyou yìqǐ qù.','Tôi đi cùng bạn.'],
+'给':['Động từ “đưa, cho”, hoặc giới từ “cho” (给 + người + động từ).','我给你打电话。','Wǒ gěi nǐ dǎ diànhuà.','Tôi gọi điện cho bạn.'],
+'从':['“Từ” (nơi chốn, thời gian), hay đi với 到.','我从北京来。','Wǒ cóng Běijīng lái.','Tôi đến từ Bắc Kinh.'],
+'对':['Tính từ “đúng”, hoặc giới từ “đối với”.','他对我很好。','Tā duì wǒ hěn hǎo.','Anh ấy đối xử với tôi rất tốt.'],
+'得':['Trợ từ (đọc de) nối động từ với bổ ngữ chỉ mức độ: động từ + 得 + 很…','他说得很快。','Tā shuō de hěn kuài.','Anh ấy nói rất nhanh.'],
+'地':['Trợ từ (đọc de) nối trạng ngữ với động từ: tính từ + 地 + động từ.','他认真地学习。','Tā rènzhēn de xuéxí.','Anh ấy học chăm chỉ.'],
+'着':['Sau động từ, chỉ trạng thái đang được duy trì.','门开着。','Mén kāizhe.','Cửa đang mở.'],
+'过':['Sau động từ, chỉ kinh nghiệm “đã từng”.','我去过北京。','Wǒ qùguo Běijīng.','Tôi từng đến Bắc Kinh.'],
+'一':['Biến điệu: đứng riêng / đếm số đọc yī; trước thanh 4 đọc yí; trước thanh 1, 2, 3 đọc yì.','一个人，一天','yí ge rén, yì tiān','một người, một ngày'],
+'喜欢':['“Thích”: 喜欢 + danh từ hoặc 喜欢 + động từ.','我喜欢听音乐。','Wǒ xǐhuan tīng yīnyuè.','Tôi thích nghe nhạc.'],
+'请':['“Mời; xin hãy” (lịch sự), đặt đầu câu đề nghị; còn có nghĩa “mời (ăn, uống)”.','请坐。','Qǐng zuò.','Mời ngồi.']
+};
+const EXW={
+'再见':['老师，再见！','Lǎoshī, zàijiàn!','Chào thầy (cô), tạm biệt!'],
+'不客气':['谢谢你！——不客气。','Xièxie nǐ! — Bú kèqi.','Cảm ơn bạn! — Không có gì.'],
+'同学':['他是我的同学。','Tā shì wǒ de tóngxué.','Cậu ấy là bạn học của tôi.'],
+'哥哥':['我哥哥是医生。','Wǒ gēge shì yīshēng.','Anh trai tôi là bác sĩ.'],
+'弟弟':['我弟弟八岁。','Wǒ dìdi bā suì.','Em trai tôi tám tuổi.'],
+'妹妹':['我妹妹喜欢猫。','Wǒ mèimei xǐhuan māo.','Em gái tôi thích mèo.'],
+'儿子':['他儿子在北京工作。','Tā érzi zài Běijīng gōngzuò.','Con trai anh ấy làm việc ở Bắc Kinh.'],
+'女儿':['她有一个女儿。','Tā yǒu yí ge nǚ’ér.','Chị ấy có một cô con gái.'],
+'男':['那个男人是我爸爸。','Nàge nánrén shì wǒ bàba.','Người đàn ông kia là bố tôi.'],
+'女':['我们的老师是女的。','Wǒmen de lǎoshī shì nǚ de.','Giáo viên của chúng tôi là nữ.'],
+'零':['今天零度。','Jīntiān líng dù.','Hôm nay không độ.'],
+'昨天':['昨天我去商店了。','Zuótiān wǒ qù shāngdiàn le.','Hôm qua tôi đi cửa hàng.'],
+'号':['今天几号？','Jīntiān jǐ hào?','Hôm nay ngày mấy?'],
+'晚上':['我晚上看电视。','Wǒ wǎnshang kàn diànshì.','Buổi tối tôi xem ti vi.'],
+'米饭':['我想吃米饭。','Wǒ xiǎng chī mǐfàn.','Tôi muốn ăn cơm.'],
+'水':['请喝水。','Qǐng hē shuǐ.','Mời uống nước.'],
+'水果':['你喜欢吃什么水果？','Nǐ xǐhuan chī shénme shuǐguǒ?','Bạn thích ăn hoa quả gì?'],
+'苹果':['这个苹果很好吃。','Zhège píngguǒ hěn hǎochī.','Quả táo này rất ngon.'],
+'学校':['我们学校很大。','Wǒmen xuéxiào hěn dà.','Trường chúng tôi rất lớn.'],
+'医院':['他在医院工作。','Tā zài yīyuàn gōngzuò.','Anh ấy làm việc ở bệnh viện.'],
+'坐':['我们坐出租车去吧。','Wǒmen zuò chūzūchē qù ba.','Chúng ta đi taxi nhé.'],
+'飞机':['我坐飞机去北京。','Wǒ zuò fēijī qù Běijīng.','Tôi đi máy bay đến Bắc Kinh.'],
+'里':['杯子里有水。','Bēizi li yǒu shuǐ.','Trong cốc có nước.'],
+'前面':['商店在学校前面。','Shāngdiàn zài xuéxiào qiánmiàn.','Cửa hàng ở phía trước trường.'],
+'后面':['我家后面有一个饭店。','Wǒ jiā hòumiàn yǒu yí ge fàndiàn.','Phía sau nhà tôi có một nhà hàng.'],
+'打电话':['我给妈妈打电话。','Wǒ gěi māma dǎ diànhuà.','Tôi gọi điện cho mẹ.'],
+'电脑':['这是我的新电脑。','Zhè shì wǒ de xīn diànnǎo.','Đây là máy tính mới của tôi.'],
+'狗':['我家有一只狗。','Wǒ jiā yǒu yì zhī gǒu.','Nhà tôi có một con chó.'],
+'衣服':['这件衣服多少钱？','Zhè jiàn yīfu duōshao qián?','Bộ quần áo này bao nhiêu tiền?'],
+'桌子':['书在桌子上。','Shū zài zhuōzi shang.','Sách ở trên bàn.']
+};
+const HZR=/[\u3400-\u9fff]/;
+let HVC=null;
+function hvMap(){if(HVC)return HVC;HVC={};
+  W.forEach(w=>{const cs=[...w.h];if(cs.length===1){HVC[w.h]=HVC[w.h]||w.hv;return}const p=(w.hv||'').split(/\s+/);if(p.length===cs.length)cs.forEach((c,i)=>{if(!HVC[c])HVC[c]=p[i]})});return HVC}
+let EXP=null;
+function exPool(){if(EXP)return EXP;EXP=[];
+  PAS.forEach(x=>x.l.forEach(l=>EXP.push({h:l[1],p:l[2],v:l[3],src:'Bài đọc · '+x.t})));
+  SONG.forEach(s=>s.l.forEach(l=>EXP.push({h:l[1],p:l[2],v:l[3],src:'Bài hát'})));
+  LES.forEach(L=>L.it.forEach(x=>{if([...x.h].length>2)EXP.push({h:x.h,p:x.p,v:x.v,src:'Bài luyện phát âm'})}));
+  LV.forEach(L=>(L.gr||[]).forEach(g=>{if(!g[0].includes('…'))EXP.push({h:g[0],p:'',v:'Mẫu ngữ pháp: '+g[1],src:L.n})}));
+  return EXP}
+const wordOf=h=>W.find(w=>w.h===h);
+function seg(t){const out=[];let i=0;const cs=[...t];
+  while(i<cs.length){if(!HZR.test(cs[i])){out.push({h:cs[i],k:0});i++;continue}
+    let hit=null;for(let n=Math.min(4,cs.length-i);n>0;n--){const s=cs.slice(i,i+n).join('');if(wordOf(s)){hit=s;break}}
+    if(hit){out.push({h:hit,k:1});i+=[...hit].length}else{out.push({h:cs[i],k:0});i++}}
+  return out}
+function sFind(q){const s=strip(q).replace(/[\s'’]/g,'');if(!s)return [];
+  const sc=w=>{const p=strip(w.p).replace(/[\s'’]/g,''),hv=strip(w.hv),v=strip(w.v);
+    if(p===s)return 5;if(hv===strip(q))return 4.5;if(v.split(/[,;()]/).some(x=>x.trim()===strip(q)))return 4;if(p.startsWith(s))return 3;if(hv.includes(strip(q)))return 2;if(v.includes(strip(q)))return 1;return 0};
+  return W.map(w=>({w,s:sc(w)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||[...a.w.h].length-[...b.w.h].length).slice(0,18).map(x=>x.w)}
+const exRow=x=>`<div class="ex"><span class="hz">${esc(x.h)}</span><small class="py">${esc(x.p||pyOf(x.h))}</small><small>${esc(x.v)}${x.src?` · <em>${esc(x.src)}</em>`:''}</small><div class="row" style="margin-top:6px"><button class="btn" data-say="${esc(x.h)}">${SPK} Nghe</button><button class="btn" data-prac="${esc(x.h)}">${MIC} Luyện câu này</button></div></div>`;
+function sDetail(h){
+  const w=wordOf(h),u=USE[h],cs=[...h].filter(c=>HZR.test(c)),HV=hvMap();
+  const py=w?w.p:pyOf(h);
+  let x=`<div class="dhead"><span class="hz dbig">${esc(h)}</span><div><div class="py" style="font-size:22px">${esc(py)}</div>${w?`<div style="font-size:18px">${esc(w.v)}</div><div class="count">Hán Việt: ${esc(w.hv)} · ${esc(tagOf(w))}</div>`:u?`<div style="font-size:18px">Hư từ (từ chức năng)</div><div class="count">Xem cách dùng và ví dụ bên dưới.</div>`:`<div class="count">Từ này chưa có trong bộ từ HSK của trang. Xem nghĩa đầy đủ ở các link tra thêm bên dưới.</div>`}
+  <div class="row" style="margin-top:8px"><button class="btn" data-say="${esc(h)}">${SPK} Nghe</button><button class="btn" data-prac="${esc(h)}">${MIC} Chấm phát âm</button><button class="btn" data-wgo="${esc(h)}">${PEN} Cách viết</button></div></div></div>`;
+  const gr=LV.flatMap(L=>(L.gr||[]).filter(g=>g[1].includes(h)||(cs.length>1&&g[0].includes(h))).map(g=>({g,n:L.n})));
+  x+=`<h3>Cách dùng</h3>`;
+  if(u)x+=`<p>${esc(u[0])}</p>`;
+  if(gr.length)x+=`<ul class="g">${gr.slice(0,4).map(({g,n})=>`<li><strong>${esc(g[1])}</strong> (${esc(n)}): <span class="hz">${esc(g[0])}</span></li>`).join('')}</ul>`;
+  if(!u&&!gr.length)x+=`<p class="count">${w?`Từ ${esc(tagOf(w))}. Xem cách đặt từ này trong câu ở phần ví dụ bên dưới.`:'Chưa có ghi chú cách dùng cho từ này.'}</p>`;
+  const ex=[];if(u)ex.push({h:u[1],p:u[2],v:u[3],src:'Ví dụ mẫu'});if(EXW[h])ex.push({h:EXW[h][0],p:EXW[h][1],v:EXW[h][2],src:'Ví dụ mẫu'});
+  exPool().forEach(e=>{if(e.h.includes(h)&&!ex.some(y=>y.h===e.h))ex.push(e)});
+  x+=`<h3>Ví dụ</h3>${ex.length?ex.slice(0,6).map(exRow).join(''):'<p class="count">Chưa có câu ví dụ chứa từ này trong bài đọc, bài hát của trang.</p>'}`;
+  if(cs.length)x+=`<h3>${cs.length>1?'Từng chữ':'Phân tích chữ'}</h3><div class="chips">${cs.map(c=>{const r=RAD.find(r=>r.r===c||r.e.some(e=>e[0]===c)),cw=wordOf(c);
+    return `<button class="dch" data-look="${c}"><span class="hz">${c}</span><small class="py">${esc(cw?cw.p:pyOf(c))}</small><small>${esc(HV[c]||'')}${cw?' · '+esc(cw.v):''}</small>${r?`<small>Bộ ${r.r} ${esc(r.n)}</small>`:''}</button>`}).join('')}</div>`;
+  const rel=W.filter(y=>y.h!==h&&cs.some(c=>y.h.includes(c))).slice(0,12);
+  if(rel.length)x+=`<h3>Từ có chữ giống</h3><div class="chips">${rel.map(y=>`<button class="dchip" data-look="${y.h}"><span class="hz">${y.h}</span> ${esc(y.v)}</button>`).join('')}</div>`;
+  x+=`<p class="count" style="margin-top:16px">Tra thêm: <a href="https://hanzii.net/search/word/${encodeURIComponent(h)}?hl=vi" target="_blank" rel="noopener">Hanzii</a> · <a href="https://translate.google.com/?sl=zh-CN&tl=vi&text=${encodeURIComponent(h)}" target="_blank" rel="noopener">Google Dịch</a> · <a href="https://www.mdbg.net/chinese/dictionary?wdqb=${encodeURIComponent(h)}" target="_blank" rel="noopener">MDBG</a></p>`;
+  return x}
+function sLookup(q,noPrac){
+  q=(q||'').trim();$('sIn').value=q;const D=$('sDict');
+  if(!q){D.innerHTML='<p class="count">Gõ chữ Hán, pinyin (có hoặc không dấu), tiếng Việt hoặc âm Hán Việt. Ví dụ: 学习 · xuexi · học · học tập. Có thể dán cả câu để xem từng từ và chấm phát âm cả câu.</p>';return}
+  if(HZR.test(q)){
+    const t=q.replace(/[\s。，！？、,.!?]+$/,'');
+    if(wordOf(t)||[...t].length<=2){D.innerHTML=sDetail(t);if(!noPrac)sPrac(t);return}
+    const sg=seg(q);
+    D.innerHTML=`<div class="dhead"><div><div class="hz" style="font-size:30px">${esc(q)}</div><div class="py" style="font-size:18px">${esc(pyOf(q))}</div>
+    <div class="row" style="margin-top:8px"><button class="btn" data-say="${esc(q)}">${SPK} Nghe cả câu</button><button class="btn" data-prac="${esc(q)}">${MIC} Chấm phát âm cả câu</button><a class="btn" href="https://translate.google.com/?sl=zh-CN&tl=vi&text=${encodeURIComponent(q)}" target="_blank" rel="noopener">Dịch câu (Google Dịch)</a></div></div></div>
+    <h3>Các từ trong câu</h3><p class="count">Bấm một từ để xem nghĩa, ví dụ và cách dùng.</p>
+    <div class="chips">${sg.filter(s=>HZR.test(s.h)).map(s=>{const w=wordOf(s.h);return `<button class="dch" data-look="${s.h}"><span class="hz">${s.h}</span><small class="py">${esc(w?w.p:pyOf(s.h))}</small><small>${esc(w?w.v:'(chưa có trong bộ từ)')}</small></button>`}).join('')}</div>`;
+    if(!noPrac)sPrac(q);return}
+  const r=sFind(q);
+  if(r.length===1){sLookup(r[0].h,noPrac);return}
+  D.innerHTML=r.length?`<p>${r.length} từ khớp với “${esc(q)}”. Bấm để xem chi tiết:</p><div class="chips">${r.map(w=>`<button class="dch" data-look="${w.h}"><span class="hz">${w.h}</span><small class="py">${esc(w.p)}</small><small>${esc(w.v)}</small></button>`).join('')}</div>`:`<p>Không tìm thấy “${esc(q)}” trong bộ từ của trang. Thử gõ chữ Hán, hoặc tra ở <a href="https://hanzii.net/search/word/${encodeURIComponent(q)}?hl=vi" target="_blank" rel="noopener">Hanzii</a>.</p>`;
+}
+function sPrac(h){sStop();sCustom=h;sI=0;sDraw()}
 /* ---------- LUYỆN NÓI ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let sMode='bai',sList=[],sI=0,sCustom='',sRec=null,sMR=null,sChunks=[],sAudio=null,sBusy=false,sLes='thanh',sTest=null;
@@ -984,7 +1136,7 @@ function sItems(){
   if(sMode==='kt')return sTest?sTest.items:[];
   if(sMode==='tu')return W.filter(w=>w.l===lv).map(w=>({h:w.h,p:w.p,v:w.v}));
   if(sMode==='doc')return PL().flatMap(x=>x.l.map(l=>({h:l[1],p:l[2],v:l[3]})));
-  return sCustom?[{h:sCustom,p:'',v:''}]:[];
+  if(!sCustom)return [];const w=wordOf(sCustom);return [{h:sCustom,p:w?w.p:'',v:w?w.v:''}];
 }
 const clsOf=s=>s>=85?'ok':s>=60?'mid':'bad';
 function sLessDraw(){
@@ -1031,16 +1183,16 @@ function sErrDraw(){
 }
 function sDraw(keep){
   $('sTabs').querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sMode));
-  $('sCustomRow').hidden=sMode!=='nhap';
+  $('sCustomRow').hidden=sMode!=='tra';if(sMode==='tra'&&!$('sDict').innerHTML)sLookup(sCustom,true);
   $('sLess').hidden=sMode!=='bai';if(sMode==='bai')sLessDraw();
   $('sTest').hidden=sMode!=='kt';if(sMode==='kt'&&!sTest)sNewTest();
   sList=sItems();if(sI>=sList.length)sI=0;
   if(sMode==='kt')sTestDraw();
   const it=sList[sI];
   if(!keep){$('sRes').innerHTML='<p class="count">Kết quả chấm sẽ hiện ở đây sau khi bạn nói.</p>';$('sPlay').disabled=true;sMsg('')}
-  if(!it){$('sHz').textContent='';$('sPy').textContent='';$('sVn').textContent='Nhập câu tiếng Trung ở ô phía trên rồi bấm “Dùng câu này”.';$('sPos').textContent='';$('sBestT').textContent='';return}
+  if(!it){$('sHz').textContent='';$('sPy').textContent='';$('sVn').textContent='Tra một từ hoặc dán một câu ở ô phía trên để xem nghĩa và luyện phát âm.';$('sPos').textContent='';$('sBestT').textContent='';return}
   $('sHz').textContent=it.h;$('sPy').textContent=it.p||pyOf(it.h);$('sVn').textContent=it.v;
-  $('sPos').textContent=sMode==='nhap'?'Câu tự nhập':sMode==='bai'?`${lesOf(sLes).t} · ${sI+1}/${sList.length}`:sMode==='kt'?`Bài kiểm tra · câu ${sI+1}/${sList.length}`:`${sMode==='tu'?'Từ':'Câu'} ${sI+1}/${sList.length} · ${LV[lv].n}`;
+  $('sPos').textContent=sMode==='tra'?'Từ đang tra':sMode==='bai'?`${lesOf(sLes).t} · ${sI+1}/${sList.length}`:sMode==='kt'?`Bài kiểm tra · câu ${sI+1}/${sList.length}`:`${sMode==='tu'?'Từ':'Câu'} ${sI+1}/${sList.length} · ${LV[lv].n}`;
   const b=sBest[it.h];$('sBestT').textContent=b!=null?`Điểm cao nhất của bạn cho câu này: ${b}`:'';
 }
 function sSyl(t){
@@ -1129,7 +1281,7 @@ $('sTest').addEventListener('click',e=>{const d=e.target.closest('[data-ti]');if
 document.addEventListener('click',e=>{const g=e.target.closest('[data-golesson]');if(!g)return;sStop();sMode='bai';sLes=g.dataset.golesson;sI=0;sDraw();$('sTabs').scrollIntoView({behavior:'smooth',block:'start'})});
 $('sErrB').addEventListener('click',e=>{if(e.target.closest('#sErrReset')&&confirm('Xóa toàn bộ thống kê lỗi phát âm?')){Object.keys(sErr).forEach(k=>delete sErr[k]);store.set('sayErr',sErr);sErrDraw()}});
 sErrDraw();
-$('sUse').addEventListener('click',()=>{const v=$('sIn').value.trim();if(!/[\u3400-\u9fff]/.test(v)){sMsg('Hãy nhập câu có chữ Hán.');return}sCustom=v;sI=0;sDraw()});
+$('sUse').addEventListener('click',()=>sLookup($('sIn').value));
 $('sIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('sUse').click()});
 $('sPrev').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=(sI-1+sList.length)%sList.length;sDraw()});
 $('sNext').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=(sI+1)%sList.length;sDraw()});
@@ -1137,7 +1289,8 @@ $('sRand').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=Math
 $('sListen').addEventListener('click',()=>{const it=sList[sI];if(it){sStop();stop();say(it.h)}});
 $('sMic').addEventListener('click',sStart);
 $('sPlay').addEventListener('click',()=>{if(sAudio){stop();sAudio.currentTime=0;sAudio.play().catch(()=>sMsg('Không phát được bản ghi.'))}});
-document.addEventListener('click',e=>{const sp=e.target.closest('[data-speak]');if(!sp)return;sStop();sMode='nhap';sCustom=sp.dataset.speak;$('sIn').value=sCustom;sI=0;sDraw();location.hash='luyen-noi'});
+document.addEventListener('click',e=>{const sp=e.target.closest('[data-speak]');if(!sp)return;sStop();sMode='tra';sLookup(sp.dataset.speak);location.hash='luyen-noi'});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-look]');if(l){sLookup(l.dataset.look);$('sDict').scrollIntoView({behavior:'smooth',block:'start'});return}const p=e.target.closest('[data-prac]');if(p){sPrac(p.dataset.prac);document.querySelector('.scard').scrollIntoView({behavior:'smooth',block:'center'});return}const g=e.target.closest('[data-wgo]');if(g){location.hash='tu-vung';setTimeout(()=>wSet(g.dataset.wgo,true),50)}});
 /* ---------- CHUNG ---------- */
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){stop();say(s.dataset.say)}});
 const VIEWS=['lo-trinh','pinyin','bo-thu','nguyen-tac','tu-vung','flashcard','bai-doc','luyen-noi','bai-hat','kiem-tra'];
