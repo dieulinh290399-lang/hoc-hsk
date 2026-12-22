@@ -1256,6 +1256,39 @@ const USE4={
 '提供':['“Cung cấp”: 提供 + 服务 / 帮助 / 信息; 为 + người + 提供.','酒店为客人提供免费早餐。','Jiǔdiàn wèi kèrén tígōng miǎnfèi zǎocān.','Khách sạn cung cấp bữa sáng miễn phí cho khách.']
 };
 Object.keys(USE4).forEach(k=>{if(!USE[k])USE[k]=USE4[k]});
+const USE5={
+'把关':['Động từ ly hợp “kiểm soát chặt, làm người gác cửa”: 为 / 对 + việc + 把关; hay dùng cho chất lượng.','产品质量由他负责把关。','Chǎnpǐn zhìliàng yóu tā fùzé bǎguān.','Chất lượng sản phẩm do anh ấy chịu trách nhiệm kiểm soát.'],
+'颁布':['“Ban bố, ban hành” (văn bản pháp luật): chủ thể là nhà nước, chính phủ; 颁布 + 法律 / 规定.','国家颁布了新的环境保护法。','Guójiā bānbùle xīn de huánjìng bǎohù fǎ.','Nhà nước đã ban hành luật bảo vệ môi trường mới.'],
+'保障':['Động từ hoặc danh từ “bảo đảm (quyền lợi, an toàn)”: 保障 + 权利 / 安全 / 生活.','法律保障每个公民的合法权利。','Fǎlǜ bǎozhàng měi ge gōngmín de héfǎ quánlì.','Pháp luật bảo đảm quyền hợp pháp của mỗi công dân.'],
+'弊端':['Danh từ “mặt tiêu cực, tệ hại” của chế độ, cách làm; hay đi với 存在 / 消除.','这种管理方式存在很多弊端。','Zhè zhǒng guǎnlǐ fāngshì cúnzài hěn duō bìduān.','Cách quản lý này tồn tại nhiều mặt tiêu cực.'],
+'策略':['Danh từ “sách lược, chiến lược cụ thể”; 讲究策略 là “khéo léo, có tính toán”.','我们需要调整市场策略。','Wǒmen xūyào tiáozhěng shìchǎng cèlüè.','Chúng ta cần điều chỉnh chiến lược thị trường.'],
+'倡导':['“Đề xướng, kêu gọi”: 倡导 + lối sống / phong trào (văn viết, mang tính tích cực).','学校倡导绿色低碳的生活方式。','Xuéxiào chàngdǎo lǜsè dītàn de shēnghuó fāngshì.','Nhà trường kêu gọi lối sống xanh, ít khí thải.'],
+'沉思':['“Trầm tư, suy nghĩ sâu lặng”; văn miêu tả, thường không mang tân ngữ.','他坐在窗边，陷入了沉思。','Tā zuò zài chuāngbiān, xiànrùle chénsī.','Anh ấy ngồi bên cửa sổ, chìm vào suy tư.'],
+'处境':['Danh từ “hoàn cảnh, tình cảnh” (thường là khó khăn); 处境困难 / 尴尬.','我很理解你现在的处境。','Wǒ hěn lǐjiě nǐ xiànzài de chǔjìng.','Tôi rất hiểu hoàn cảnh hiện giờ của bạn.'],
+'抵制':['“Chống lại, tẩy chay”: 抵制 + 不良风气 / 商品; mang ý phản đối có ý thức.','我们应该抵制不健康的网络内容。','Wǒmen yīnggāi dǐzhì bú jiànkāng de wǎngluò nèiróng.','Chúng ta nên tẩy chay nội dung mạng không lành mạnh.'],
+'繁荣':['Tính từ “phồn vinh, thịnh vượng” hoặc động từ “làm cho phồn vinh”; dùng cho kinh tế, văn hóa, thành phố.','这座城市的经济越来越繁荣。','Zhè zuò chéngshì de jīngjì yuè lái yuè fánróng.','Kinh tế thành phố này ngày càng phồn vinh.'],
+'废寝忘食':['Thành ngữ “quên ăn quên ngủ”, khen sự chăm chỉ; làm vị ngữ hoặc trạng ngữ (废寝忘食地 + động từ).','为了准备考试，他废寝忘食地学习。','Wèile zhǔnbèi kǎoshì, tā fèiqǐn-wàngshí de xuéxí.','Để chuẩn bị thi, cậu ấy học quên ăn quên ngủ.'],
+'分歧':['Danh từ “bất đồng (ý kiến)”; 存在分歧, 产生分歧, 消除分歧.','双方在这个问题上存在分歧。','Shuāngfāng zài zhège wèntí shang cúnzài fēnqí.','Hai bên có bất đồng về vấn đề này.'],
+'干预':['“Can thiệp” (thường hàm ý không nên): 干预 + 别人的事 / 内政.','父母不应该过多干预孩子的选择。','Fùmǔ bù yīnggāi guòduō gānyù háizi de xuǎnzé.','Bố mẹ không nên can thiệp quá nhiều vào lựa chọn của con.'],
+'根深蒂固':['Thành ngữ “thâm căn cố đế”, dùng cho quan niệm, thói quen khó thay đổi.','这种传统观念在农村根深蒂固。','Zhè zhǒng chuántǒng guānniàn zài nóngcūn gēnshēn-dìgù.','Quan niệm truyền thống này đã thâm căn cố đế ở nông thôn.'],
+'和谐':['Tính từ “hài hòa, hòa thuận”; dùng cho quan hệ, xã hội, gia đình, màu sắc.','他们一家人相处得很和谐。','Tāmen yì jiā rén xiāngchǔ de hěn héxié.','Cả nhà họ sống với nhau rất hòa thuận.'],
+'弘扬':['“Phát huy, đề cao” (văn viết): 弘扬 + 传统文化 / 精神.','我们要弘扬中华优秀传统文化。','Wǒmen yào hóngyáng Zhōnghuá yōuxiù chuántǒng wénhuà.','Chúng ta phải phát huy văn hóa truyền thống ưu tú của Trung Hoa.'],
+'极端':['Tính từ “cực đoan” hoặc phó từ “cực kỳ”; danh từ 走极端 là “đi đến cực đoan”.','看问题不要走极端。','Kàn wèntí búyào zǒu jíduān.','Nhìn nhận vấn đề đừng cực đoan.'],
+'借鉴':['“Tham khảo, học hỏi (kinh nghiệm)”: 借鉴 + 经验 / 做法.','我们可以借鉴其他国家的成功经验。','Wǒmen kěyǐ jièjiàn qítā guójiā de chénggōng jīngyàn.','Chúng ta có thể học hỏi kinh nghiệm thành công của các nước khác.'],
+'精益求精':['Thành ngữ “đã tốt còn muốn tốt hơn”, khen thái độ làm việc cầu toàn.','他对工作总是精益求精。','Tā duì gōngzuò zǒngshì jīngyìqiújīng.','Anh ấy luôn cầu toàn trong công việc.'],
+'潜力':['Danh từ “tiềm lực, tiềm năng”; 有潜力, 发挥潜力, 挖掘潜力.','这个年轻人很有潜力。','Zhège niánqīngrén hěn yǒu qiánlì.','Người trẻ này rất có tiềm năng.'],
+'权衡':['“Cân nhắc (lợi hại)”; hay nói 权衡利弊 / 权衡一下.','做决定以前要权衡利弊。','Zuò juédìng yǐqián yào quánhéng lìbì.','Trước khi quyết định phải cân nhắc lợi hại.'],
+'深奥':['Tính từ “sâu xa, khó hiểu” (lý lẽ, kiến thức).','这本哲学书太深奥了，我看不懂。','Zhè běn zhéxué shū tài shēn’ào le, wǒ kàn bu dǒng.','Cuốn sách triết học này sâu xa quá, tôi đọc không hiểu.'],
+'视野':['Danh từ “tầm nhìn, tầm hiểu biết”; 开阔视野 là “mở rộng tầm nhìn”.','出国留学可以开阔视野。','Chūguó liúxué kěyǐ kāikuò shìyě.','Du học có thể mở rộng tầm nhìn.'],
+'维护':['“Duy trì, bảo vệ (cho khỏi bị tổn hại)”: 维护 + 权益 / 秩序 / 和平 / 形象.','我们要维护消费者的合法权益。','Wǒmen yào wéihù xiāofèizhě de héfǎ quányì.','Chúng ta phải bảo vệ quyền lợi hợp pháp của người tiêu dùng.'],
+'想方设法':['Thành ngữ “tìm mọi cách”, thường làm trạng ngữ trước động từ.','妈妈想方设法让孩子多吃蔬菜。','Māma xiǎngfāng-shèfǎ ràng háizi duō chī shūcài.','Mẹ tìm mọi cách cho con ăn nhiều rau.'],
+'意识':['Danh từ “ý thức” (环保意识, 安全意识) hoặc động từ 意识到 “nhận ra”.','他终于意识到了自己的错误。','Tā zhōngyú yìshí dàole zìjǐ de cuòwù.','Cuối cùng anh ấy đã nhận ra sai lầm của mình.'],
+'与众不同':['Thành ngữ “khác người, độc đáo”, thường mang nghĩa khen.','她的设计总是与众不同。','Tā de shèjì zǒngshì yǔzhòng-bùtóng.','Thiết kế của cô ấy luôn độc đáo.'],
+'自相矛盾':['Thành ngữ “tự mâu thuẫn” (lời nói, việc làm trước sau không khớp).','你刚才说的话自相矛盾。','Nǐ gāngcái shuō de huà zìxiāng-máodùn.','Những gì bạn vừa nói tự mâu thuẫn.'],
+'日积月累':['Thành ngữ “tích lũy ngày qua tháng lại, tích tiểu thành đại”.','学语言要靠日积月累。','Xué yǔyán yào kào rìjī-yuèlěi.','Học ngôn ngữ phải dựa vào tích lũy từng ngày.'],
+'枯燥':['Tính từ “khô khan, nhàm chán” (công việc, nội dung).','背单词有点儿枯燥，但很重要。','Bèi dāncí yǒudiǎnr kūzào, dàn hěn zhòngyào.','Học thuộc từ hơi nhàm chán nhưng rất quan trọng.']
+};
+Object.keys(USE5).forEach(k=>{if(!USE[k])USE[k]=USE5[k]});
 const HZR=/[\u3400-\u9fff]/;
 let HVC=null;
 function hvMap(){if(HVC)return HVC;HVC={};
