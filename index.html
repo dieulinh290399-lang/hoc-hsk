@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học tiếng Trung HSK</title>
+<meta name="claude:search" content="Trang học tiếng Trung theo lộ trình HSK 3.0 đầy đủ từ HSK 1 đến HSK 7–9, tông hồng phấn với cành hoa mai. Chọn cấp để xem số âm tiết, chữ Hán, từ vựng, ngữ pháp cần đạt và kế hoạch học có đánh dấu tiến độ; kèm bảng pinyin, bảng bộ thủ, nguyên tắc viết chữ, đặt câu, cấu tạo từ, từ vựng có Hán Việt, flashcard, bài đọc từng cấp có pinyin và bản dịch, bài hát luyện tập và bài kiểm tra trắc nghiệm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Noto+Serif+SC:wght@500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1d1117);--ink:light-dark(#2b1622,#fbeef3);--mute:light-dark(#7a5866,#c9a3b3);
+--pink:light-dark(#f9cfdc,#4a2234);--soft:light-dark(#fdeef3,#28161f);--rose:light-dark(#c2185b,#ff8fb8);--on:light-dark(#ffffff,#2b1622);
+--line:light-dark(#f1d3de,#43283a);--leaf:light-dark(#6d3b2a,#d9a48f);--ok:light-dark(#2e7d4f,#7fdcab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.hz{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+.brush{font-family:"Ma Shan Zheng","Noto Serif SC","KaiTi",serif;font-weight:400}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;margin-top:1.2em}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--rose)}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.scroll{overflow-x:auto}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:2px;align-items:center;padding:4px max(5vw,16px);overflow-x:auto}
+nav.top b{flex:none;font-weight:800;white-space:nowrap;padding-right:14px;color:var(--rose)}
+nav.top a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;min-height:44px;display:flex;align-items:center;flex:none}
+nav.top a:hover{background:var(--soft)}
+nav.top a[aria-current=page]{background:var(--rose);color:var(--on);font-weight:700}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--pink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px}
+.pic{position:relative;aspect-ratio:1/0.92}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.hcard{position:absolute;left:14%;top:20%;width:62%;background:var(--bg);border-radius:22px;padding:22px 16px;text-align:center;box-shadow:0 18px 0 -8px var(--rose)}
+.hcard .brush{font-size:clamp(64px,10vw,118px);line-height:1;color:var(--ink)}
+.hcard .py{font-size:22px;color:var(--rose);font-weight:700}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--rose);border-color:var(--rose);color:var(--on)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.alt{background:var(--soft)}
+.plan{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.plan li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.plan li.done{border-color:var(--rose)}
+.plan input{width:26px;height:26px;accent-color:var(--rose);margin:2px 0 0}
+.plan .wk{font-size:13px;color:var(--mute)}
+.plan strong{display:block;font-size:17px;line-height:1.3}
+.plan p{grid-column:2;margin:0;font-size:15px;color:var(--mute)}
+.plan a{grid-column:2;font-size:15px;font-weight:700}
+.prog{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--rose);width:0;transition:width .3s}
+.ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:clamp(200px,26vw,300px);margin-top:10px}
+.ladder button{border:0;background:var(--pink);color:var(--ink);border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;padding:8px 2px;font-weight:800;font-size:clamp(15px,2vw,20px)}
+.ladder button small{font-size:13px;font-weight:400;white-space:nowrap}
+.ladder button[aria-pressed=true]{background:var(--rose);color:var(--on)}
+.bands{display:grid;grid-template-columns:3fr 3fr 1fr;gap:6px;margin-top:6px;font-size:13px;text-align:center;color:var(--mute)}
+.bands span{border-top:3px solid var(--line);padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvpick{margin-left:auto;flex:none;display:flex;gap:6px;align-items:center;padding-left:10px;font-size:14px;color:var(--mute)}
+.lvpick select{font-weight:700;color:var(--rose)}
+.tag{display:inline-block;background:var(--rose);color:var(--on);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin:12px 0 18px}
+.stats div{padding:12px 8px 12px 0;border-bottom:1px solid var(--line)}
+.stats strong{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1}
+.stats small{color:var(--mute);font-size:13px;display:block}
+.stats em{font-style:normal;color:var(--rose);font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+ul.gram li .hz{font-size:19px;display:block}
+ul.gram li small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cell{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px;text-align:left;display:grid;gap:2px;min-height:88px}
+.cell:hover{border-color:var(--rose)}
+.cell .k{font-size:26px;font-weight:800;color:var(--rose);line-height:1.1}
+.cell .e{font-size:15px}
+.cell small{color:var(--mute);font-size:13px;line-height:1.35}
+.grp{font-weight:700;margin:18px 0 8px}
+.tones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tone{border:0;border-radius:18px;background:var(--pink);color:var(--ink);padding:14px 8px;text-align:center}
+.tone .k{font-size:30px;font-weight:800;color:var(--rose)}
+.tone .hz{font-size:30px;display:block}
+.tone svg{width:100%;height:34px}
+.tone small{display:block;font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.rules{list-style:none;padding:0;margin:0;counter-reset:r}
+.rules li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rules b{display:block}
+.rules .hz{font-size:20px;color:var(--rose)}
+.ex{background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0}
+.ex .hz{font-size:20px}
+.ex small{display:block;color:var(--mute)}
+.mk{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mk label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input[type=search]{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.out{font-size:clamp(44px,8vw,72px);font-weight:800;color:var(--rose);line-height:1.1;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.big{font-size:30px;white-space:nowrap}
+.exs{display:flex;flex-wrap:wrap;gap:6px}
+.exs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:4px 10px;min-height:44px}
+.exs .hz{font-size:20px}
+.exs small{color:var(--mute);font-size:13px;margin-left:4px}
+.py{color:var(--rose);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.tools input{flex:1 1 220px}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px}
+.ico.on{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.count,.msg{color:var(--mute);font-size:14px;margin-top:8px}
+.fc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{border:0;width:100%;min-height:320px;border-radius:24px;background:var(--pink);color:var(--ink);display:grid;place-items:center;text-align:center;padding:24px;position:relative;box-shadow:0 16px 0 -7px var(--rose)}
+.card .big{font-size:clamp(72px,12vw,124px);line-height:1}
+.card .back{display:none;margin-top:14px}
+.card.flip .back{display:block}
+.card .back .py{font-size:28px}
+.card .back .vn{font-size:22px;font-weight:700}
+.card .back .hv{font-size:15px;color:var(--mute)}
+.card .lab{position:absolute;top:14px;left:18px;font-size:13px;color:var(--mute)}
+.card .tip{position:absolute;bottom:12px;left:0;width:100%;font-size:13px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--on);font-weight:700}
+.text{max-width:860px}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.ln .hz{font-size:24px;line-height:1.4}
+.ln .p{color:var(--rose);font-size:16px}
+.ln .v{color:var(--mute);font-size:15px}
+.ln .who{color:var(--rose);font-weight:700;margin-right:6px;font-family:"Be Vietnam Pro",sans-serif;font-size:16px}
+.hidepy .p,.hidevi .v{display:none}
+.song{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+.song h3{margin:0 0 4px}
+.song .mel{color:var(--mute);font-size:14px;margin-bottom:8px}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.rec{list-style:none;padding:0;margin:0}
+.rec li{padding:10px 0;border-bottom:1px solid var(--line)}
+.rec .hz{font-size:20px}
+.qz{max-width:760px}
+.qq{font-size:clamp(48px,9vw,88px);line-height:1.15;margin:10px 0}
+.qq.t{font-size:clamp(26px,4vw,36px);font-family:"Be Vietnam Pro",sans-serif;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:56px;text-align:left;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.opts button.hz{font-size:24px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opts button.wrong{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 14%,var(--bg))}
+.score{font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--rose)}
+ul.g{list-style:none;padding:0;margin:0}
+ul.g li{padding:8px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--pink);font-size:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder button small{display:none}}
+@media(max-width:860px){.hero .wrap,.two,.fc{grid-template-columns:minmax(0,1fr)}.pic{max-width:460px;width:100%;margin:0 auto}}
+@media(max-width:600px){.tones{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="wrap scroll">
+<b><span class="hz">汉语</span> HSK</b>
+<a href="#lo-trinh">Lộ trình</a><a href="#pinyin">Pinyin</a><a href="#bo-thu">Bộ thủ</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#tu-vung">Từ vựng</a><a href="#flashcard">Flashcard</a><a href="#bai-doc">Bài đọc</a><a href="#bai-hat">Bài hát</a><a href="#kiem-tra">Kiểm tra</a>
+<label class="lvpick" for="lvG">Cấp <select id="lvG"></select></label>
+</div></nav>
+
+<main>
+<!-- ============ LỘ TRÌNH ============ -->
+<section class="view" id="lo-trinh">
+<header class="hero band"><div class="wrap">
+<div>
+<h1>Học tiếng Trung từ HSK 1 đến HSK 9</h1>
+<p class="lead">Đi từng bậc theo chuẩn HSK 3.0: phát âm pinyin, nét và bộ thủ, quy tắc đặt câu, rồi từ vựng, ngữ pháp và bài đọc của từng cấp. Chọn cấp ở thanh menu hoặc trên bậc thang bên dưới.</p>
+<div class="prog" aria-hidden="true"><i id="planBar"></i></div>
+<p class="count" id="planTxt" style="margin-top:0"></p>
+<div class="row"><a class="btn pri" id="nextBtn" href="#pinyin">Học bài tiếp theo</a><a class="btn" href="#tu-vung">Xem từ vựng</a></div>
+</div>
+<div class="pic" aria-hidden="true">
+<svg viewBox="0 0 400 370">
+<defs><g id="bl"><circle r="9" cx="0" cy="-10"/><circle r="9" cx="9.5" cy="-3"/><circle r="9" cx="6" cy="8"/><circle r="9" cx="-6" cy="8"/><circle r="9" cx="-9.5" cy="-3"/><circle r="4" fill="#f6c343"/></g></defs>
+<path d="M392 26 C320 40 280 70 250 110 C222 150 214 196 178 226 C150 250 104 258 58 300" stroke="var(--leaf)" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M262 96 C290 92 318 108 334 128 M214 190 C238 196 254 214 260 240 M168 234 C150 216 126 208 100 210" stroke="var(--leaf)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="#fff" stroke="#e98aaa" stroke-width="2">
+<use href="#bl" x="336" y="128"/><use href="#bl" x="300" y="56" transform="rotate(20 300 56)"/><use href="#bl" x="262" y="242"/><use href="#bl" x="96" y="208"/><use href="#bl" x="60" y="300"/><use href="#bl" x="368" y="34"/></g>
+<g fill="#f7a8c2" stroke="#e07a9c" stroke-width="2"><use href="#bl" x="232" y="132"/><use href="#bl" x="150" y="250" transform="scale(.8) translate(38 62)"/><use href="#bl" x="34" y="250" transform="scale(.7) translate(14 108)"/></g>
+</svg>
+<div class="hcard"><div class="brush">你好</div><div class="py">nǐ hǎo</div><div class="count" style="margin:0">xin chào · nễ hảo</div></div>
+</div>
+</div></header>
+<div class="band"><div class="wrap">
+<h2>Lộ trình 9 cấp HSK 3.0</h2>
+<p>Bấm vào một bậc để xem cần học gì. Chuẩn GF 0025-2021 chia thành sơ cấp (1–3), trung cấp (4–6) và cao cấp (7–9, học và thi chung).</p>
+<div class="ladder" id="ladder" role="group" aria-label="Chọn cấp HSK"></div>
+<div class="bands"><span>Sơ cấp</span><span>Trung cấp</span><span>Cao cấp</span></div>
+<p class="count">Bậc càng cao càng nhiều từ; số dưới mỗi cấp là tổng từ vựng cộng dồn.</p>
+</div></div>
+<div class="band alt"><div class="wrap two">
+<div>
+<span class="tag" id="lvBand"></span>
+<h2 id="lvTitle"></h2>
+<p id="lvCan"></p>
+<div class="stats" id="lvStats"></div>
+<p><strong>Thời gian gợi ý:</strong> <span id="lvTime"></span> <span class="count">(ước lượng khi học đều mỗi ngày, không phải số liệu chính thức)</span></p>
+<h3>Điểm ngữ pháp tiêu biểu</h3>
+<ul class="g gram" id="lvGram"></ul>
+<h3>Chủ đề giao tiếp</h3>
+<div class="chips" id="lvTopics"></div>
+</div>
+<div>
+<h2 id="planH">Kế hoạch học</h2>
+<p class="count">Đánh dấu khi xong; tiến độ lưu trên trình duyệt này.</p>
+<ul class="plan" id="plan"></ul>
+</div>
+</div></div>
+</section>
+
+<!-- ============ PINYIN ============ -->
+<section class="view band" id="pinyin"><div class="wrap">
+<h2>Bảng phát âm pinyin</h2>
+<p>Một âm tiết = <strong>thanh mẫu</strong> (phụ âm đầu) + <strong>vận mẫu</strong> (vần) + <strong>thanh điệu</strong>. Bấm vào ô bất kỳ để nghe chữ ví dụ (cần giọng đọc tiếng Trung trên thiết bị).</p>
+<div class="msg" id="sayMsg" role="status"></div>
+<h3>Thanh điệu</h3>
+<div class="tones" id="tones"></div>
+<h3>Thanh mẫu (21 + y, w)</h3>
+<div id="ini"></div>
+<h3>Vận mẫu</h3>
+<div id="fin"></div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Quy tắc biến điệu và cách viết</h3>
+<ul class="rules">
+<li><b>Hai thanh 3 đứng liền: thanh 3 đầu đọc thành thanh 2</b><span class="hz">你好</span> viết nǐ hǎo, đọc ní hǎo.</li>
+<li><b>不 bù đứng trước thanh 4 đọc thành bú</b><span class="hz">不是</span> bú shì · <span class="hz">不去</span> bú qù</li>
+<li><b>一 yī: trước thanh 4 đọc yí, trước thanh 1, 2, 3 đọc yì</b><span class="hz">一个</span> yí ge · <span class="hz">一天</span> yì tiān · đếm số vẫn đọc yī</li>
+<li><b>Vị trí dấu thanh: a → o, e → i, u, ü</b>Có a thì đặt trên a (hǎo); không có a thì trên o hoặc e (gǒu, xiè); iu và ui đặt trên chữ đứng sau (liù, duì).</li>
+<li><b>Không có thanh mẫu thì thêm y, w</b>i → yi, ia → ya, u → wu, uo → wo, ü → yu.</li>
+<li><b>ü bỏ hai chấm sau j, q, x, y</b>jü → ju, qüe → que, xüe → xue; nhưng nü, lü vẫn giữ.</li>
+<li><b>iou, uei, uen viết gọn khi có thanh mẫu</b>l + iou → liu, d + uei → dui, w + en → wen nhưng c + uen → cun.</li>
+</ul>
+</div>
+<div>
+<h3>Thử ghép âm</h3>
+<p>Chọn thanh mẫu, vận mẫu và thanh điệu để xem cách viết đúng chính tả. Một số tổ hợp không có trong tiếng Trung.</p>
+<div class="mk">
+<label for="mI">Thanh mẫu<select id="mI"></select></label>
+<label for="mF">Vận mẫu<select id="mF"></select></label>
+<label for="mT">Thanh điệu<select id="mT"><option value="1">1 ˉ</option><option value="2">2 ˊ</option><option value="3">3 ˇ</option><option value="4">4 ˋ</option><option value="0">nhẹ</option></select></label>
+</div>
+<div class="out" id="mOut"></div>
+<div class="count" id="mNote"></div>
+<h3>Câu luyện miệng (dân gian)</h3>
+<div class="ex"><span class="hz">妈妈骑马，马慢，妈妈骂马。</span><small>Māma qí mǎ, mǎ màn, māma mà mǎ. · Mẹ cưỡi ngựa, ngựa chậm, mẹ mắng ngựa. Luyện 4 thanh của “ma”.</small><button class="btn" data-say="妈妈骑马，马慢，妈妈骂马。" style="margin-top:8px">Nghe</button></div>
+<div class="ex"><span class="hz">四是四，十是十，十四是十四，四十是四十。</span><small>Sì shì sì, shí shì shí, shísì shì shísì, sìshí shì sìshí. · Phân biệt s và sh.</small><button class="btn" data-say="四是四，十是十，十四是十四，四十是四十。" style="margin-top:8px">Nghe</button></div>
+</div>
+</div>
+</div></section>
+
+<!-- ============ BỘ THỦ ============ -->
+<section class="view band" id="bo-thu"><div class="wrap">
+<h2>Bảng bộ thủ thường gặp</h2>
+<p>Bộ thủ là thành phần gợi nghĩa của chữ Hán. Nhận ra bộ thủ giúp đoán nghĩa và nhớ chữ nhanh: chữ có bộ <span class="hz">氵</span> thường liên quan đến nước, bộ <span class="hz">口</span> liên quan đến miệng. Bấm vào chữ ví dụ để nghe.</p>
+<div class="tools"><input id="rq" type="search" placeholder="Tìm bộ thủ, tên Hán Việt hoặc nghĩa…" aria-label="Tìm bộ thủ"></div>
+<div class="scroll"><table class="stack" id="rtab"><thead><tr><th>Bộ</th><th>Tên gọi</th><th>Nghĩa</th><th>Chữ ví dụ</th></tr></thead><tbody id="rb"></tbody></table></div>
+<p class="count" id="rcnt"></p>
+</div></section>
+
+<!-- ============ NGUYÊN TẮC ============ -->
+<section class="view band" id="nguyen-tac"><div class="wrap">
+<h2>Nguyên tắc viết chữ, đặt câu và cấu tạo từ</h2>
+<div class="tabs" id="rtabs"><button aria-pressed="true" data-t="viet">Viết chữ</button><button aria-pressed="false" data-t="cau">Đặt câu</button><button aria-pressed="false" data-t="tu">Cấu tạo từ</button></div>
+<div id="r-viet" class="two">
+<div>
+<h3 style="margin-top:0">8 nét cơ bản</h3>
+<div class="grid" id="strokes"></div>
+</div>
+<div>
+<h3 style="margin-top:0">7 quy tắc thứ tự nét</h3>
+<ul class="rules" id="order"></ul>
+</div>
+</div>
+<div id="r-cau" class="two" hidden>
+<div>
+<h3 style="margin-top:0">Trật tự câu cơ bản</h3>
+<div class="ex"><span class="hz">我 + 明天 + 在家 + 学习 + 汉语。</span><small>Chủ ngữ + Thời gian + Nơi chốn + Động từ + Tân ngữ</small><small>Tôi ngày mai học tiếng Trung ở nhà.</small></div>
+<p>Khác tiếng Việt: thời gian và nơi chốn đứng <strong>trước</strong> động từ, không đặt ở cuối câu.</p>
+<ul class="rules" id="sent"></ul>
+</div>
+<div>
+<h3 style="margin-top:0">So sánh nhanh với tiếng Việt</h3>
+<div class="ex"><span class="hz">我的书</span><small>“sách của tôi” · bổ ngữ đứng trước danh từ</small></div>
+<div class="ex"><span class="hz">中国人</span><small>“người Trung Quốc” · thành phần phụ đứng trước</small></div>
+<div class="ex"><span class="hz">三本书</span><small>“ba quyển sách” · số + lượng từ + danh từ, giống tiếng Việt</small></div>
+<div class="ex"><span class="hz">我很高兴。</span><small>“Tôi rất vui” · tính từ làm vị ngữ, không cần 是</small></div>
+<div class="ex"><span class="hz">你去哪儿？</span><small>“Bạn đi đâu?” · từ để hỏi giữ nguyên vị trí như câu trả lời</small></div>
+</div>
+</div>
+<div id="r-tu" class="two" hidden>
+<div>
+<h3 style="margin-top:0">Từ được ghép từ chữ</h3>
+<ul class="rules" id="words"></ul>
+</div>
+<div>
+<h3 style="margin-top:0">Mẹo cho người Việt</h3>
+<div class="ex"><b>Dùng âm Hán Việt</b><small>学习 học tập · 医生 y sinh · 文化 văn hóa: đọc Hán Việt là đoán được nghĩa.</small></div>
+<div class="ex"><b>Cẩn thận “bạn giả”</b><small>东西 (đông tây) là “đồ vật”; 便宜 (tiện nghi) là “rẻ”; 高兴 (cao hứng) là “vui”.</small></div>
+<div class="ex"><b>Học từ cùng lượng từ</b><small>一<b>本</b>书 một quyển sách · 一<b>杯</b>茶 một cốc trà · 一<b>个</b>人 một người.</small></div>
+<div class="ex"><b>Học theo cụm, không theo chữ lẻ</b><small>Thuộc 打电话 “gọi điện thoại” cả cụm thay vì học 打 “đánh” riêng.</small></div>
+</div>
+</div>
+</div></section>
+
+<!-- ============ TỪ VỰNG ============ -->
+<section class="view band" id="tu-vung"><div class="wrap">
+<h2 id="vTitle">Từ vựng</h2>
+<p>Từ chọn lọc của cấp đang chọn: khoảng 160 từ cốt lõi cho HSK 1 (chia chủ đề) và 30–60 từ tiêu biểu cho mỗi cấp cao hơn, không phải toàn bộ danh sách chính thức. Bấm loa để nghe, bấm dấu tích khi đã thuộc.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Tìm chữ Hán, pinyin, Hán Việt hoặc nghĩa…" aria-label="Tìm từ">
+<select id="tSel" aria-label="Lọc theo chủ đề"></select>
+<select id="kSel" aria-label="Lọc theo trạng thái"><option value="all">Tất cả</option><option value="new">Chưa thuộc</option><option value="known">Đã thuộc</option></select>
+</div>
+<div class="scroll"><table class="stack" id="list"><thead><tr><th>Chữ Hán</th><th>Pinyin</th><th>Hán Việt</th><th>Nghĩa</th><th>Cấp · chủ đề</th><th>Nghe · Thuộc</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="count" id="cnt"></div>
+</div></section>
+
+<!-- ============ FLASHCARD ============ -->
+<section class="view band" id="flashcard"><div class="wrap fc">
+<div>
+<button class="card" id="card" aria-live="polite"><span class="lab" id="cLab"></span><span><span class="big hz" id="cHz" style="display:block"></span><span class="back"><span class="py" id="cPy" style="display:block"></span><span class="vn" id="cVn" style="display:block"></span><span class="hv" id="cHv" style="display:block"></span></span></span><span class="tip">Bấm thẻ để lật</span></button>
+<div class="row">
+<button class="btn" id="cPrev">← Trước</button>
+<button class="btn" id="cSay">Nghe</button>
+<button class="btn" id="cNo">Chưa nhớ</button>
+<button class="btn ok" id="cYes">Đã nhớ</button>
+<button class="btn" id="cNext">Sau →</button>
+</div>
+</div>
+<div>
+<h2>Flashcard</h2>
+<p>Nhìn chữ, đọc to và đoán nghĩa trước khi lật. “Đã nhớ” đánh dấu từ đã thuộc; “Chưa nhớ” đưa thẻ về cuối bộ để gặp lại.</p>
+<div class="tools"><select id="fT" aria-label="Chủ đề flashcard"></select>
+<label style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="fNew" style="width:22px;height:22px;accent-color:var(--rose)"> Chỉ từ chưa thuộc</label></div>
+<p class="count" id="fInfo"></p>
+<p class="count">Phím tắt: ← → chuyển thẻ, 1 = chưa nhớ, 2 = đã nhớ.</p>
+</div>
+</div></section>
+
+<!-- ============ BÀI ĐỌC ============ -->
+<section class="view band" id="bai-doc"><div class="wrap">
+<h2 id="pTitle">Bài đọc</h2>
+<p>Đọc to theo từng câu. Lần đầu xem pinyin và bản dịch; lần sau tắt đi để tự đọc. Bấm loa ở đầu dòng để nghe.</p>
+<div class="tabs" id="ptabs"></div>
+<div class="tools"><label style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="shPy" checked style="width:22px;height:22px;accent-color:var(--rose)"> Hiện pinyin</label>
+<label style="display:flex;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="shVi" checked style="width:22px;height:22px;accent-color:var(--rose)"> Hiện bản dịch</label>
+<button class="btn" id="readAll">Nghe cả bài</button></div>
+<div class="text" id="ptext"></div>
+<p class="count" id="pnote"></p>
+</div></section>
+
+<!-- ============ BÀI HÁT ============ -->
+<section class="view band" id="bai-hat"><div class="wrap">
+<h2>Bài hát để học theo</h2>
+<p>Dành cho người mới bắt đầu (HSK 1–2). Hai bài dưới đây được viết riêng cho trang này bằng từ HSK 1, hát theo giai điệu quen thuộc mà người Việt đã biết. Bấm loa để nghe đọc từng dòng, rồi tự hát theo giai điệu.</p>
+<div class="songs" id="songs"></div>
+<h3>Bài hát thiếu nhi Trung Quốc nên nghe</h3>
+<p>Tìm và nghe các bài này trên YouTube; lời ngắn, lặp lại, rất hợp với người mới học.</p>
+<ul class="rec" id="rec"></ul>
+</div></section>
+
+<!-- ============ KIỂM TRA ============ -->
+<section class="view band" id="kiem-tra"><div class="wrap qz">
+<h2>Kiểm tra nhanh 10 câu</h2>
+<p>Câu hỏi lấy từ cấp đang chọn, ba dạng trộn lẫn: chữ Hán → nghĩa, nghĩa → chữ Hán và pinyin → chữ Hán.</p>
+<div class="tools"><select id="zT" aria-label="Chủ đề bài kiểm tra"></select><button class="btn pri" id="zStart">Bắt đầu bài mới</button></div>
+<div id="quiz"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Số liệu cấp độ theo “Tiêu chuẩn trình độ tiếng Trung giáo dục quốc tế” (GF 0025-2021). Từ vựng ở đây là phần chọn lọc của danh sách từng cấp; hãy đối chiếu với giáo trình và lịch thi trên <a href="https://www.chinesetest.cn">chinesetest.cn</a>.</p>
+<p style="margin:0">Phát âm dùng giọng đọc có sẵn trên thiết bị nên chất lượng tùy máy.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('hsk3:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hsk3:'+k,JSON.stringify(v))}catch(e){}}};
+const hot=window.claude?.hot,init=hot?.data||{};
+let known=new Set(init.known??store.get('known',[]));
+let plan=new Set((init.plan??store.get('plan',[])).map(x=>typeof x==='number'?'0:'+x:x));
+let lv=+(init.lv??store.get('lv',0))||0;if(lv<0||lv>6)lv=0;
+const save=()=>{store.set('known',[...known]);store.set('plan',[...plan]);store.set('lv',lv)};
+
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function say(t,done){
+  const m=$('sayMsg');
+  try{
+    if(!('speechSynthesis' in window))throw 0;
+    const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;
+    const v=voices.find(x=>/^zh(-|_)?(CN|Hans)?/i.test(x.lang));if(v)u.voice=v;
+    if(done)u.onend=done;
+    speechSynthesis.speak(u);
+    if(m)m.textContent=(voices.length&&!v)?'Thiết bị chưa có giọng đọc tiếng Trung, âm thanh có thể sai. Hãy cài thêm giọng “Chinese (Simplified)” trong cài đặt ngôn ngữ.':'';
+  }catch(e){if(m)m.textContent='Trình duyệt này không hỗ trợ phát âm.'}
+}
+const stop=()=>{try{speechSynthesis.cancel()}catch(e){}};
+
+/* ---------- LỘ TRÌNH ---------- */
+const PLAN=[
+['Tuần 1','Pinyin và thanh điệu','Thanh mẫu, vận mẫu, 4 thanh, quy tắc biến điệu. Luyện câu “妈妈骑马”.','pinyin'],
+['Tuần 2','Nét, thứ tự nét, bộ thủ','8 nét cơ bản, 7 quy tắc viết và 20 bộ thủ đầu tiên. Viết tay 你 好 我 是.','nguyen-tac'],
+['Tuần 3','Chào hỏi và giới thiệu','Chủ đề “Chào hỏi”, bài đọc 1, bài hát “你好歌”.','bai-doc'],
+['Tuần 4','Gia đình và số đếm','Chủ đề “Người, gia đình” và “Số đếm”, bài đọc 2, bài hát “数字歌”.','tu-vung'],
+['Tuần 5','Thời gian và trật tự câu','Chủ đề “Thời gian”; học trật tự Chủ ngữ + Thời gian + Nơi chốn + Động từ.','nguyen-tac'],
+['Tuần 6','Ăn uống và mua sắm','Chủ đề “Ăn uống, mua sắm”, bài đọc 3, hỏi giá với 多少钱.','bai-doc'],
+['Tuần 7','Nơi chốn, sở thích, thời tiết','Ba chủ đề còn lại, bài đọc 4, câu hỏi với 吗, 呢, 哪儿.','tu-vung'],
+['Tuần 8','Ôn tập toàn bộ','Flashcard “chỉ từ chưa thuộc” mỗi ngày, làm bài kiểm tra đến khi đạt 8/10.','kiem-tra']];
+const BAND=['Sơ cấp','Trung cấp','Cao cấp'];
+const LV=[
+{n:'HSK 1',b:0,s:269,c:300,w:500,g:48,hw:100,t:'8 tuần',can:'Hiểu và dùng câu rất đơn giản về bản thân, gia đình, số đếm, thời gian; chào hỏi, giới thiệu, mua bán cơ bản.',top:['Chào hỏi, giới thiệu','Gia đình','Số đếm, ngày giờ','Ăn uống, mua sắm'],
+gr:[['我是学生。','Câu chữ 是: A là B'],['你好吗？','Câu hỏi với 吗'],['我不喝咖啡。/ 我没去。','Phủ định 不 và 没'],['这是我的书。','Trợ từ sở hữu 的'],['三个人、一本书','Lượng từ cơ bản 个, 本, 杯'],['我在家。','在 chỉ vị trí']]},
+{n:'HSK 2',b:0,s:468,c:600,w:1272,g:129,hw:200,t:'8–10 tuần',can:'Giao tiếp trong tình huống quen thuộc hằng ngày: hỏi đường, gọi món, nói về sở thích, thời tiết, kế hoạch ngắn.',top:['Sở thích','Thời tiết','Đi lại, hỏi đường','Sức khỏe'],
+gr:[['他比我高。','So sánh với 比'],['我去过北京。','Trợ từ kinh nghiệm 过'],['他正在看书呢。','Tiếp diễn 正在…呢'],['因为下雨，所以我没去。','因为…所以…'],['他说得很快。','Bổ ngữ trạng thái với 得'],['要下雨了。','Sắp xảy ra 要…了']]},
+{n:'HSK 3',b:0,s:608,c:900,w:2245,g:210,hw:300,t:'10–12 tuần',can:'Trao đổi về học tập, công việc, du lịch; kể lại sự việc, nêu ý kiến đơn giản, đọc hiểu đoạn văn ngắn.',top:['Học tập, công việc','Du lịch','Môi trường sống','Lễ tết, văn hóa'],
+gr:[['请把门关上。','Câu chữ 把'],['我的自行车被偷了。','Câu bị động 被'],['天气越来越冷了。','越来越…'],['他一回家就睡觉。','一…就…'],['除了汉语以外，他还会说英语。','除了…以外'],['我听懂了。','Bổ ngữ kết quả']]},
+{n:'HSK 4',b:1,s:724,c:1200,w:3245,g:286,hw:400,t:'12–16 tuần',can:'Thảo luận các chủ đề xã hội quen thuộc khá trôi chảy; đọc báo đơn giản, viết đoạn văn mạch lạc, bắt đầu luyện dịch.',top:['Nghề nghiệp','Giáo dục','Quan hệ xã hội','Tin tức đời sống'],
+gr:[['他不但聪明，而且很努力。','不但…而且…'],['即使下雨，我也要去。','即使…也…'],['无论多忙，他都锻炼。','无论…都…'],['他连饭都没吃。','连…都/也…'],['难道你不知道吗？','Câu hỏi tu từ 难道'],['既便宜又好看','既…又…']]},
+{n:'HSK 5',b:1,s:822,c:1500,w:4316,g:357,hw:500,t:'16–20 tuần',can:'Đọc báo, xem phim, trình bày quan điểm có lập luận; viết văn bản tương đối dài với từ nối phong phú.',top:['Kinh tế, xã hội','Khoa học, công nghệ','Tâm lý, giá trị sống','Nghệ thuật'],
+gr:[['尽管很累，他还是坚持下来。','尽管…还是…'],['宁可少睡，也要做完。','宁可…也…'],['他未必同意。','未必: chưa chắc'],['大人都做不到，何况孩子？','何况: huống hồ'],['早点出发，以便赶上火车。','以便: để tiện'],['看起来他很高兴。','Bổ ngữ xu hướng mở rộng']]},
+{n:'HSK 6',b:1,s:908,c:1800,w:5456,g:424,hw:600,t:'20–24 tuần',can:'Hiểu thông tin phức tạp và thành ngữ thông dụng; tranh luận, viết báo cáo, thư công việc rõ ràng, dịch đoạn văn trung bình.',top:['Chính sách, xã hội','Văn hóa truyền thống','Môi trường toàn cầu','Công việc chuyên môn'],
+gr:[['与其等待，不如行动。','与其…不如…'],['方法固然重要，坚持更重要。','固然…, 更…'],['倘若有问题，请及时联系。','倘若: nếu như (văn viết)'],['他太投入，以至于忘了吃饭。','以至于: đến nỗi'],['之所以成功，是因为努力。','之所以…是因为…'],['不免有些紧张','不免: khó tránh khỏi']]},
+{n:'HSK 7–9',b:2,s:1110,c:3000,w:11092,g:572,hw:1200,t:'1–2 năm',can:'Dùng tiếng Trung ở mức học thuật, chuyên môn: nghiên cứu, dịch thuật, văn viết trang trọng, thành ngữ và điển cố.',top:['Học thuật','Dịch – phiên dịch','Văn học, lịch sử','Ngoại giao, kinh doanh'],
+gr:[['鉴于上述情况，……','鉴于: xét thấy (công văn)'],['换言之，……','换言之: nói cách khác'],['诚然……，但……','诚然: quả thật là'],['非但不……，反而……','非但…反而…'],['以……为……','以 A 为 B: lấy A làm B'],['有鉴于此','Cụm từ văn viết trang trọng']]}];
+const RAWL=[
+`帮助|bāngzhù|giúp đỡ|bang trợ;比|bǐ|so với|tỷ;别|bié|đừng|biệt;长|cháng|dài|trường;唱歌|chàng gē|hát|xướng ca;穿|chuān|mặc|xuyên;次|cì|lần|thứ;从|cóng|từ (nơi, lúc)|tòng;错|cuò|sai|thác;大家|dàjiā|mọi người|đại gia;但是|dànshì|nhưng|đãn thị;等|děng|đợi|đẳng;房间|fángjiān|phòng|phòng gian;非常|fēicháng|vô cùng|phi thường;服务员|fúwùyuán|nhân viên phục vụ|phục vụ viên;告诉|gàosu|nói cho biết|cáo tố;公司|gōngsī|công ty|công ty;贵|guì|đắt|quý;孩子|háizi|trẻ con|hài tử;机场|jīchǎng|sân bay|cơ trường;鸡蛋|jīdàn|trứng gà|kê đản;教室|jiàoshì|phòng học|giáo thất;介绍|jièshào|giới thiệu|giới thiệu;觉得|juéde|cảm thấy|giác đắc;考试|kǎoshì|thi|khảo thí;可能|kěnéng|có thể|khả năng;快乐|kuàilè|vui vẻ|khoái lạc;旅游|lǚyóu|du lịch|lữ du;慢|màn|chậm|mạn;旁边|pángbiān|bên cạnh|bàng biên;便宜|piányi|rẻ|tiện nghi;妻子|qīzi|vợ|thê tử;起床|qǐchuáng|thức dậy|khởi sàng;让|ràng|để, bảo|nhượng;上班|shàngbān|đi làm|thượng ban;身体|shēntǐ|cơ thể, sức khỏe|thân thể;生日|shēngrì|sinh nhật|sinh nhật;时间|shíjiān|thời gian|thời gian;手机|shǒujī|điện thoại di động|thủ cơ;送|sòng|tặng, tiễn|tống;虽然|suīrán|tuy rằng|tuy nhiên;跳舞|tiàowǔ|nhảy múa|khiêu vũ;问题|wèntí|vấn đề, câu hỏi|vấn đề;希望|xīwàng|hy vọng|hy vọng;休息|xiūxi|nghỉ ngơi|hưu tức;颜色|yánsè|màu sắc|nhan sắc;眼睛|yǎnjing|mắt|nhãn tình;已经|yǐjīng|đã|dĩ kinh;意思|yìsi|ý nghĩa|ý tứ;因为|yīnwèi|bởi vì|nhân vị;运动|yùndòng|vận động, thể thao|vận động;丈夫|zhàngfu|chồng|trượng phu;知道|zhīdào|biết|tri đạo;准备|zhǔnbèi|chuẩn bị|chuẩn bị;最|zuì|nhất|tối`,
+`阿姨|āyí|cô, dì|a di;安静|ānjìng|yên tĩnh|an tĩnh;办法|bànfǎ|cách, biện pháp|biện pháp;办公室|bàngōngshì|văn phòng|biện công thất;饱|bǎo|no|bão;比较|bǐjiào|tương đối, so sánh|tỷ giảo;必须|bìxū|bắt buộc phải|tất tu;变化|biànhuà|thay đổi|biến hóa;参加|cānjiā|tham gia|tham gia;超市|chāoshì|siêu thị|siêu thị;成绩|chéngjì|thành tích, điểm|thành tích;城市|chéngshì|thành phố|thành thị;迟到|chídào|đến muộn|trì đáo;词典|cídiǎn|từ điển|từ điển;聪明|cōngming|thông minh|thông minh;打算|dǎsuàn|dự định|đả toán;担心|dānxīn|lo lắng|đảm tâm;地图|dìtú|bản đồ|địa đồ;锻炼|duànliàn|rèn luyện|đoán luyện;发烧|fāshāo|sốt|phát thiêu;发现|fāxiàn|phát hiện|phát hiện;方便|fāngbiàn|thuận tiện|phương tiện;放心|fàngxīn|yên tâm|phóng tâm;附近|fùjìn|gần đây|phụ cận;复习|fùxí|ôn tập|phục tập;干净|gānjìng|sạch sẽ|can tịnh;感冒|gǎnmào|cảm cúm|cảm mạo;关心|guānxīn|quan tâm|quan tâm;国家|guójiā|quốc gia|quốc gia;害怕|hàipà|sợ|hại phạ;护照|hùzhào|hộ chiếu|hộ chiếu;环境|huánjìng|môi trường|hoàn cảnh;健康|jiànkāng|khỏe mạnh|kiện khang;节日|jiérì|ngày lễ|tiết nhật;结婚|jiéhūn|kết hôn|kết hôn;解决|jiějué|giải quyết|giải quyết;经常|jīngcháng|thường xuyên|kinh thường;决定|juédìng|quyết định|quyết định;满意|mǎnyì|hài lòng|mãn ý;努力|nǔlì|nỗ lực|nỗ lực;认真|rènzhēn|nghiêm túc, chăm chỉ|nhận chân;容易|róngyì|dễ|dung dị;如果|rúguǒ|nếu|như quả;世界|shìjiè|thế giới|thế giới;特别|tèbié|đặc biệt|đặc biệt;提高|tígāo|nâng cao|đề cao;同意|tóngyì|đồng ý|đồng ý;文化|wénhuà|văn hóa|văn hóa;习惯|xíguàn|thói quen|tập quán;相信|xiāngxìn|tin tưởng|tương tín;需要|xūyào|cần|nhu yếu;选择|xuǎnzé|lựa chọn|tuyển trạch;一定|yídìng|nhất định|nhất định;影响|yǐngxiǎng|ảnh hưởng|ảnh hưởng;愿意|yuànyì|bằng lòng|nguyện ý;着急|zháojí|sốt ruột|trước cấp;重要|zhòngyào|quan trọng|trọng yếu;注意|zhùyì|chú ý|chú ý`,
+`安排|ānpái|sắp xếp|an bài;保护|bǎohù|bảo vệ|bảo hộ;报名|bàomíng|đăng ký|báo danh;抱歉|bàoqiàn|xin lỗi, áy náy|bão khiểm;毕业|bìyè|tốt nghiệp|tất nghiệp;表演|biǎoyǎn|biểu diễn|biểu diễn;材料|cáiliào|tài liệu, vật liệu|tài liệu;成功|chénggōng|thành công|thành công;诚实|chéngshí|thành thật|thành thật;出差|chūchāi|đi công tác|xuất sai;粗心|cūxīn|cẩu thả|thô tâm;大概|dàgài|khoảng, đại khái|đại khái;当然|dāngrán|đương nhiên|đương nhiên;对话|duìhuà|hội thoại|đối thoại;烦恼|fánnǎo|phiền não|phiền não;放弃|fàngqì|từ bỏ|phóng khí;丰富|fēngfù|phong phú|phong phú;否则|fǒuzé|nếu không thì|phủ tắc;符合|fúhé|phù hợp|phù hợp;负责|fùzé|phụ trách|phụ trách;改变|gǎibiàn|thay đổi|cải biến;感动|gǎndòng|cảm động|cảm động;工资|gōngzī|tiền lương|công tư;鼓励|gǔlì|khích lệ|cổ lệ;规定|guīdìng|quy định|quy định;怀疑|huáiyí|nghi ngờ|hoài nghi;积极|jījí|tích cực|tích cực;计划|jìhuà|kế hoạch|kế hoạch;坚持|jiānchí|kiên trì|kiên trì;经验|jīngyàn|kinh nghiệm|kinh nghiệm;竞争|jìngzhēng|cạnh tranh|cạnh tranh;拒绝|jùjué|từ chối|cự tuyệt;困难|kùnnan|khó khăn|khốn nan;浪费|làngfèi|lãng phí|lãng phí;理想|lǐxiǎng|lý tưởng|lý tưởng;礼貌|lǐmào|lễ phép|lễ mạo;免费|miǎnfèi|miễn phí|miễn phí;耐心|nàixīn|kiên nhẫn|nại tâm;批评|pīpíng|phê bình|phê bình;普遍|pǔbiàn|phổ biến|phổ biến;轻松|qīngsōng|thoải mái, nhẹ nhõm|khinh tùng;态度|tàidu|thái độ|thái độ;讨论|tǎolùn|thảo luận|thảo luận;提醒|tíxǐng|nhắc nhở|đề tỉnh;误会|wùhuì|hiểu lầm|ngộ hội;吸引|xīyǐn|thu hút|hấp dẫn;详细|xiángxì|chi tiết|tường tế;幸福|xìngfú|hạnh phúc|hạnh phúc;责任|zérèn|trách nhiệm|trách nhiệm;支持|zhīchí|ủng hộ|chi trì;值得|zhíde|đáng|trị đắc;尊重|zūnzhòng|tôn trọng|tôn trọng`,
+`爱护|àihù|yêu quý, giữ gìn|ái hộ;把握|bǎwò|nắm bắt|bả ác;保持|bǎochí|duy trì|bảo trì;彼此|bǐcǐ|lẫn nhau|bỉ thử;避免|bìmiǎn|tránh|tị miễn;承担|chéngdān|đảm nhận|thừa đảm;充分|chōngfèn|đầy đủ|sung phân;创造|chuàngzào|sáng tạo|sáng tạo;措施|cuòshī|biện pháp|thố thi;单纯|dānchún|đơn thuần|đơn thuần;独立|dúlì|độc lập|độc lập;发挥|fāhuī|phát huy|phát huy;反映|fǎnyìng|phản ánh|phản ánh;个性|gèxìng|cá tính|cá tính;贡献|gòngxiàn|cống hiến|cống hiến;观念|guānniàn|quan niệm|quan niệm;后果|hòuguǒ|hậu quả|hậu quả;集中|jízhōng|tập trung|tập trung;价值|jiàzhí|giá trị|giá trị;矛盾|máodùn|mâu thuẫn|mâu thuẫn;秘密|mìmì|bí mật|bí mật;始终|shǐzhōng|trước sau như một|thủy chung;思考|sīkǎo|suy ngẫm|tư khảo;委屈|wěiqu|tủi thân, oan ức|ủy khuất;效率|xiàolǜ|hiệu suất|hiệu suất;象征|xiàngzhēng|tượng trưng|tượng trưng;勇气|yǒngqì|dũng khí|dũng khí;珍惜|zhēnxī|trân trọng|trân tích;争取|zhēngqǔ|tranh thủ, giành lấy|tranh thủ;自觉|zìjué|tự giác|tự giác;避免|bìmiǎn|tránh|tị miễn;依赖|yīlài|phụ thuộc|ỷ lại;控制|kòngzhì|kiểm soát|khống chế;提供|tígōng|cung cấp|đề cung`,
+`把关|bǎguān|kiểm soát chặt|bả quan;颁布|bānbù|ban bố|ban bố;保障|bǎozhàng|bảo đảm|bảo chướng;弊端|bìduān|mặt tiêu cực|tệ đoan;策略|cèlüè|sách lược|sách lược;倡导|chàngdǎo|đề xướng|xướng đạo;沉思|chénsī|trầm tư|trầm tư;处境|chǔjìng|hoàn cảnh, tình cảnh|xử cảnh;抵制|dǐzhì|chống lại, tẩy chay|để chế;繁荣|fánróng|phồn vinh|phồn vinh;废寝忘食|fèiqǐn-wàngshí|quên ăn quên ngủ|phế tẩm vong thực;分歧|fēnqí|bất đồng|phân kỳ;干预|gānyù|can thiệp|can dự;根深蒂固|gēnshēn-dìgù|thâm căn cố đế|căn thâm đế cố;和谐|héxié|hài hòa|hòa hài;弘扬|hóngyáng|phát huy, đề cao|hoằng dương;极端|jíduān|cực đoan|cực đoan;借鉴|jièjiàn|tham khảo, học hỏi|tá giám;精益求精|jīngyìqiújīng|đã tốt còn muốn tốt hơn|tinh ích cầu tinh;潜力|qiánlì|tiềm lực|tiềm lực;权衡|quánhéng|cân nhắc|quyền hành;深奥|shēn'ào|sâu xa, khó hiểu|thâm áo;视野|shìyě|tầm nhìn|thị dã;维护|wéihù|duy trì, bảo vệ|duy hộ;想方设法|xiǎngfāng-shèfǎ|tìm mọi cách|tưởng phương thiết pháp;意识|yìshí|ý thức|ý thức;与众不同|yǔzhòng-bùtóng|khác biệt, độc đáo|dữ chúng bất đồng;自相矛盾|zìxiāng-máodùn|tự mâu thuẫn|tự tương mâu thuẫn;日积月累|rìjī-yuèlěi|tích tiểu thành đại|nhật tích nguyệt lũy;枯燥|kūzào|khô khan, nhàm chán|khô táo`,
+`博大精深|bódà-jīngshēn|rộng lớn và uyên thâm|bác đại tinh thâm;层出不穷|céngchū-bùqióng|xuất hiện liên tục|tằng xuất bất cùng;淡泊名利|dànbó mínglì|coi nhẹ danh lợi|đạm bạc danh lợi;耳濡目染|ěrrú-mùrǎn|mưa dầm thấm lâu|nhĩ nhu mục nhiễm;锲而不舍|qiè'érbùshě|kiên trì không bỏ cuộc|khiết nhi bất xả;潜移默化|qiányí-mòhuà|thay đổi âm thầm|tiềm di mặc hóa;相辅相成|xiāngfǔ-xiāngchéng|bổ trợ cho nhau|tương phụ tương thành;因地制宜|yīndì-zhìyí|tùy nơi mà làm cho phù hợp|nhân địa chế nghi;与时俱进|yǔshí-jùjìn|tiến cùng thời đại|dữ thời câu tiến;举足轻重|jǔzú-qīngzhòng|có vai trò then chốt|cử túc khinh trọng;不言而喻|bùyán'éryù|không nói cũng hiểu|bất ngôn nhi dụ;深思熟虑|shēnsī-shúlǜ|suy nghĩ thấu đáo|thâm tư thục lự;统筹|tǒngchóu|trù tính tổng thể|thống trù;诠释|quánshì|giải thích, thể hiện|thuyên thích;契机|qìjī|thời cơ|khế cơ;缩影|suōyǐng|hình ảnh thu nhỏ|súc ảnh;凝聚|níngjù|gắn kết, ngưng tụ|ngưng tụ;渗透|shèntòu|thẩm thấu|sấm thấu;瞩目|zhǔmù|thu hút sự chú ý|chúc mục;斟酌|zhēnzhuó|cân nhắc kỹ|châm chước;追溯|zhuīsù|truy nguyên|truy tố;迥异|jiǒngyì|khác hẳn|quýnh dị;修身养性|xiūshēn-yǎngxìng|tu dưỡng tâm tính|tu thân dưỡng tính`];
+const fmt=n=>n.toLocaleString('vi-VN');
+function drawLevel(){
+  const x=LV[lv],p=LV[lv-1]||{s:0,c:0,w:0,g:0},max=LV[6].w;
+  $('ladder').innerHTML=LV.map((y,i)=>`<button data-lv="${i}" aria-pressed="${i===lv}" style="height:${Math.max(18,Math.sqrt(y.w/max)*100)}%" aria-label="${y.n}, ${fmt(y.w)} từ">${y.n.replace('HSK ','')}<small>${fmt(y.w)}</small></button>`).join('');
+  $('lvBand').textContent=BAND[x.b]+(lv<6?` · cấp ${lv+1}/9`:' · cấp 7–9');
+  $('lvTitle').textContent=x.n;$('lvCan').textContent=x.can;$('lvTime').textContent=x.t;
+  $('lvStats').innerHTML=[['Âm tiết',x.s,p.s],['Chữ Hán',x.c,p.c],['Từ vựng',x.w,p.w],['Ngữ pháp',x.g,p.g]].map(([k,v,o])=>`<div><strong>${fmt(v)}</strong><small>${k} (cộng dồn)</small><em>+${fmt(v-o)} so với cấp trước</em></div>`).join('');
+  $('lvGram').innerHTML=x.gr.map(([a,b])=>`<li><span class="hz">${a}</span><small>${b}</small> <button class="btn" data-say="${a.replace(/……/g,'')}" style="min-height:36px;padding:2px 12px;font-size:14px">Nghe</button></li>`).join('');
+  $('lvTopics').innerHTML=x.top.map(t=>`<span class="chip">${t}</span>`).join('')+`<span class="chip">Viết tay ${fmt(x.hw)} chữ</span>`;
+}
+function planOf(i){
+  if(i===0)return PLAN;
+  const x=LV[i],p=LV[i-1],n=W.filter(w=>w.l===i).length;
+  return [['Bước 1','Từ vựng mẫu',`Thuộc ${n} từ mẫu của ${x.n} bằng flashcard; nhớ thêm từ trong giáo trình (cả cấp có ${fmt(x.w-p.w)} từ mới).`,'flashcard'],
+  ['Bước 2','Ngữ pháp tiêu biểu',`Học ${x.gr.length} điểm ngữ pháp ở bên trái, tự đặt 2 câu cho mỗi điểm.`,''],
+  ['Bước 3','Bài đọc',`Đọc to bài đọc ${x.n}, tắt pinyin và bản dịch rồi đọc lại.`,'bai-doc'],
+  ['Bước 4','Nghe và nói','Nghe từng câu của bài đọc, nói lại theo đến khi trôi chảy; kể lại nội dung bằng lời của bạn.','bai-doc'],
+  ['Bước 5',i>=3?'Viết và dịch':'Luyện viết',i>=3?`Viết tay ${fmt(x.hw-p.hw)} chữ mới; dịch bài đọc sang tiếng Việt rồi dịch ngược lại.`:`Viết tay thêm ${fmt(x.hw-p.hw)} chữ mới; viết đoạn văn ngắn dùng từ mới.`,'nguyen-tac'],
+  ['Bước 6','Kiểm tra','Làm bài kiểm tra nhiều lần đến khi đạt 8/10 trở lên.','kiem-tra']];
+}
+function drawPlan(){
+  const P=planOf(lv),dn=P.filter((_,i)=>plan.has(lv+':'+i)).length,LW=W.filter(w=>w.l===lv);
+  $('planH').textContent=lv?`Kế hoạch học ${LV[lv].n}`:'Kế hoạch 8 tuần cho HSK 1';
+  $('plan').innerHTML=P.map(([w,t,d,h],i)=>{const on=plan.has(lv+':'+i);return `<li class="${on?'done':''}"><input type="checkbox" id="pl${i}" data-p="${i}" ${on?'checked':''} aria-label="${w}: đã xong"><label for="pl${i}"><span class="wk">${w}</span><strong>${t}</strong></label><p>${d}</p>${h?`<a href="#${h}">Mở bài học →</a>`:''}</li>`}).join('');
+  $('planBar').style.width=dn/P.length*100+'%';
+  $('planTxt').textContent=`${LV[lv].n}: xong ${dn}/${P.length} ${lv?'bước':'tuần'} · đã thuộc ${LW.filter(w=>known.has(w.h)).length}/${LW.length} từ mẫu`;
+  const nx=P.findIndex((_,i)=>!plan.has(lv+':'+i));
+  $('nextBtn').href='#'+(nx<0?'kiem-tra':(P[nx][3]||'lo-trinh'));
+  $('nextBtn').textContent=nx<0?'Ôn tập với bài kiểm tra':`Học tiếp: ${P[nx][1]}`;
+}
+$('plan').addEventListener('change',e=>{const k=lv+':'+e.target.dataset.p;e.target.checked?plan.add(k):plan.delete(k);save();drawPlan()});
+
+/* ---------- PINYIN ---------- */
+const TONES=[['ā','1','Ngang, cao, đều','Giống thanh ngang nhưng cao hơn','妈','mā mẹ','M4 8 H36'],['á','2','Đi lên','Gần thanh sắc','麻','má cây gai','M4 26 L36 6'],['ǎ','3','Xuống rồi lên','Gần thanh hỏi, kéo dài','马','mǎ ngựa','M4 14 Q20 34 36 8'],['à','4','Xuống mạnh, dứt khoát','Giữa huyền và nặng, ngắn','骂','mà mắng','M4 6 L36 28'],['a','nhẹ','Ngắn, nhẹ','Không mang dấu','吗','ma (hỏi)','M16 18 L22 18']];
+$('tones').innerHTML=TONES.map(([k,n,a,b,h,e,d])=>`<button class="tone" data-say="${h}"><span class="k">${k}</span><svg viewBox="0 0 40 34" aria-hidden="true"><path d="${d}" stroke="var(--rose)" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="hz">${h}</span><small>Thanh ${n}: ${a}</small><small>${b} · ${e}</small></button>`).join('');
+const INI=[['Âm môi',[['b','八','bā','như “p” không bật hơi'],['p','怕','pà','“p” bật hơi mạnh'],['m','妈','mā','như “m”'],['f','发','fā','như “ph”']]],
+['Âm đầu lưỡi',[['d','大','dà','như “t”'],['t','他','tā','như “th”'],['n','你','nǐ','như “n”'],['l','来','lái','như “l”']]],
+['Âm cuống lưỡi',[['g','哥','gē','như “c/k”'],['k','课','kè','“kh” bật hơi'],['h','喝','hē','giữa “h” và “kh”']]],
+['Âm mặt lưỡi',[['j','鸡','jī','như “ch” (chi)'],['q','七','qī','“ch” bật hơi'],['x','西','xī','như “x”']]],
+['Âm uốn lưỡi',[['zh','中','zhōng','như “tr”, không bật hơi'],['ch','吃','chī','“tr” bật hơi'],['sh','是','shì','“s” uốn lưỡi'],['r','热','rè','giữa “r” và “gi”']]],
+['Âm đầu lưỡi trước',[['z','字','zì','“ch” đầu lưỡi thẳng'],['c','菜','cài','“ch” bật hơi, hơi xuýt'],['s','四','sì','như “x”']]],
+['Bán nguyên âm',[['y','一','yī','như “i”'],['w','我','wǒ','như “u”']]]];
+const FIN=[['Vận mẫu đơn',[['a','爸','bà','như “a”'],['o','波','bō','như “ô” rồi hơi “ua”'],['e','饿','è','giữa “ơ” và “ưa”'],['i','一','yī','như “i”'],['u','五','wǔ','như “u”'],['ü','鱼','yú','“uy” tròn môi']]],
+['Vận mẫu kép',[['ai','爱','ài','như “ai”'],['ei','北','běi','như “ây”'],['ao','好','hǎo','như “ao”'],['ou','狗','gǒu','như “âu”'],['ia','家','jiā','như “ia” (i-a)'],['ie','谢','xiè','như “iê”'],['ua','花','huā','như “oa”'],['uo','多','duō','như “ua/uô”'],['üe','学','xué','như “uê”'],['iao','小','xiǎo','như “eo” (i-ao)'],['iou · iu','六','liù','như “iêu”'],['uai','快','kuài','như “oai”'],['uei · ui','对','duì','như “uây”']]],
+['Vận mẫu mũi',[['an','饭','fàn','như “an”'],['en','人','rén','như “ân”'],['in','您','nín','như “in”'],['ün','云','yún','“uyn” tròn môi'],['ian','天','tiān','như “iên”'],['uan','晚','wǎn','như “oan”'],['üan','远','yuǎn','như “uyên”'],['uen · un','问','wèn','như “uân”'],['ang','忙','máng','như “ang”'],['eng','冷','lěng','như “âng”'],['ing','名','míng','như “inh”'],['ong','中','zhōng','như “ung”'],['iang','两','liǎng','như “iang”'],['uang','黄','huáng','như “oang”'],['iong','熊','xióng','như “i-ung”']]],
+['Vận mẫu uốn lưỡi',[['er','二','èr','“ơ” cong lưỡi']]]];
+const cells=g=>g.map(([t,a])=>`<div class="grp">${t}</div><div class="grid">${a.map(([k,h,p,v])=>`<button class="cell" data-say="${h}"><span class="k">${k}</span><span class="e"><span class="hz">${h}</span> <span class="py">${p}</span></span><small>${v}</small></button>`).join('')}</div>`).join('');
+$('ini').innerHTML=cells(INI);$('fin').innerHTML=cells(FIN);
+const IN=['','b','p','m','f','d','t','n','l','g','k','h','j','q','x','zh','ch','sh','r','z','c','s'];
+const FN=['a','o','e','i','u','ü','ai','ei','ao','ou','ia','ie','ua','uo','üe','iao','iou','uai','uei','an','en','in','ün','ian','uan','üan','uen','ang','eng','ing','ong','iang','uang','iong','ueng','er'];
+$('mI').innerHTML=IN.map(x=>`<option value="${x}">${x||'(không có)'}</option>`).join('');
+$('mF').innerHTML=FN.map(x=>`<option>${x}</option>`).join('');
+$('mI').value='h';$('mF').value='ao';$('mT').value='3';
+const TM={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
+function spell(ini,f){
+  const n=[];
+  if(!ini){
+    if(f[0]==='ü'){n.push('Không có thanh mẫu: ü viết thành yu.');f='yu'+f.slice(1)}
+    else if(f[0]==='i'){n.push('Không có thanh mẫu: thêm hoặc đổi thành y.');f=(f==='i'||f==='in'||f==='ing')?'y'+f:'y'+f.slice(1)}
+    else if(f[0]==='u'){n.push('Không có thanh mẫu: thêm hoặc đổi thành w.');f=f==='u'?'wu':'w'+f.slice(1)}
+  }else{
+    const s={iou:'iu',uei:'ui',uen:'un'}[f];if(s){n.push(`Có thanh mẫu: ${f} viết gọn thành ${s}.`);f=s}
+    if('jqx'.includes(ini)&&f[0]==='ü'){n.push('Sau j, q, x: ü bỏ hai chấm.');f='u'+f.slice(1)}
+  }
+  return[ini+f,n];
+}
+function tone(s,t){
+  if(!t)return s;
+  let i=s.indexOf('a');if(i<0)i=s.indexOf('e');if(i<0&&s.includes('ou'))i=s.indexOf('o');
+  if(i<0)for(let j=s.length-1;j>=0;j--)if('iouü'.includes(s[j])){i=j;break}
+  return i<0?s:s.slice(0,i)+TM[s[i]][t-1]+s.slice(i+1);
+}
+function mk(){
+  const[s,n]=spell($('mI').value,$('mF').value),t=+$('mT').value;
+  $('mOut').textContent=tone(s,t);
+  $('mNote').textContent=(n.join(' ')||'Viết nguyên dạng.')+' Dấu thanh: '+(t?'đặt theo thứ tự a → o, e → i, u, ü.':'thanh nhẹ không có dấu.');
+}
+['mI','mF','mT'].forEach(id=>$(id).addEventListener('input',mk));
+
+/* ---------- BỘ THỦ ---------- */
+const RAD=`亻|nhân đứng|người|你nǐ,他tā,们men;口|khẩu|miệng|吃chī,喝hē,叫jiào;女|nữ|phụ nữ|妈mā,好hǎo,姐jiě;氵|thủy (ba chấm thủy)|nước|汉hàn,没méi,洗xǐ;木|mộc|cây, gỗ|本běn,林lín,树shù;扌|thủ (tài gảy)|tay|打dǎ,找zhǎo,把bǎ;讠|ngôn|lời nói|说shuō,话huà,请qǐng;日|nhật|mặt trời, ngày|明míng,早zǎo,时shí;月|nguyệt / nhục|mặt trăng, thịt, cơ thể|朋péng,脑nǎo,服fú;忄|tâm đứng|tim, tình cảm|忙máng,快kuài,慢màn;心|tâm|tim, suy nghĩ|想xiǎng,您nín,意yì;灬|hỏa (bốn chấm)|lửa|热rè,点diǎn,照zhào;土|thổ|đất|地dì,坐zuò,在zài;艹|thảo|cỏ, cây|茶chá,菜cài,苹píng;宀|miên|mái nhà|家jiā,安ān,室shì;门|môn|cửa|问wèn,间jiān,闭bì;辶|sước|bước đi|这zhè,还hái,远yuǎn;饣|thực|ăn|饭fàn,饿è,饺jiǎo;钅|kim|kim loại|钱qián,银yín,钟zhōng;纟|mịch|sợi tơ|红hóng,给gěi,经jīng;目|mục|mắt|看kàn,睡shuì,眼yǎn;⻊|túc|chân|跑pǎo,跳tiào,路lù;王|ngọc (vương)|ngọc, đá quý|玩wán,现xiàn,球qiú;衤|y|áo, vải|被bèi,裤kù,衬chèn;刂|đao đứng|dao|别bié,到dào,刻kè;力|lực|sức|动dòng,加jiā,助zhù;雨|vũ|mưa, thời tiết|雪xuě,零líng,雷léi;犭|khuyển|chó, thú|狗gǒu,猫māo,猪zhū;贝|bối|vỏ sò, tiền của|贵guì,货huò,费fèi;疒|nạch|bệnh tật|病bìng,疼téng,瘦shòu;冫|băng|băng, lạnh|冷lěng,冰bīng,准zhǔn;子|tử|con|孩hái,学xué,孙sūn;大|đại|to lớn|太tài,天tiān,夫fū;⺮|trúc|tre|笑xiào,第dì,等děng;米|mễ|gạo|粉fěn,糖táng,精jīng;广|nghiễm|mái hiên, nhà|店diàn,床chuáng,座zuò;囗|vi|vây quanh|国guó,回huí,四sì;彳|xích (nhân kép)|bước chân|很hěn,得de,往wǎng;欠|khiếm|há miệng|欢huān,歌gē,欧ōu;走|tẩu|đi, chạy|起qǐ,超chāo,赶gǎn;页|hiệt|đầu|题tí,颜yán,顾gù;见|kiến|nhìn thấy|觉jué,视shì,览lǎn;车|xa|xe|辆liàng,轮lún,转zhuǎn;马|mã|ngựa|骑qí,驾jià,验yàn`.split(';').map(s=>{const[r,n,v,e]=s.split('|');return{r,n,v,e:e.split(',').map(x=>[x[0],x.slice(1)])}});
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
+function rads(){
+  const q=strip($('rq').value.trim());
+  const rs=RAD.filter(x=>!q||x.r.includes(q)||strip(x.n+' '+x.v).includes(q)||x.e.some(e=>e[0]===q));
+  $('rb').innerHTML=rs.map(x=>`<tr><td class="big hz">${x.r}</td><td>${x.n}</td><td>${x.v}</td><td><div class="exs">${x.e.map(([h,p])=>`<button data-say="${h}"><span class="hz">${h}</span><small>${p}</small></button>`).join('')}</div></td></tr>`).join('')||'<tr><td colspan="4">Không tìm thấy.</td></tr>';
+  $('rcnt').textContent=`${rs.length}/${RAD.length} bộ thủ`;
+}
+$('rq').addEventListener('input',rads);
+
+/* ---------- NGUYÊN TẮC ---------- */
+const STK=[['一','Ngang 横 héng','Viết từ trái sang phải'],['丨','Sổ 竖 shù','Viết từ trên xuống'],['丿','Phẩy 撇 piě','Từ trên phải xuống dưới trái'],['丶','Chấm 点 diǎn','Từ trên chấm xuống'],['㇏','Mác 捺 nà','Từ trên trái xuống dưới phải'],['㇀','Hất 提 tí','Từ dưới trái hất lên phải'],['𠃍','Gập 折 zhé','Ngang rồi gập xuống'],['亅','Móc 钩 gōu','Cuối nét móc lên']];
+$('strokes').innerHTML=STK.map(([k,n,d])=>`<div class="cell"><span class="k hz">${k}</span><span class="e">${n}</span><small>${d}</small></div>`).join('');
+const ORD=[['Ngang trước, sổ sau','十 干'],['Phẩy trước, mác sau','人 八'],['Trên trước, dưới sau','三 京'],['Trái trước, phải sau','你 明'],['Ngoài trước, trong sau','月 问'],['Vào nhà rồi mới đóng cửa','国 回'],['Giữa trước, hai bên sau','小 水']];
+$('order').innerHTML=ORD.map(([a,b],i)=>`<li><b>${i+1}. ${a}</b><span class="hz">${b}</span></li>`).join('');
+const SEN=[['Câu chữ 是','我是学生。','A 是 B: “A là B”. Phủ định: 我不是老师。'],['Câu hỏi với 吗','你是中国人吗？','Thêm 吗 cuối câu kể để thành câu hỏi có/không.'],['Câu hỏi rút gọn với 呢','我叫小美，你呢？','“Còn bạn thì sao?”'],['Tính từ làm vị ngữ','今天很冷。','Thường thêm 很, không dùng 是.'],['Phủ định 不 và 没','我不喝茶。· 我没去。','不 cho hiện tại, tương lai, thói quen; 没 cho quá khứ và 有.'],['在 chỉ nơi chốn','我在家看书。','在 + nơi chốn đứng trước động từ.'],['Số + lượng từ + danh từ','我有两个朋友。','Số 2 trước lượng từ dùng 两, không dùng 二.']];
+$('sent').innerHTML=SEN.map(([a,b,c])=>`<li><b>${a}</b><span class="hz">${b}</span><br><small style="color:var(--mute)">${c}</small></li>`).join('');
+const WRD=[['Ghép nghĩa','电 điện + 脑 não → 电脑 máy tính','Nhiều từ ghép hai chữ đều mang nghĩa, đoán được từ từng chữ.'],['Phụ trước, chính sau','中国 + 人 → 中国人 người Trung Quốc','Ngược với tiếng Việt: thành phần bổ nghĩa đứng trước.'],['Lặp chữ chỉ người thân','妈妈 · 爸爸 · 哥哥','Chữ thứ hai đọc thanh nhẹ.'],['Lặp động từ: làm thử, làm một chút','看看 · 听听 · 说说','Mang sắc thái nhẹ nhàng: xem thử, nghe thử.'],['Hậu tố 子, 们','杯子 · 桌子 · 我们 · 你们','子 tạo danh từ (đọc nhẹ); 们 chỉ số nhiều của người.'],['Chữ 的 nối định ngữ','我的猫 · 漂亮的衣服','Định ngữ + 的 + danh từ.']];
+$('words').innerHTML=WRD.map(([a,b,c])=>`<li><b>${a}</b><span class="hz">${b}</span><br><small style="color:var(--mute)">${c}</small></li>`).join('');
+$('rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;
+  $('rtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ['viet','cau','tu'].forEach(t=>$('r-'+t).hidden=t!==b.dataset.t)});
+
+/* ---------- TỪ VỰNG ---------- */
+const TOP=['Chào hỏi','Người, gia đình','Số đếm','Thời gian','Ăn uống, mua sắm','Nơi chốn, đi lại','Hoạt động, sở thích','Tính chất, đồ vật'];
+const RAW=[
+`你好|nǐ hǎo|xin chào|nễ hảo;再见|zàijiàn|tạm biệt|tái kiến;谢谢|xièxie|cảm ơn|tạ tạ;不客气|bú kèqi|không có gì|bất khách khí;对不起|duìbuqǐ|xin lỗi|đối bất khởi;没关系|méi guānxi|không sao|một quan hệ;请|qǐng|mời, xin|thỉnh;是|shì|là|thị;不|bù|không|bất;叫|jiào|gọi, tên là|khiếu;名字|míngzi|tên|danh tự;认识|rènshi|quen biết|nhận thức;高兴|gāoxìng|vui|cao hứng;什么|shénme|cái gì|thập ma;谁|shéi|ai|thùy;吗|ma|không? (trợ từ hỏi)|ma;呢|ne|còn… thì sao|ni;也|yě|cũng|dã;老师|lǎoshī|giáo viên|lão sư;学生|xuésheng|học sinh|học sinh;同学|tóngxué|bạn học|đồng học;朋友|péngyou|bạn bè|bằng hữu`,
+`我|wǒ|tôi|ngã;你|nǐ|bạn, anh, chị|nễ;他|tā|anh ấy|tha;她|tā|cô ấy|tha;我们|wǒmen|chúng tôi|ngã môn;爸爸|bàba|bố|bá bá;妈妈|māma|mẹ|ma ma;哥哥|gēge|anh trai|ca ca;姐姐|jiějie|chị gái|tỷ tỷ;弟弟|dìdi|em trai|đệ đệ;妹妹|mèimei|em gái|muội muội;儿子|érzi|con trai|nhi tử;女儿|nǚ'ér|con gái|nữ nhi;家|jiā|nhà, gia đình|gia;人|rén|người|nhân;医生|yīshēng|bác sĩ|y sinh;男|nán|nam|nam;女|nǚ|nữ|nữ;有|yǒu|có|hữu;口|kǒu|miệng, người (lượng từ)|khẩu`,
+`一|yī|một|nhất;二|èr|hai|nhị;三|sān|ba|tam;四|sì|bốn|tứ;五|wǔ|năm|ngũ;六|liù|sáu|lục;七|qī|bảy|thất;八|bā|tám|bát;九|jiǔ|chín|cửu;十|shí|mười|thập;百|bǎi|trăm|bách;零|líng|số không|linh;两|liǎng|hai (trước lượng từ)|lưỡng;个|gè|cái (lượng từ chung)|cá;本|běn|quyển|bản;块|kuài|đồng (tiền)|khối;岁|suì|tuổi|tuế;几|jǐ|mấy|kỷ;多少|duōshao|bao nhiêu|đa thiểu`,
+`今天|jīntiān|hôm nay|kim thiên;明天|míngtiān|ngày mai|minh thiên;昨天|zuótiān|hôm qua|tạc thiên;年|nián|năm|niên;月|yuè|tháng, mặt trăng|nguyệt;日|rì|ngày|nhật;号|hào|ngày (trong tháng)|hiệu;星期|xīngqī|tuần, thứ|tinh kỳ;点|diǎn|giờ|điểm;分|fēn|phút|phân;现在|xiànzài|bây giờ|hiện tại;上午|shàngwǔ|buổi sáng|thượng ngọ;中午|zhōngwǔ|buổi trưa|trung ngọ;下午|xiàwǔ|buổi chiều|hạ ngọ;晚上|wǎnshang|buổi tối|vãn thượng;时候|shíhou|lúc, khi|thời hậu`,
+`吃|chī|ăn|ngật;喝|hē|uống|hát;饭|fàn|cơm, bữa ăn|phạn;米饭|mǐfàn|cơm trắng|mễ phạn;菜|cài|món ăn, rau|thái;茶|chá|trà|trà;水|shuǐ|nước|thủy;水果|shuǐguǒ|hoa quả|thủy quả;苹果|píngguǒ|quả táo|bình quả;杯子|bēizi|cái cốc|bôi tử;买|mǎi|mua|mãi;钱|qián|tiền|tiền;东西|dōngxi|đồ vật|đông tây;商店|shāngdiàn|cửa hàng|thương điếm;给|gěi|cho, đưa|cấp;多|duō|nhiều|đa;少|shǎo|ít|thiểu;想|xiǎng|muốn, nghĩ|tưởng;要|yào|muốn, cần|yếu`,
+`中国|Zhōngguó|Trung Quốc|Trung Quốc;北京|Běijīng|Bắc Kinh|Bắc Kinh;学校|xuéxiào|trường học|học hiệu;医院|yīyuàn|bệnh viện|y viện;饭店|fàndiàn|nhà hàng|phạn điếm;这|zhè|này|giá;那|nà|kia, đó|na;哪|nǎ|nào|na;哪儿|nǎr|ở đâu|na nhi;在|zài|ở, tại|tại;去|qù|đi|khứ;来|lái|đến|lai;回|huí|về|hồi;坐|zuò|ngồi, đi (xe)|tọa;开|kāi|mở, lái (xe)|khai;飞机|fēijī|máy bay|phi cơ;出租车|chūzūchē|taxi|xuất tô xa;上|shàng|trên|thượng;下|xià|dưới|hạ;里|lǐ|trong|lý;前面|qiánmiàn|phía trước|tiền diện;后面|hòumiàn|phía sau|hậu diện`,
+`看|kàn|xem, nhìn|khán;听|tīng|nghe|thính;说|shuō|nói|thuyết;读|dú|đọc|độc;写|xiě|viết|tả;学习|xuéxí|học tập|học tập;工作|gōngzuò|làm việc, công việc|công tác;做|zuò|làm|tố;睡觉|shuìjiào|ngủ|thụy giác;喜欢|xǐhuan|thích|hỉ hoan;爱|ài|yêu|ái;会|huì|biết (làm), sẽ|hội;能|néng|có thể|năng;打电话|dǎ diànhuà|gọi điện thoại|đả điện thoại;电视|diànshì|ti vi|điện thị;电影|diànyǐng|phim|điện ảnh;电脑|diànnǎo|máy tính|điện não;书|shū|sách|thư;汉语|Hànyǔ|tiếng Hán|Hán ngữ;字|zì|chữ|tự`,
+`好|hǎo|tốt, khỏe|hảo;大|dà|to, lớn|đại;小|xiǎo|nhỏ|tiểu;热|rè|nóng|nhiệt;冷|lěng|lạnh|lãnh;忙|máng|bận|mang;漂亮|piàoliang|đẹp|phiêu lượng;天气|tiānqì|thời tiết|thiên khí;下雨|xià yǔ|mưa|hạ vũ;很|hěn|rất|ngận;太|tài|quá|thái;都|dōu|đều|đô;和|hé|và|hòa;的|de|của (trợ từ)|đích;猫|māo|con mèo|miêu;狗|gǒu|con chó|cẩu;衣服|yīfu|quần áo|y phục;椅子|yǐzi|cái ghế|ỷ tử;桌子|zhuōzi|cái bàn|trác tử`];
+const W=[];RAW.forEach((s,i)=>s.split(';').forEach(e=>{const[h,p,v,hv]=e.split('|');W.push({h,p,v,hv,t:i,l:0})}));
+const seen=new Set(W.map(w=>w.h));RAWL.forEach((s,i)=>s.split(';').forEach(e=>{const[h,p,v,hv]=e.split('|');if(!seen.has(h)){seen.add(h);W.push({h,p,v,hv,t:-1,l:i+1})}}));
+const tagOf=w=>w.l?LV[w.l].n:'HSK 1 · '+TOP[w.t];
+const inLv=(w,f)=>w.l===lv&&(lv>0||f==='all'||w.t==f);
+const topOpts=all=>(all?'<option value="all">Tất cả chủ đề</option>':'<option value="all">Tất cả từ HSK 1</option>')+TOP.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+$('tSel').innerHTML=topOpts(true);$('fT').innerHTML=topOpts(false);$('zT').innerHTML=topOpts(false);
+function list(){
+  const q=$('q').value.trim(),qs=strip(q),f=$('tSel').value,k=$('kSel').value;
+  const rows=W.filter(w=>inLv(w,f)&&(k==='all'||(k==='known')===known.has(w.h))&&(!q||w.h.includes(q)||strip(w.p+' '+w.v+' '+w.hv).includes(qs)));
+  $('tb').innerHTML=rows.map(w=>{const on=known.has(w.h);return `<tr><td class="big hz">${w.h}</td><td><span class="py">${w.p}</span></td><td>${w.hv}</td><td>${w.v}</td><td>${tagOf(w)}</td><td><button class="ico" data-say="${w.h}" aria-label="Nghe ${w.h}">${SPK}</button> <button class="ico${on?' on':''}" data-k="${w.h}" aria-pressed="${on}" aria-label="Đã thuộc ${w.h}">${TICK}</button></td></tr>`}).join('')||'<tr><td colspan="6">Không tìm thấy từ phù hợp.</td></tr>';
+  const LW=W.filter(w=>w.l===lv);$('cnt').textContent=`${rows.length} từ · đã thuộc ${LW.filter(w=>known.has(w.h)).length}/${LW.length} từ của ${LV[lv].n}`;
+}
+['q','tSel','kSel'].forEach(id=>$(id).addEventListener('input',list));
+$('tb').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const h=k.dataset.k;known.has(h)?known.delete(h):known.add(h);save();list();drawPlan();card()});
+
+/* ---------- FLASHCARD ---------- */
+let deck=[],ci=init.ci||0;
+function build(){const f=$('fT').value,o=$('fNew').checked;deck=W.filter(w=>inLv(w,f)&&(!o||!known.has(w.h)));ci=Math.min(ci,Math.max(0,deck.length-1));card()}
+function card(){
+  const c=$('card');c.classList.remove('flip');
+  if(!deck.length){$('cHz').textContent='好!';$('cLab').textContent='';$('cPy').textContent='';$('cVn').textContent='Bạn đã thuộc hết từ trong bộ này';$('cHv').textContent='';c.classList.add('flip');$('fInfo').textContent='';return}
+  const w=deck[ci];
+  $('cHz').textContent=w.h;$('cPy').textContent=w.p;$('cVn').textContent=w.v;$('cHv').textContent='Hán Việt: '+w.hv;
+  $('cLab').textContent=`${tagOf(w)} · ${ci+1}/${deck.length}`+(known.has(w.h)?' · đã thuộc':'');
+  $('fInfo').textContent=`${deck.length} thẻ trong bộ · ${LV[lv].n}`;
+}
+const move=d=>{if(deck.length){ci=(ci+d+deck.length)%deck.length;card()}};
+function mark(y){
+  if(!deck.length)return;const w=deck[ci];
+  if(y){known.add(w.h);if($('fNew').checked){deck.splice(ci,1);if(ci>=deck.length)ci=0;card()}else move(1)}
+  else{known.delete(w.h);deck.push(deck.splice(ci,1)[0]);if(ci>=deck.length)ci=0;card()}
+  save();list();drawPlan();
+}
+$('card').addEventListener('click',()=>$('card').classList.toggle('flip'));
+$('cPrev').addEventListener('click',()=>move(-1));$('cNext').addEventListener('click',()=>move(1));
+$('cYes').addEventListener('click',()=>mark(true));$('cNo').addEventListener('click',()=>mark(false));
+$('cSay').addEventListener('click',()=>{if(deck[ci])say(deck[ci].h)});
+$('fT').addEventListener('change',()=>{ci=0;build()});$('fNew').addEventListener('change',()=>{ci=0;build()});
+document.addEventListener('keydown',e=>{
+  if(location.hash!=='#flashcard'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key==='1')mark(false);else if(e.key==='2')mark(true);
+});
+
+/* ---------- BÀI ĐỌC ---------- */
+const PAS=[
+{k:0,t:'Bài 1 · Làm quen',n:'越南 Yuènán (Việt Nam) không thuộc HSK 1 nhưng rất cần cho người Việt.',l:[
+['A','你好！','Nǐ hǎo!','Xin chào!'],['B','你好！你叫什么名字？','Nǐ hǎo! Nǐ jiào shénme míngzi?','Chào bạn! Bạn tên là gì?'],['A','我叫李月。你呢？','Wǒ jiào Lǐ Yuè. Nǐ ne?','Mình tên là Lý Nguyệt. Còn bạn?'],['B','我叫王明。你是中国人吗？','Wǒ jiào Wáng Míng. Nǐ shì Zhōngguó rén ma?','Mình tên là Vương Minh. Bạn là người Trung Quốc à?'],['A','不是，我是越南人。','Bú shì, wǒ shì Yuènán rén.','Không, mình là người Việt Nam.'],['B','认识你很高兴！','Rènshi nǐ hěn gāoxìng!','Rất vui được quen bạn!'],['A','我也很高兴。','Wǒ yě hěn gāoxìng.','Mình cũng rất vui.']]},
+{k:0,t:'Bài 2 · Gia đình tôi',n:'Chú ý: 口 kǒu là lượng từ đếm người trong gia đình.',l:[
+['','我家有四口人。','Wǒ jiā yǒu sì kǒu rén.','Nhà tôi có bốn người.'],['','爸爸、妈妈、姐姐和我。','Bàba, māma, jiějie hé wǒ.','Bố, mẹ, chị gái và tôi.'],['','爸爸是医生，他工作很忙。','Bàba shì yīshēng, tā gōngzuò hěn máng.','Bố là bác sĩ, bố làm việc rất bận.'],['','妈妈是老师。','Māma shì lǎoshī.','Mẹ là giáo viên.'],['','姐姐二十岁，她很漂亮。','Jiějie èrshí suì, tā hěn piàoliang.','Chị gái hai mươi tuổi, chị rất xinh.'],['','我是学生，我喜欢学习汉语。','Wǒ shì xuésheng, wǒ xǐhuan xuéxí Hànyǔ.','Tôi là học sinh, tôi thích học tiếng Trung.']]},
+{k:0,t:'Bài 3 · Đi mua đồ',n:'Chú ý biến điệu: 一个 đọc yí ge.',l:[
+['','今天是星期六。','Jīntiān shì xīngqīliù.','Hôm nay là thứ Bảy.'],['','上午，我和朋友去商店买东西。','Shàngwǔ, wǒ hé péngyou qù shāngdiàn mǎi dōngxi.','Buổi sáng, tôi và bạn đi cửa hàng mua đồ.'],['','我想买一个杯子。','Wǒ xiǎng mǎi yí ge bēizi.','Tôi muốn mua một cái cốc.'],['我','这个杯子多少钱？','Zhège bēizi duōshao qián?','Cái cốc này bao nhiêu tiền?'],['Người bán','二十五块。','Èrshíwǔ kuài.','Hai mươi lăm tệ.'],['','我买了两个，一个给妈妈。','Wǒ mǎi le liǎng ge, yí ge gěi māma.','Tôi mua hai cái, một cái tặng mẹ.'],['','中午，我们在饭店吃饭。','Zhōngwǔ, wǒmen zài fàndiàn chī fàn.','Buổi trưa, chúng tôi ăn cơm ở nhà hàng.']]},
+{k:0,t:'Bài 4 · Trời mưa',n:'外面 wàimiàn “bên ngoài”, 出去 chūqù “ra ngoài” là từ mới mở rộng.',l:[
+['','今天天气很冷。','Jīntiān tiānqì hěn lěng.','Hôm nay trời rất lạnh.'],['','外面下雨了。','Wàimiàn xià yǔ le.','Bên ngoài trời mưa rồi.'],['','我不想出去。','Wǒ bù xiǎng chūqù.','Tôi không muốn ra ngoài.'],['','我在家喝茶、看书、看电视。','Wǒ zài jiā hē chá, kàn shū, kàn diànshì.','Tôi ở nhà uống trà, đọc sách, xem ti vi.'],['','我的猫在椅子上睡觉。','Wǒ de māo zài yǐzi shang shuìjiào.','Con mèo của tôi ngủ trên ghế.'],['','明天会热吗？','Míngtiān huì rè ma?','Ngày mai trời có nóng không?']]}];
+PAS.push(
+{k:1,t:'Cuối tuần của tôi',n:'Chú ý: 又…又… “vừa… vừa…”; 虽然…但是… “tuy… nhưng…”.',l:[
+['','上个周末天气很好。','Shàng ge zhōumò tiānqì hěn hǎo.','Cuối tuần trước thời tiết rất đẹp.'],['','我早上七点起床，先去公园跑步。','Wǒ zǎoshang qī diǎn qǐchuáng, xiān qù gōngyuán pǎobù.','Tôi dậy lúc bảy giờ sáng, đi chạy bộ ở công viên trước.'],['','然后我和朋友一起去吃饭。','Ránhòu wǒ hé péngyou yìqǐ qù chī fàn.','Sau đó tôi và bạn cùng đi ăn.'],['','那家饭店的菜又便宜又好吃。','Nà jiā fàndiàn de cài yòu piányi yòu hǎochī.','Món ăn ở nhà hàng đó vừa rẻ vừa ngon.'],['','下午我们去看电影，电影非常有意思。','Xiàwǔ wǒmen qù kàn diànyǐng, diànyǐng fēicháng yǒu yìsi.','Buổi chiều chúng tôi đi xem phim, phim rất hay.'],['','虽然有点儿累，但是我很快乐。','Suīrán yǒudiǎnr lèi, dànshì wǒ hěn kuàilè.','Tuy hơi mệt nhưng tôi rất vui.']]},
+{k:2,t:'Chuyện học tiếng Trung',n:'Chú ý câu chữ 把 và cấu trúc 越来越.',l:[
+['','我学习汉语已经一年了。','Wǒ xuéxí Hànyǔ yǐjīng yì nián le.','Tôi học tiếng Trung đã được một năm.'],['','刚开始的时候，我觉得汉字特别难。','Gāng kāishǐ de shíhou, wǒ juéde Hànzì tèbié nán.','Lúc mới bắt đầu, tôi thấy chữ Hán đặc biệt khó.'],['','后来老师告诉我一个好办法：每天写十个字。','Hòulái lǎoshī gàosu wǒ yí ge hǎo bànfǎ: měi tiān xiě shí ge zì.','Sau đó thầy giáo chỉ cho tôi một cách hay: mỗi ngày viết mười chữ.'],['','我把新学的词写在本子上，有空就复习。','Wǒ bǎ xīn xué de cí xiě zài běnzi shang, yǒu kòng jiù fùxí.','Tôi viết từ mới học vào vở, hễ rảnh là ôn.'],['','现在我的汉语越来越好了。','Xiànzài wǒ de Hànyǔ yuè lái yuè hǎo le.','Bây giờ tiếng Trung của tôi ngày càng tốt.'],['','如果有机会，我想去中国旅游。','Rúguǒ yǒu jīhuì, wǒ xiǎng qù Zhōngguó lǚyóu.','Nếu có cơ hội, tôi muốn đi du lịch Trung Quốc.']]},
+{k:3,t:'Kiên trì',n:'Chú ý các cặp từ nối 不但…而且…, 无论…都…, 即使…也…, 只要…就….',l:[
+['','很多人在学习一门语言的时候，开始都很积极。','Hěn duō rén zài xuéxí yì mén yǔyán de shíhou, kāishǐ dōu hěn jījí.','Nhiều người khi học một ngôn ngữ, lúc đầu đều rất tích cực.'],['','但是遇到困难以后，有的人就放弃了。','Dànshì yùdào kùnnan yǐhòu, yǒu de rén jiù fàngqì le.','Nhưng sau khi gặp khó khăn, có người liền bỏ cuộc.'],['','其实，学习语言不但需要方法，而且需要坚持。','Qíshí, xuéxí yǔyán búdàn xūyào fāngfǎ, érqiě xūyào jiānchí.','Thật ra, học ngôn ngữ không chỉ cần phương pháp mà còn cần kiên trì.'],['','无论工作多忙，每天都应该安排一点儿时间练习。','Wúlùn gōngzuò duō máng, měi tiān dōu yīnggāi ānpái yìdiǎnr shíjiān liànxí.','Dù công việc bận đến đâu, mỗi ngày đều nên dành chút thời gian luyện tập.'],['','即使进步很慢，也不要怀疑自己。','Jíshǐ jìnbù hěn màn, yě búyào huáiyí zìjǐ.','Dù tiến bộ chậm cũng đừng nghi ngờ bản thân.'],['','只要坚持下去，你一定会成功。','Zhǐyào jiānchí xiàqu, nǐ yídìng huì chénggōng.','Chỉ cần kiên trì, bạn nhất định sẽ thành công.']]},
+{k:4,t:'Điện thoại và cuộc sống',n:'Chú ý 尽管如此 “dù vậy”, 宁可…也… “thà… cũng…”.',l:[
+['','如今，手机已经成为人们生活中不可缺少的一部分。','Rújīn, shǒujī yǐjīng chéngwéi rénmen shēnghuó zhōng bùkě quēshǎo de yí bùfen.','Ngày nay, điện thoại đã trở thành một phần không thể thiếu trong cuộc sống.'],['','它为我们提供了很多方便，也大大提高了工作效率。','Tā wèi wǒmen tígōng le hěn duō fāngbiàn, yě dàdà tígāo le gōngzuò xiàolǜ.','Nó mang lại cho chúng ta nhiều tiện lợi và nâng cao đáng kể hiệu suất làm việc.'],['','尽管如此，长时间使用手机也会带来不少问题。','Jǐnguǎn rúcǐ, cháng shíjiān shǐyòng shǒujī yě huì dàilái bù shǎo wèntí.','Dù vậy, dùng điện thoại quá lâu cũng gây ra không ít vấn đề.'],['','有些人宁可少睡觉，也要刷手机。','Yǒuxiē rén nìngkě shǎo shuìjiào, yě yào shuā shǒujī.','Có người thà ngủ ít cũng phải lướt điện thoại.'],['','因此，我们应该学会控制自己，避免过度依赖手机。','Yīncǐ, wǒmen yīnggāi xuéhuì kòngzhì zìjǐ, bìmiǎn guòdù yīlài shǒujī.','Vì vậy, chúng ta nên học cách kiểm soát bản thân, tránh phụ thuộc quá mức vào điện thoại.']]},
+{k:5,t:'Đọc sách',n:'Chú ý 与其…不如…, 固然…却…, 之所以…是因为…, 倘若.',l:[
+['','与其花几个小时漫无目的地刷视频，不如静下心来读一本好书。','Yǔqí huā jǐ ge xiǎoshí màn wú mùdì de shuā shìpín, bùrú jìng xià xīn lái dú yì běn hǎo shū.','Thay vì mất vài giờ lướt video vô định, chẳng bằng tĩnh tâm đọc một cuốn sách hay.'],['','读书固然不能立刻带来物质上的回报，却能开阔我们的视野。','Dúshū gùrán bù néng lìkè dàilái wùzhì shang de huíbào, què néng kāikuò wǒmen de shìyě.','Đọc sách tuy không đem lại lợi ích vật chất ngay, nhưng mở rộng tầm nhìn của ta.'],['','一本好书往往能让人废寝忘食。','Yì běn hǎo shū wǎngwǎng néng ràng rén fèiqǐn-wàngshí.','Một cuốn sách hay thường khiến người ta quên ăn quên ngủ.'],['','之所以有人觉得读书枯燥，是因为还没有找到适合自己的书。','Zhīsuǒyǐ yǒu rén juéde dúshū kūzào, shì yīnwèi hái méiyǒu zhǎodào shìhé zìjǐ de shū.','Sở dĩ có người thấy đọc sách nhàm chán là vì chưa tìm được cuốn sách hợp với mình.'],['','倘若每天坚持阅读半小时，日积月累，收获将十分可观。','Tǎngruò měi tiān jiānchí yuèdú bàn xiǎoshí, rìjī-yuèlěi, shōuhuò jiāng shífēn kěguān.','Nếu mỗi ngày kiên trì đọc nửa giờ, tích tiểu thành đại, thu hoạch sẽ rất đáng kể.']]},
+{k:6,t:'Văn hóa trà',n:'Văn viết trang trọng, dùng nhiều thành ngữ bốn chữ: 博大精深, 因地制宜, 潜移默化.',l:[
+['','中国茶文化博大精深，历史可以追溯到数千年前。','Zhōngguó chá wénhuà bódà-jīngshēn, lìshǐ kěyǐ zhuīsù dào shù qiān nián qián.','Văn hóa trà Trung Quốc rộng lớn uyên thâm, lịch sử có thể truy về mấy nghìn năm trước.'],['','饮茶不仅是一种生活习惯，更是人们修身养性的方式。','Yǐn chá bùjǐn shì yì zhǒng shēnghuó xíguàn, gèng shì rénmen xiūshēn-yǎngxìng de fāngshì.','Uống trà không chỉ là một thói quen sinh hoạt mà còn là cách con người tu dưỡng tâm tính.'],['','各地因地制宜，形成了风格迥异的饮茶习俗。','Gè dì yīndì-zhìyí, xíngchéng le fēnggé jiǒngyì de yǐn chá xísú.','Mỗi vùng tùy điều kiện riêng mà hình thành phong tục uống trà khác hẳn nhau.'],['','茶道所倡导的“和、静”精神，在潜移默化中影响着一代又一代人。','Chádào suǒ chàngdǎo de “hé, jìng” jīngshén, zài qiányí-mòhuà zhōng yǐngxiǎng zhe yí dài yòu yí dài rén.','Tinh thần “hòa, tĩnh” mà trà đạo đề xướng âm thầm ảnh hưởng đến thế hệ này qua thế hệ khác.'],['','可以说，一杯清茶正是中华文化的一个缩影。','Kěyǐ shuō, yì bēi qīng chá zhèng shì Zhōnghuá wénhuà de yí ge suōyǐng.','Có thể nói, một chén trà thanh chính là hình ảnh thu nhỏ của văn hóa Trung Hoa.']]});
+let pi=init.pi||0;
+const PL=()=>PAS.filter(x=>x.k===lv);
+function lines(l){return l.map(([w,h,p,v])=>`<div class="ln"><button class="ico" data-say="${h}" aria-label="Nghe câu">${SPK}</button><div><div class="hz">${w?`<span class="who">${w}:</span>`:''}${h}</div><div class="p">${p}</div><div class="v">${v}</div></div></div>`).join('')}
+function pas(){
+  const L=PL();if(pi>=L.length)pi=0;
+  $('pTitle').textContent='Bài đọc '+LV[lv].n;
+  $('ptabs').innerHTML=L.map((x,i)=>`<button aria-pressed="${i===pi}" data-i="${i}">${x.t}</button>`).join('');
+  $('ptext').innerHTML=lines(L[pi].l);$('pnote').textContent=L[pi].n;
+}
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){stop();pi=+b.dataset.i;pas()}});
+const vis=()=>{$('ptext').classList.toggle('hidepy',!$('shPy').checked);$('ptext').classList.toggle('hidevi',!$('shVi').checked)};
+$('shPy').addEventListener('change',vis);$('shVi').addEventListener('change',vis);
+function chain(arr){stop();let i=0;const nx=()=>{if(i<arr.length)say(arr[i++],nx)};nx()}
+$('readAll').addEventListener('click',()=>chain(PL()[pi].l.map(x=>x[1])));
+
+/* ---------- BÀI HÁT ---------- */
+const SONG=[
+{t:'你好歌 · Bài hát chào hỏi',m:'Giai điệu “Kìa con bướm vàng” (Frère Jacques)',l:[['','你好你好，你好你好，','Nǐ hǎo nǐ hǎo, nǐ hǎo nǐ hǎo,','Xin chào, xin chào'],['','谢谢你，谢谢你，','Xièxie nǐ, xièxie nǐ,','Cảm ơn bạn, cảm ơn bạn'],['','我们都是朋友，我们都是朋友，','Wǒmen dōu shì péngyou, wǒmen dōu shì péngyou,','Chúng ta đều là bạn bè'],['','明天见，明天见。','Míngtiān jiàn, míngtiān jiàn.','Mai gặp lại nhé']]},
+{t:'数字歌 · Bài hát số đếm',m:'Giai điệu “Twinkle Twinkle Little Star” (Ngôi sao lấp lánh)',l:[['','一二三四五六七，','Yī èr sān sì wǔ liù qī,','Một hai ba bốn năm sáu bảy'],['','八九十个好朋友。','Bā jiǔ shí ge hǎo péngyou.','Tám, chín, mười người bạn tốt'],['','爸爸妈妈和老师，','Bàba māma hé lǎoshī,','Bố, mẹ và thầy cô'],['','我们都爱学汉语。','Wǒmen dōu ài xué Hànyǔ.','Chúng ta đều thích học tiếng Trung'],['','一二三四五六七，','Yī èr sān sì wǔ liù qī,','Một hai ba bốn năm sáu bảy'],['','八九十个好朋友。','Bā jiǔ shí ge hǎo péngyou.','Tám, chín, mười người bạn tốt']]}];
+$('songs').innerHTML=SONG.map((s,i)=>`<div class="song"><h3 class="hz">${s.t}</h3><div class="mel">${s.m}</div>${lines(s.l)}<div class="row"><button class="btn pri" data-song="${i}">Nghe cả bài</button></div></div>`).join('');
+const REC=[['两只老虎','Liǎng zhī lǎohǔ','Hai con hổ · cùng giai điệu “Kìa con bướm vàng”'],['小星星','Xiǎo xīngxing','Ngôi sao nhỏ · giai điệu “Twinkle Twinkle”'],['找朋友','Zhǎo péngyou','Tìm bạn · luyện 你好, 朋友, 再见'],['生日快乐','Shēngrì kuàilè','Chúc mừng sinh nhật'],['数鸭子','Shǔ yāzi','Đếm vịt · luyện số đếm']];
+$('rec').innerHTML=REC.map(([h,p,v])=>`<li><span class="hz">${h}</span> <span class="py">${p}</span> · ${v} · <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(h+' 儿歌')}">tìm trên YouTube</a></li>`).join('');
+$('songs').addEventListener('click',e=>{const b=e.target.closest('[data-song]');if(b)chain(SONG[+b.dataset.song].l.map(x=>x[1]))});
+
+/* ---------- KIỂM TRA ---------- */
+let Z=init.Z||null;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quizStart(){
+  const f=$('zT').value,pool=W.filter(w=>inLv(w,f)),all=pool.length<4?W:pool;
+  Z={lv,qs:shuf(pool.slice()).slice(0,10).map(w=>{const o=shuf([w,...shuf(all.filter(x=>x!==w&&x.v!==w.v&&x.p!==w.p)).slice(0,3)]);return{w:W.indexOf(w),o:o.map(x=>W.indexOf(x)),k:Math.floor(Math.random()*3),a:null}}),i:0};
+  quiz();
+}
+function quiz(){
+  const el=$('quiz');if(!Z){el.innerHTML='';return}
+  if(Z.i>=Z.qs.length){
+    const bad=Z.qs.filter(q=>q.a!==q.w),s=Z.qs.length-bad.length;
+    el.innerHTML=`<p class="score">${s}/${Z.qs.length}</p><p>${s>=8?'Rất tốt! Bạn đã nắm chắc các từ này.':s>=5?'Khá ổn. Ôn lại các từ sai bên dưới rồi làm lại nhé.':'Hãy luyện thêm flashcard rồi làm lại bài.'}</p><ul class="g">${bad.map(q=>{const w=W[q.w];return `<li><span class="hz" style="font-size:20px">${w.h}</span> <span class="py">${w.p}</span> · ${w.v}</li>`}).join('')}</ul><div class="row"><button class="btn pri" id="zAgain">Làm bài mới</button></div>`;return;
+  }
+  const q=Z.qs[Z.i],w=W[q.w];
+  const ask=q.k===0?`<div class="qq hz">${w.h}</div>`:q.k===1?`<div class="qq t">“${w.v}”</div>`:`<div class="qq t py">${w.p}</div>`;
+  const lab=q.k===0?'Chữ này nghĩa là gì?':q.k===1?'Chọn chữ Hán đúng':'Pinyin này là chữ nào?';
+  el.innerHTML=`<p class="count">Câu ${Z.i+1}/${Z.qs.length} · ${lab}</p>${ask}<div class="opts">${q.o.map((o,j)=>{const x=W[o];return `<button data-o="${j}" class="${q.k?'hz':''} ${q.a!==null?(o===q.w?'right':o===q.a?'wrong':''):''}" ${q.a!==null?'disabled':''}>${q.k?x.h:x.v}</button>`}).join('')}</div>${q.a!==null?`<p style="margin-top:14px"><span class="hz" style="font-size:22px">${w.h}</span> <span class="py">${w.p}</span> · ${w.v} · Hán Việt: ${w.hv}</p><div class="row"><button class="btn" data-say="${w.h}">Nghe</button><button class="btn pri" id="zNext">${Z.i+1<Z.qs.length?'Câu tiếp':'Xem kết quả'}</button></div>`:''}`;
+}
+$('zStart').addEventListener('click',quizStart);
+$('quiz').addEventListener('click',e=>{
+  const o=e.target.closest('[data-o]');
+  if(o&&Z){const q=Z.qs[Z.i];if(q.a===null){q.a=q.o[+o.dataset.o];quiz()}return}
+  if(e.target.id==='zNext'){Z.i++;quiz()}else if(e.target.id==='zAgain')quizStart();
+});
+
+/* ---------- CHUNG ---------- */
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){stop();say(s.dataset.say)}});
+const VIEWS=['lo-trinh','pinyin','bo-thu','nguyen-tac','tu-vung','flashcard','bai-doc','bai-hat','kiem-tra'];
+function route(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'lo-trinh';
+  VIEWS.forEach(x=>$(x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav.top a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  stop();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#list',W.map(w=>({'Chữ Hán':w.h,'Pinyin':w.p,'Hán Việt':w.hv,'Nghĩa':w.v,'Cấp · chủ đề':tagOf(w),'Đã thuộc':known.has(w.h)?'Có':'Chưa'}))));
+hot?.snapshot?.(()=>({known:[...known],plan:[...plan],ci,pi,Z,lv}));
+
+$('lvG').innerHTML=LV.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');
+function applyLv(fresh){
+  $('lvG').value=lv;['tSel','fT','zT'].forEach(id=>{$(id).hidden=lv>0;if(lv>0)$(id).value='all'});
+  $('vTitle').textContent='Từ vựng '+LV[lv].n+(lv?'':' theo chủ đề');
+  drawLevel();drawPlan();list();build();pas();
+  if(fresh)quizStart();
+}
+function setLv(i){if(i===lv)return;lv=i;ci=0;pi=0;save();applyLv(true)}
+$('lvG').addEventListener('change',()=>setLv(+$('lvG').value));
+$('ladder').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)setLv(+b.dataset.lv)});
+mk();rads();vis();applyLv(false);
+if(Z&&Z.lv===lv)quiz();else quizStart();
+route();
+}
+</script>
+</body>
+</html>
