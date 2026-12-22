@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học tiếng Trung HSK</title>
-<meta name="claude:search" content="Trang học tiếng Trung theo lộ trình HSK 3.0 đầy đủ từ HSK 1 đến HSK 7–9, tông hồng phấn với cành hoa mai. Chọn cấp để xem số âm tiết, chữ Hán, từ vựng, ngữ pháp cần đạt và kế hoạch học có đánh dấu tiến độ; kèm bảng pinyin có loa ghép âm và bài tập nghe, thanh điệu; bảng bộ thủ có hình minh họa, mẹo nhớ và bài tập; nguyên tắc viết chữ, đặt câu, cấu tạo từ, từ vựng có Hán Việt và hướng dẫn viết chữ theo thứ tự nét (xem động, từng nét, tự viết), flashcard, bài đọc từng cấp có pinyin và bản dịch, bài hát luyện tập và bài kiểm tra trắc nghiệm.">
+<meta name="claude:search" content="Trang học tiếng Trung theo lộ trình HSK 3.0 đầy đủ từ HSK 1 đến HSK 7–9, tông hồng phấn với cành hoa mai. Chọn cấp để xem số âm tiết, chữ Hán, từ vựng, ngữ pháp cần đạt và kế hoạch học có đánh dấu tiến độ; kèm bảng pinyin có loa ghép âm và bài tập nghe, thanh điệu; bảng bộ thủ có hình minh họa, mẹo nhớ và bài tập; nguyên tắc viết chữ, đặt câu, cấu tạo từ, từ vựng có Hán Việt và hướng dẫn viết chữ theo thứ tự nét (xem động, từng nét, tự viết), flashcard, bài đọc từng cấp có pinyin và bản dịch, bài hát luyện tập, luyện nói có chấm điểm phát âm bằng micro và bài kiểm tra trắc nghiệm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Noto+Serif+SC:wght@500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
@@ -180,6 +180,22 @@ footer{background:var(--pink);font-size:14px}
 .wtabs button{min-width:48px;min-height:48px;font-size:24px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .wtabs button[aria-pressed=true]{background:var(--rose);color:var(--on);border-color:var(--rose)}
 @media(max-width:700px){.wgrid{grid-template-columns:minmax(0,1fr)}.wbox{margin:0 auto}}
+.spk2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.scard{background:var(--pink);border-radius:24px;padding:22px;text-align:center}
+.shz{font-size:clamp(40px,7vw,72px);line-height:1.25}
+.mic{margin:18px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font-weight:700;font-size:16px}
+.mic svg{width:88px;height:88px;padding:22px;border-radius:50%;background:var(--rose);color:var(--on);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--rose) 60%,#000)}
+.mic.rec svg{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.mic.rec svg{animation:none;outline:4px solid var(--rose);outline-offset:4px}}
+.sscore{font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1}
+.sscore.g{color:var(--ok)}.sscore.m{color:light-dark(#a86f00,#f0c04a)}.sscore.b{color:var(--rose)}
+.sys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sy{display:grid;justify-items:center;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.sy .hz{font-size:26px}.sy small{font-size:13px}
+.sy.ok{border-color:var(--ok)}.sy.mid{border-color:light-dark(#d99a00,#f0c04a)}.sy.bad{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 10%,var(--bg))}
+.lnb{display:grid;gap:6px;align-content:start}
+@media(max-width:860px){.spk2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder button small{display:none}}
 @media(max-width:860px){.hero .wrap,.two,.fc{grid-template-columns:minmax(0,1fr)}.pic{max-width:460px;width:100%;margin:0 auto}}
 @media(max-width:600px){.tones{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}
@@ -191,7 +207,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <body>
 <nav class="top"><div class="wrap scroll">
 <b><span class="hz">汉语</span> HSK</b>
-<a href="#lo-trinh">Lộ trình</a><a href="#pinyin">Pinyin</a><a href="#bo-thu">Bộ thủ</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#tu-vung">Từ vựng</a><a href="#flashcard">Flashcard</a><a href="#bai-doc">Bài đọc</a><a href="#bai-hat">Bài hát</a><a href="#kiem-tra">Kiểm tra</a>
+<a href="#lo-trinh">Lộ trình</a><a href="#pinyin">Pinyin</a><a href="#bo-thu">Bộ thủ</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#tu-vung">Từ vựng</a><a href="#flashcard">Flashcard</a><a href="#bai-doc">Bài đọc</a><a href="#luyen-noi">Luyện nói</a><a href="#bai-hat">Bài hát</a><a href="#kiem-tra">Kiểm tra</a>
 <label class="lvpick" for="lvG">Cấp <select id="lvG"></select></label>
 </div></nav>
 
@@ -408,6 +424,34 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p class="count" id="pnote"></p>
 </div></section>
 
+<!-- ============ LUYỆN NÓI ============ -->
+<section class="view band" id="luyen-noi"><div class="wrap">
+<h2>Luyện nói và chấm điểm phát âm</h2>
+<p>Nghe mẫu, bấm micro rồi đọc to. Trang nhận dạng giọng nói và so từng chữ theo âm đầu, vần và thanh điệu. Điểm chỉ là gần đúng vì máy hay tự sửa về từ hợp lý, nên hãy nghe lại giọng mình để tự so với mẫu.</p>
+<div class="tabs" id="sTabs"><button data-sm="tu">Từ vựng</button><button data-sm="doc">Câu trong bài đọc</button><button data-sm="nhap">Tự nhập câu</button></div>
+<div class="tools" id="sCustomRow" hidden><input id="sIn" type="text" placeholder="Nhập câu tiếng Trung, ví dụ 我喜欢学习汉语" aria-label="Câu muốn luyện" lang="zh" style="flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)"><button class="btn pri" id="sUse">Dùng câu này</button></div>
+<div class="spk2">
+<div class="scard">
+<span class="count" id="sPos"></span>
+<div class="hz shz" id="sHz"></div>
+<div class="py" id="sPy" style="font-size:22px"></div>
+<div id="sVn"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="sPrev">← Trước</button><button class="btn" id="sListen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg> Nghe mẫu</button><button class="btn" id="sNext">Sau →</button><button class="btn" id="sRand">Ngẫu nhiên</button></div>
+<button class="mic" id="sMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span id="sMicT">Bấm để nói</span></button>
+<div class="row" style="justify-content:center;margin-top:6px"><button class="btn" id="sPlay" disabled>Nghe lại giọng bạn</button></div>
+<p class="msg" id="sMsg" role="status"></p>
+<p class="count" id="sBestT"></p>
+</div>
+<div>
+<div id="sRes"><p class="count">Kết quả chấm sẽ hiện ở đây sau khi bạn nói.</p></div>
+<h3>Lượt luyện gần đây</h3>
+<div id="sHist"><p class="count">Chưa có lượt nào.</p></div>
+<h3>Mẹo để được chấm chính xác</h3>
+<ul class="rules"><li>Dùng Chrome hoặc Edge và cho phép trang dùng micro.</li><li>Nói rõ, tốc độ vừa phải, ở nơi yên tĩnh.</li><li>Nói ngay sau khi bấm micro; máy tự dừng khi bạn ngừng nói.</li><li>Dưới 60 điểm: nghe mẫu vài lần, đọc chậm từng chữ rồi thử lại.</li></ul>
+</div>
+</div>
+</div></section>
+
 <!-- ============ BÀI HÁT ============ -->
 <section class="view band" id="bai-hat"><div class="wrap">
 <h2>Bài hát để học theo</h2>
@@ -432,6 +476,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p style="margin:0">Phát âm dùng giọng đọc có sẵn trên thiết bị nên chất lượng tùy máy.</p>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script>
 {
@@ -444,6 +489,7 @@ let lv=+(init.lv??store.get('lv',0))||0;if(lv<0||lv>6)lv=0;
 const save=()=>{store.set('known',[...known]);store.set('plan',[...plan]);store.set('lv',lv)};
 
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 let voices=[];
@@ -793,7 +839,7 @@ PAS.push(
 ['','中国茶文化博大精深，历史可以追溯到数千年前。','Zhōngguó chá wénhuà bódà-jīngshēn, lìshǐ kěyǐ zhuīsù dào shù qiān nián qián.','Văn hóa trà Trung Quốc rộng lớn uyên thâm, lịch sử có thể truy về mấy nghìn năm trước.'],['','饮茶不仅是一种生活习惯，更是人们修身养性的方式。','Yǐn chá bùjǐn shì yì zhǒng shēnghuó xíguàn, gèng shì rénmen xiūshēn-yǎngxìng de fāngshì.','Uống trà không chỉ là một thói quen sinh hoạt mà còn là cách con người tu dưỡng tâm tính.'],['','各地因地制宜，形成了风格迥异的饮茶习俗。','Gè dì yīndì-zhìyí, xíngchéng le fēnggé jiǒngyì de yǐn chá xísú.','Mỗi vùng tùy điều kiện riêng mà hình thành phong tục uống trà khác hẳn nhau.'],['','茶道所倡导的“和、静”精神，在潜移默化中影响着一代又一代人。','Chádào suǒ chàngdǎo de “hé, jìng” jīngshén, zài qiányí-mòhuà zhōng yǐngxiǎng zhe yí dài yòu yí dài rén.','Tinh thần “hòa, tĩnh” mà trà đạo đề xướng âm thầm ảnh hưởng đến thế hệ này qua thế hệ khác.'],['','可以说，一杯清茶正是中华文化的一个缩影。','Kěyǐ shuō, yì bēi qīng chá zhèng shì Zhōnghuá wénhuà de yí ge suōyǐng.','Có thể nói, một chén trà thanh chính là hình ảnh thu nhỏ của văn hóa Trung Hoa.']]});
 let pi=init.pi||0;
 const PL=()=>PAS.filter(x=>x.k===lv);
-function lines(l){return l.map(([w,h,p,v])=>`<div class="ln"><button class="ico" data-say="${h}" aria-label="Nghe câu">${SPK}</button><div><div class="hz">${w?`<span class="who">${w}:</span>`:''}${h}</div><div class="p">${p}</div><div class="v">${v}</div></div></div>`).join('')}
+function lines(l){return l.map(([w,h,p,v])=>`<div class="ln"><div class="lnb"><button class="ico" data-say="${h}" aria-label="Nghe câu">${SPK}</button><button class="ico" data-speak="${h}" aria-label="Luyện nói câu này">${MIC}</button></div><div><div class="hz">${w?`<span class="who">${w}:</span>`:''}${h}</div><div class="p">${p}</div><div class="v">${v}</div></div></div>`).join('')}
 function pas(){
   const L=PL();if(pi>=L.length)pi=0;
   $('pTitle').textContent='Bài đọc '+LV[lv].n;
@@ -899,14 +945,116 @@ function exInit(){
   exMount('exP',[['nghe','Nghe chọn pinyin'],['thanh','Chọn thanh điệu'],['am','Phân biệt âm']],genP);
   exMount('exR',[['hinh','Nhìn hình đoán bộ'],['chu','Chữ thuộc bộ nào'],['nghia','Nghĩa của bộ']],genR);
 }
+/* ---------- LUYỆN NÓI ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let sMode='tu',sList=[],sI=0,sCustom='',sRec=null,sMR=null,sChunks=[],sAudio=null,sBusy=false;
+const sBest=store.get('say',{}),sHist=[];
+const sMsg=t=>{$('sMsg').textContent=t};
+const pyOf=h=>{try{return window.pinyinPro?pinyinPro.pinyin(h):''}catch(e){return ''}};
+function sItems(){
+  if(sMode==='tu')return W.filter(w=>w.l===lv).map(w=>({h:w.h,p:w.p,v:w.v}));
+  if(sMode==='doc')return PL().flatMap(x=>x.l.map(l=>({h:l[1],p:l[2],v:l[3]})));
+  return sCustom?[{h:sCustom,p:'',v:''}]:[];
+}
+function sDraw(keep){
+  $('sTabs').querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sMode));
+  $('sCustomRow').hidden=sMode!=='nhap';
+  sList=sItems();if(sI>=sList.length)sI=0;
+  const it=sList[sI];
+  if(!keep){$('sRes').innerHTML='<p class="count">Kết quả chấm sẽ hiện ở đây sau khi bạn nói.</p>';$('sPlay').disabled=true;sMsg('')}
+  if(!it){$('sHz').textContent='';$('sPy').textContent='';$('sVn').textContent='Nhập câu tiếng Trung ở ô phía trên rồi bấm “Dùng câu này”.';$('sPos').textContent='';$('sBestT').textContent='';return}
+  $('sHz').textContent=it.h;$('sPy').textContent=it.p||pyOf(it.h);$('sVn').textContent=it.v;
+  $('sPos').textContent=sMode==='nhap'?'Câu tự nhập':`${sMode==='tu'?'Từ':'Câu'} ${sI+1}/${sList.length} · ${LV[lv].n}`;
+  const b=sBest[it.h];$('sBestT').textContent=b!=null?`Điểm cao nhất của bạn cho câu này: ${b}`:'';
+}
+function sSyl(t){
+  if(!window.pinyinPro)return [...t].filter(c=>/[\u3400-\u9fff]/.test(c)).map(c=>({c,p:'',i:'',f:'',t:-1}));
+  return pinyinPro.pinyin(t,{type:'all'}).filter(x=>x.isZh).map(x=>({c:x.origin,p:x.pinyin,i:x.initial,f:x.final,t:x.num}));
+}
+const tn=t=>t?'thanh '+t:'thanh nhẹ';
+function sSim(a,b){
+  if(a.c===b.c)return{s:1,n:[]};
+  if(a.t<0)return{s:0,n:['khác chữ']};
+  let s=0;const n=[];
+  if(a.i===b.i)s+=.35;else n.push(`âm đầu ${a.i||'(không có)'} → ${b.i||'(không có)'}`);
+  if(a.f===b.f)s+=.4;else n.push(`vần ${a.f} → ${b.f}`);
+  if(a.t===b.t)s+=.25;else n.push(`${tn(a.t)} → ${tn(b.t)}`);
+  return{s,n};
+}
+function sAlign(T,R){
+  const n=T.length,m=R.length,d=[],bk=[];
+  for(let i=0;i<=n;i++){d.push(Array(m+1).fill(0));bk.push(Array(m+1).fill(0))}
+  for(let j=1;j<=m;j++){d[0][j]=d[0][j-1]-.15;bk[0][j]=2}
+  for(let i=1;i<=n;i++){d[i][0]=d[i-1][0];bk[i][0]=1;
+    for(let j=1;j<=m;j++){const a=d[i-1][j-1]+sSim(T[i-1],R[j-1]).s,b=d[i-1][j],c=d[i][j-1]-.15;
+      if(a>=b&&a>=c){d[i][j]=a;bk[i][j]=0}else if(b>=c){d[i][j]=b;bk[i][j]=1}else{d[i][j]=c;bk[i][j]=2}}}
+  const res=T.map(t=>({t,r:null,s:0,n:['không nghe thấy chữ này']}));
+  let i=n,j=m;
+  while(i>0||j>0){const k=bk[i][j];
+    if(i>0&&j>0&&k===0){const x=sSim(T[i-1],R[j-1]);res[i-1]={t:T[i-1],r:R[j-1],s:x.s,n:x.n};i--;j--}
+    else if(i>0&&(j===0||k===1))i--;else j--}
+  return{score:Math.max(0,Math.round(100*d[n][m]/Math.max(1,n))),res};
+}
+function sGrade(it,alts){
+  const T=sSyl(it.h);if(!T.length)return;
+  let best=null;
+  for(const a of alts){const R=sSyl(a);if(!R.length)continue;const g=sAlign(T,R);g.heard=a;g.hp=R.map(x=>x.p).join(' ');if(!best||g.score>best.score)best=g}
+  if(!best){sMsg('Máy chưa nghe ra tiếng Trung. Thử nói rõ hơn nhé.');return}
+  const sc=Math.min(100,best.score),cl=sc>=85?'g':sc>=60?'m':'b',lab=sc>=85?'Rất tốt!':sc>=60?'Khá, còn vài chỗ cần sửa.':'Cần luyện thêm.';
+  const bad=best.res.filter(x=>x.s<1);
+  const tips=new Set();bad.forEach(x=>x.n.forEach(s=>{if(s.startsWith('thanh'))tips.add('Ôn lại 4 thanh điệu ở mục <a href="#pinyin">Pinyin</a> và bài tập “Chọn thanh điệu”.');else if(s.startsWith('âm đầu'))tips.add('Luyện bài tập “Phân biệt âm” ở mục <a href="#pinyin">Pinyin</a> (zh/z, ch/c, sh/s, j/q/x, n/l).');else if(s.startsWith('vần'))tips.add('Chú ý vần mũi -n / -ng: an/ang, en/eng, in/ing.')}));
+  $('sRes').innerHTML=`<div class="sscore ${cl}">${sc}<small style="font-size:20px">/100</small></div><p><strong>${lab}</strong></p>
+  <p class="count" style="margin:0">Máy nghe được: <span class="hz" style="font-size:18px;color:var(--ink)">${esc(best.heard)}</span> · ${esc(best.hp)}</p>
+  <div class="sys">${best.res.map(x=>`<span class="sy ${x.s>=1?'ok':x.s>=.6?'mid':'bad'}"><span class="hz">${x.t.c}</span><small>${x.t.p}</small></span>`).join('')}</div>
+  ${bad.length?`<ul class="g">${bad.map(x=>`<li><span class="hz" style="font-size:20px">${x.t.c}</span> <span class="py">${x.t.p}</span>: ${x.n.join(', ')}${x.r?` (bạn đọc gần giống <span class="hz">${esc(x.r.c)}</span> ${esc(x.r.p)})`:''}</li>`).join('')}</ul>`:'<p>Tất cả các chữ đều khớp mẫu.</p>'}
+  ${tips.size?`<p class="count">${[...tips].join('<br>')}</p>`:''}`;
+  if(sBest[it.h]==null||sc>sBest[it.h]){sBest[it.h]=sc;store.set('say',sBest)}
+  $('sBestT').textContent=`Điểm cao nhất của bạn cho câu này: ${sBest[it.h]}`;
+  sHist.unshift({h:it.h,s:sc});if(sHist.length>10)sHist.pop();
+  const avg=Math.round(sHist.reduce((a,b)=>a+b.s,0)/sHist.length);
+  $('sHist').innerHTML=`<p>Điểm trung bình ${sHist.length} lượt gần nhất: <strong>${avg}</strong></p><ul class="g">${sHist.map(x=>`<li><span class="hz">${esc(x.h)}</span> · ${x.s} điểm</li>`).join('')}</ul>`;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sBtn(){$('sMic').classList.toggle('rec',sBusy);$('sMicT').textContent=sBusy?'Đang nghe… bấm để dừng':'Bấm để nói'}
+function sStop(){if(!sBusy)return;sBusy=false;try{sRec&&sRec.stop()}catch(e){}sRec=null;try{if(sMR&&sMR.state!=='inactive')sMR.stop()}catch(e){}sBtn()}
+async function sStart(){
+  if(sBusy){sStop();return}
+  const it=sList[sI];if(!it)return;
+  stop();sMsg('');sBusy=true;sBtn();
+  if(!navigator.mediaDevices||!window.MediaRecorder){sBusy=false;sBtn();sMsg('Trình duyệt hoặc trang này không cho dùng micro. Nếu bạn đang xem trên Claude, hãy mở bản web GitHub.');return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    sMR=new MediaRecorder(st);sChunks=[];
+    sMR.ondataavailable=e=>{if(e.data.size)sChunks.push(e.data)};
+    sMR.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(!sChunks.length)return;const b=new Blob(sChunks,{type:sMR.mimeType||'audio/webm'});if(sAudio)URL.revokeObjectURL(sAudio.src);sAudio=new Audio(URL.createObjectURL(b));$('sPlay').disabled=false};
+    sMR.start();
+  }catch(e){sBusy=false;sBtn();sMsg(e&&e.name==='NotAllowedError'?'Bạn chưa cho phép dùng micro. Bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép, rồi thử lại.':'Không mở được micro trên thiết bị hoặc trình duyệt này.');return}
+  if(!SR){sMsg('Trình duyệt này không hỗ trợ chấm điểm tự động. Bạn vẫn ghi âm được: nói xong bấm lại nút micro để dừng rồi bấm “Nghe lại giọng bạn”. Dùng Chrome hoặc Edge để được chấm điểm.');return}
+  let got=false;
+  sRec=new SR();sRec.lang='zh-CN';sRec.interimResults=false;sRec.maxAlternatives=5;sRec.continuous=false;
+  sRec.onresult=e=>{got=true;sGrade(it,[...e.results[0]].map(a=>a.transcript))};
+  sRec.onerror=e=>{sMsg({'no-speech':'Không nghe thấy tiếng. Thử nói to và gần micro hơn.','not-allowed':'Trình duyệt chặn nhận dạng giọng nói; hãy cho phép micro.','service-not-allowed':'Trình duyệt chặn dịch vụ nhận dạng giọng nói.','network':'Nhận dạng giọng nói cần mạng; kiểm tra kết nối.','audio-capture':'Không tìm thấy micro.','aborted':''}[e.error]??('Lỗi nhận dạng: '+e.error))};
+  sRec.onend=()=>{const r=sRec;sStop();if(!got&&!$('sMsg').textContent)sMsg('Chưa nhận dạng được câu nói, thử lại nhé.')};
+  try{sRec.start()}catch(e){sMsg('Không bắt đầu nhận dạng được, thử lại nhé.');sStop()}
+}
+$('sTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;sStop();sMode=b.dataset.sm;sI=0;sDraw()});
+$('sUse').addEventListener('click',()=>{const v=$('sIn').value.trim();if(!/[\u3400-\u9fff]/.test(v)){sMsg('Hãy nhập câu có chữ Hán.');return}sCustom=v;sI=0;sDraw()});
+$('sIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('sUse').click()});
+$('sPrev').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=(sI-1+sList.length)%sList.length;sDraw()});
+$('sNext').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=(sI+1)%sList.length;sDraw()});
+$('sRand').addEventListener('click',()=>{if(!sList.length)return;sStop();sI=Math.floor(Math.random()*sList.length);sDraw()});
+$('sListen').addEventListener('click',()=>{const it=sList[sI];if(it){sStop();stop();say(it.h)}});
+$('sMic').addEventListener('click',sStart);
+$('sPlay').addEventListener('click',()=>{if(sAudio){stop();sAudio.currentTime=0;sAudio.play().catch(()=>sMsg('Không phát được bản ghi.'))}});
+document.addEventListener('click',e=>{const sp=e.target.closest('[data-speak]');if(!sp)return;sStop();sMode='nhap';sCustom=sp.dataset.speak;$('sIn').value=sCustom;sI=0;sDraw();location.hash='luyen-noi'});
 /* ---------- CHUNG ---------- */
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){stop();say(s.dataset.say)}});
-const VIEWS=['lo-trinh','pinyin','bo-thu','nguyen-tac','tu-vung','flashcard','bai-doc','bai-hat','kiem-tra'];
+const VIEWS=['lo-trinh','pinyin','bo-thu','nguyen-tac','tu-vung','flashcard','bai-doc','luyen-noi','bai-hat','kiem-tra'];
 function route(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'lo-trinh';
   VIEWS.forEach(x=>$(x).classList.toggle('on',x===v));
   document.querySelectorAll('nav.top a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  stop();window.scrollTo(0,0);
+  stop();sStop();window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 addEventListener('claude:export',e=>e.detail.setRows('#list',W.map(w=>({'Chữ Hán':w.h,'Pinyin':w.p,'Hán Việt':w.hv,'Nghĩa':w.v,'Cấp · chủ đề':tagOf(w),'Đã thuộc':known.has(w.h)?'Có':'Chưa'}))));
@@ -916,7 +1064,7 @@ $('lvG').innerHTML=LV.map((x,i)=>`<option value="${i}">${x.n}</option>`).join(''
 function applyLv(fresh){
   $('lvG').value=lv;['tSel','fT','zT'].forEach(id=>{$(id).hidden=lv>0;if(lv>0)$(id).value='all'});
   $('vTitle').textContent='Từ vựng '+LV[lv].n+(lv?'':' theo chủ đề');
-  drawLevel();drawPlan();list();build();pas();
+  drawLevel();drawPlan();list();build();pas();sDraw();
   if(fresh)quizStart();
 }
 function setLv(i){if(i===lv)return;lv=i;ci=0;pi=0;save();applyLv(true)}
